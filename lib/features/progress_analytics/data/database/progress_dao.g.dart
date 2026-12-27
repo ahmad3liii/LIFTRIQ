@@ -23,6 +23,9 @@ mixin _$ProgressDaoMixin on DatabaseAccessor<AppDatabase> {
   $PersonalRecordsTable get personalRecords => attachedDatabase.personalRecords;
   $BodyMeasurementsTable get bodyMeasurements =>
       attachedDatabase.bodyMeasurements;
+  $MediaBlobsTable get mediaBlobs => attachedDatabase.mediaBlobs;
+  $MediaAssetsTable get mediaAssets => attachedDatabase.mediaAssets;
+  $ProgressPhotosTable get progressPhotos => attachedDatabase.progressPhotos;
   ProgressDaoManager get managers => ProgressDaoManager(this);
 }
 
@@ -78,5 +81,14 @@ class ProgressDaoManager {
       $$BodyMeasurementsTableTableManager(
         _db.attachedDatabase,
         _db.bodyMeasurements,
+      );
+  $$MediaBlobsTableTableManager get mediaBlobs =>
+      $$MediaBlobsTableTableManager(_db.attachedDatabase, _db.mediaBlobs);
+  $$MediaAssetsTableTableManager get mediaAssets =>
+      $$MediaAssetsTableTableManager(_db.attachedDatabase, _db.mediaAssets);
+  $$ProgressPhotosTableTableManager get progressPhotos =>
+      $$ProgressPhotosTableTableManager(
+        _db.attachedDatabase,
+        _db.progressPhotos,
       );
 }

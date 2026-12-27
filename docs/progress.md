@@ -164,6 +164,21 @@
 - `flutter build apk --debug`: passed.
 - No dependencies were added. iOS compilation was not run because this work environment is Windows-based.
 
+## Phase 2D-3 — Media and deferred cardio: Complete
+
+- Added exactly `media_blobs`, `media_assets`, `media_thumbnails`, `exercise_media`, `progress_photos`, `cardio_sessions`, `treadmill_segments`, `virtual_journeys`, `journey_checkpoints`, and `audio_cue_references` with the approved columns, checks, foreign keys, deletion policies, and indexes.
+- Added `MediaDao` and extended `ExerciseLibraryDao`, `ProgressDao`, and `CardioDao` for reference-safe media metadata, exercise-media relationships, progress photos, journeys, cardio sessions, treadmill segments, and audio cues.
+- Migrated schema v8 to v9 in the approved dependency order, preserving prior PR, body-measurement, nutrition, recovery, timer, and guided-cardio data and verifying foreign-key integrity.
+- Added focused coverage for shared blobs, media constraints, thumbnail/photo uniqueness, cross-owner validation, ordered relationships, treadmill/cardio cascade behavior, audio-cue exactly-one-parent rules, and v8→v9 migration.
+- `dart run build_runner build`: passed.
+- `dart format`: passed for changed Dart files.
+- `flutter analyze`: passed with no issues.
+- Focused media/cardio tests: passed (3 tests).
+- Database/migration tests: passed (30 tests).
+- Full `flutter test`: passed (68 tests).
+- `flutter build apk --debug`: passed.
+- No dependencies were added. iOS compilation was not run because this work environment is Windows-based.
+
 ## Next step
 
 Wait for owner review before starting the next phase.

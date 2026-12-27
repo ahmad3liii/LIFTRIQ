@@ -13,6 +13,9 @@ mixin _$ExerciseLibraryDaoMixin on DatabaseAccessor<AppDatabase> {
       attachedDatabase.exerciseMuscleGroups;
   $ExerciseEquipmentTable get exerciseEquipment =>
       attachedDatabase.exerciseEquipment;
+  $MediaBlobsTable get mediaBlobs => attachedDatabase.mediaBlobs;
+  $MediaAssetsTable get mediaAssets => attachedDatabase.mediaAssets;
+  $ExerciseMediaTable get exerciseMedia => attachedDatabase.exerciseMedia;
   ExerciseLibraryDaoManager get managers => ExerciseLibraryDaoManager(this);
 }
 
@@ -40,4 +43,10 @@ class ExerciseLibraryDaoManager {
         _db.attachedDatabase,
         _db.exerciseEquipment,
       );
+  $$MediaBlobsTableTableManager get mediaBlobs =>
+      $$MediaBlobsTableTableManager(_db.attachedDatabase, _db.mediaBlobs);
+  $$MediaAssetsTableTableManager get mediaAssets =>
+      $$MediaAssetsTableTableManager(_db.attachedDatabase, _db.mediaAssets);
+  $$ExerciseMediaTableTableManager get exerciseMedia =>
+      $$ExerciseMediaTableTableManager(_db.attachedDatabase, _db.exerciseMedia);
 }

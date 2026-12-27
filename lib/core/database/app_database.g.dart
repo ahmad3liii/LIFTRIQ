@@ -22576,6 +22576,6298 @@ class RecoveryRecordsCompanion extends UpdateCompanion<RecoveryRecord> {
   }
 }
 
+class $MediaBlobsTable extends MediaBlobs
+    with TableInfo<$MediaBlobsTable, MediaBlob> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $MediaBlobsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    clientDefault: newUuidV4,
+  );
+  static const VerificationMeta _contentHashMeta = const VerificationMeta(
+    'contentHash',
+  );
+  @override
+  late final GeneratedColumn<String> contentHash = GeneratedColumn<String>(
+    'content_hash',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+    defaultConstraints: GeneratedColumn.constraintIsAlways('UNIQUE'),
+  );
+  static const VerificationMeta _relativePathMeta = const VerificationMeta(
+    'relativePath',
+  );
+  @override
+  late final GeneratedColumn<String> relativePath = GeneratedColumn<String>(
+    'relative_path',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+    defaultConstraints: GeneratedColumn.constraintIsAlways('UNIQUE'),
+  );
+  static const VerificationMeta _mimeTypeMeta = const VerificationMeta(
+    'mimeType',
+  );
+  @override
+  late final GeneratedColumn<String> mimeType = GeneratedColumn<String>(
+    'mime_type',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _codecMeta = const VerificationMeta('codec');
+  @override
+  late final GeneratedColumn<String> codec = GeneratedColumn<String>(
+    'codec',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _fileSizeBytesMeta = const VerificationMeta(
+    'fileSizeBytes',
+  );
+  @override
+  late final GeneratedColumn<int> fileSizeBytes = GeneratedColumn<int>(
+    'file_size_bytes',
+    aliasedName,
+    false,
+    check: () => const CustomExpression<bool>('file_size_bytes >= 0'),
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _widthMeta = const VerificationMeta('width');
+  @override
+  late final GeneratedColumn<int> width = GeneratedColumn<int>(
+    'width',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _heightMeta = const VerificationMeta('height');
+  @override
+  late final GeneratedColumn<int> height = GeneratedColumn<int>(
+    'height',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _durationMsMeta = const VerificationMeta(
+    'durationMs',
+  );
+  @override
+  late final GeneratedColumn<int> durationMs = GeneratedColumn<int>(
+    'duration_ms',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _integrityStatusMeta = const VerificationMeta(
+    'integrityStatus',
+  );
+  @override
+  late final GeneratedColumn<String> integrityStatus = GeneratedColumn<String>(
+    'integrity_status',
+    aliasedName,
+    false,
+    check: () => const CustomExpression<bool>(
+      "integrity_status IN ('verified','pending','missing','invalid')",
+    ),
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _createdAtMeta = const VerificationMeta(
+    'createdAt',
+  );
+  @override
+  late final GeneratedColumn<int> createdAt = GeneratedColumn<int>(
+    'created_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _updatedAtMeta = const VerificationMeta(
+    'updatedAt',
+  );
+  @override
+  late final GeneratedColumn<int> updatedAt = GeneratedColumn<int>(
+    'updated_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _deletedAtMeta = const VerificationMeta(
+    'deletedAt',
+  );
+  @override
+  late final GeneratedColumn<int> deletedAt = GeneratedColumn<int>(
+    'deleted_at',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    contentHash,
+    relativePath,
+    mimeType,
+    codec,
+    fileSizeBytes,
+    width,
+    height,
+    durationMs,
+    integrityStatus,
+    createdAt,
+    updatedAt,
+    deletedAt,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'media_blobs';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<MediaBlob> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    }
+    if (data.containsKey('content_hash')) {
+      context.handle(
+        _contentHashMeta,
+        contentHash.isAcceptableOrUnknown(
+          data['content_hash']!,
+          _contentHashMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_contentHashMeta);
+    }
+    if (data.containsKey('relative_path')) {
+      context.handle(
+        _relativePathMeta,
+        relativePath.isAcceptableOrUnknown(
+          data['relative_path']!,
+          _relativePathMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_relativePathMeta);
+    }
+    if (data.containsKey('mime_type')) {
+      context.handle(
+        _mimeTypeMeta,
+        mimeType.isAcceptableOrUnknown(data['mime_type']!, _mimeTypeMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_mimeTypeMeta);
+    }
+    if (data.containsKey('codec')) {
+      context.handle(
+        _codecMeta,
+        codec.isAcceptableOrUnknown(data['codec']!, _codecMeta),
+      );
+    }
+    if (data.containsKey('file_size_bytes')) {
+      context.handle(
+        _fileSizeBytesMeta,
+        fileSizeBytes.isAcceptableOrUnknown(
+          data['file_size_bytes']!,
+          _fileSizeBytesMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_fileSizeBytesMeta);
+    }
+    if (data.containsKey('width')) {
+      context.handle(
+        _widthMeta,
+        width.isAcceptableOrUnknown(data['width']!, _widthMeta),
+      );
+    }
+    if (data.containsKey('height')) {
+      context.handle(
+        _heightMeta,
+        height.isAcceptableOrUnknown(data['height']!, _heightMeta),
+      );
+    }
+    if (data.containsKey('duration_ms')) {
+      context.handle(
+        _durationMsMeta,
+        durationMs.isAcceptableOrUnknown(data['duration_ms']!, _durationMsMeta),
+      );
+    }
+    if (data.containsKey('integrity_status')) {
+      context.handle(
+        _integrityStatusMeta,
+        integrityStatus.isAcceptableOrUnknown(
+          data['integrity_status']!,
+          _integrityStatusMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_integrityStatusMeta);
+    }
+    if (data.containsKey('created_at')) {
+      context.handle(
+        _createdAtMeta,
+        createdAt.isAcceptableOrUnknown(data['created_at']!, _createdAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_createdAtMeta);
+    }
+    if (data.containsKey('updated_at')) {
+      context.handle(
+        _updatedAtMeta,
+        updatedAt.isAcceptableOrUnknown(data['updated_at']!, _updatedAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_updatedAtMeta);
+    }
+    if (data.containsKey('deleted_at')) {
+      context.handle(
+        _deletedAtMeta,
+        deletedAt.isAcceptableOrUnknown(data['deleted_at']!, _deletedAtMeta),
+      );
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  MediaBlob map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return MediaBlob(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}id'],
+      )!,
+      contentHash: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}content_hash'],
+      )!,
+      relativePath: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}relative_path'],
+      )!,
+      mimeType: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}mime_type'],
+      )!,
+      codec: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}codec'],
+      ),
+      fileSizeBytes: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}file_size_bytes'],
+      )!,
+      width: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}width'],
+      ),
+      height: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}height'],
+      ),
+      durationMs: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}duration_ms'],
+      ),
+      integrityStatus: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}integrity_status'],
+      )!,
+      createdAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}created_at'],
+      )!,
+      updatedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}updated_at'],
+      )!,
+      deletedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}deleted_at'],
+      ),
+    );
+  }
+
+  @override
+  $MediaBlobsTable createAlias(String alias) {
+    return $MediaBlobsTable(attachedDatabase, alias);
+  }
+}
+
+class MediaBlob extends DataClass implements Insertable<MediaBlob> {
+  final String id;
+  final String contentHash;
+  final String relativePath;
+  final String mimeType;
+  final String? codec;
+  final int fileSizeBytes;
+  final int? width;
+  final int? height;
+  final int? durationMs;
+  final String integrityStatus;
+  final int createdAt;
+  final int updatedAt;
+  final int? deletedAt;
+  const MediaBlob({
+    required this.id,
+    required this.contentHash,
+    required this.relativePath,
+    required this.mimeType,
+    this.codec,
+    required this.fileSizeBytes,
+    this.width,
+    this.height,
+    this.durationMs,
+    required this.integrityStatus,
+    required this.createdAt,
+    required this.updatedAt,
+    this.deletedAt,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    map['content_hash'] = Variable<String>(contentHash);
+    map['relative_path'] = Variable<String>(relativePath);
+    map['mime_type'] = Variable<String>(mimeType);
+    if (!nullToAbsent || codec != null) {
+      map['codec'] = Variable<String>(codec);
+    }
+    map['file_size_bytes'] = Variable<int>(fileSizeBytes);
+    if (!nullToAbsent || width != null) {
+      map['width'] = Variable<int>(width);
+    }
+    if (!nullToAbsent || height != null) {
+      map['height'] = Variable<int>(height);
+    }
+    if (!nullToAbsent || durationMs != null) {
+      map['duration_ms'] = Variable<int>(durationMs);
+    }
+    map['integrity_status'] = Variable<String>(integrityStatus);
+    map['created_at'] = Variable<int>(createdAt);
+    map['updated_at'] = Variable<int>(updatedAt);
+    if (!nullToAbsent || deletedAt != null) {
+      map['deleted_at'] = Variable<int>(deletedAt);
+    }
+    return map;
+  }
+
+  MediaBlobsCompanion toCompanion(bool nullToAbsent) {
+    return MediaBlobsCompanion(
+      id: Value(id),
+      contentHash: Value(contentHash),
+      relativePath: Value(relativePath),
+      mimeType: Value(mimeType),
+      codec: codec == null && nullToAbsent
+          ? const Value.absent()
+          : Value(codec),
+      fileSizeBytes: Value(fileSizeBytes),
+      width: width == null && nullToAbsent
+          ? const Value.absent()
+          : Value(width),
+      height: height == null && nullToAbsent
+          ? const Value.absent()
+          : Value(height),
+      durationMs: durationMs == null && nullToAbsent
+          ? const Value.absent()
+          : Value(durationMs),
+      integrityStatus: Value(integrityStatus),
+      createdAt: Value(createdAt),
+      updatedAt: Value(updatedAt),
+      deletedAt: deletedAt == null && nullToAbsent
+          ? const Value.absent()
+          : Value(deletedAt),
+    );
+  }
+
+  factory MediaBlob.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return MediaBlob(
+      id: serializer.fromJson<String>(json['id']),
+      contentHash: serializer.fromJson<String>(json['contentHash']),
+      relativePath: serializer.fromJson<String>(json['relativePath']),
+      mimeType: serializer.fromJson<String>(json['mimeType']),
+      codec: serializer.fromJson<String?>(json['codec']),
+      fileSizeBytes: serializer.fromJson<int>(json['fileSizeBytes']),
+      width: serializer.fromJson<int?>(json['width']),
+      height: serializer.fromJson<int?>(json['height']),
+      durationMs: serializer.fromJson<int?>(json['durationMs']),
+      integrityStatus: serializer.fromJson<String>(json['integrityStatus']),
+      createdAt: serializer.fromJson<int>(json['createdAt']),
+      updatedAt: serializer.fromJson<int>(json['updatedAt']),
+      deletedAt: serializer.fromJson<int?>(json['deletedAt']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'contentHash': serializer.toJson<String>(contentHash),
+      'relativePath': serializer.toJson<String>(relativePath),
+      'mimeType': serializer.toJson<String>(mimeType),
+      'codec': serializer.toJson<String?>(codec),
+      'fileSizeBytes': serializer.toJson<int>(fileSizeBytes),
+      'width': serializer.toJson<int?>(width),
+      'height': serializer.toJson<int?>(height),
+      'durationMs': serializer.toJson<int?>(durationMs),
+      'integrityStatus': serializer.toJson<String>(integrityStatus),
+      'createdAt': serializer.toJson<int>(createdAt),
+      'updatedAt': serializer.toJson<int>(updatedAt),
+      'deletedAt': serializer.toJson<int?>(deletedAt),
+    };
+  }
+
+  MediaBlob copyWith({
+    String? id,
+    String? contentHash,
+    String? relativePath,
+    String? mimeType,
+    Value<String?> codec = const Value.absent(),
+    int? fileSizeBytes,
+    Value<int?> width = const Value.absent(),
+    Value<int?> height = const Value.absent(),
+    Value<int?> durationMs = const Value.absent(),
+    String? integrityStatus,
+    int? createdAt,
+    int? updatedAt,
+    Value<int?> deletedAt = const Value.absent(),
+  }) => MediaBlob(
+    id: id ?? this.id,
+    contentHash: contentHash ?? this.contentHash,
+    relativePath: relativePath ?? this.relativePath,
+    mimeType: mimeType ?? this.mimeType,
+    codec: codec.present ? codec.value : this.codec,
+    fileSizeBytes: fileSizeBytes ?? this.fileSizeBytes,
+    width: width.present ? width.value : this.width,
+    height: height.present ? height.value : this.height,
+    durationMs: durationMs.present ? durationMs.value : this.durationMs,
+    integrityStatus: integrityStatus ?? this.integrityStatus,
+    createdAt: createdAt ?? this.createdAt,
+    updatedAt: updatedAt ?? this.updatedAt,
+    deletedAt: deletedAt.present ? deletedAt.value : this.deletedAt,
+  );
+  MediaBlob copyWithCompanion(MediaBlobsCompanion data) {
+    return MediaBlob(
+      id: data.id.present ? data.id.value : this.id,
+      contentHash: data.contentHash.present
+          ? data.contentHash.value
+          : this.contentHash,
+      relativePath: data.relativePath.present
+          ? data.relativePath.value
+          : this.relativePath,
+      mimeType: data.mimeType.present ? data.mimeType.value : this.mimeType,
+      codec: data.codec.present ? data.codec.value : this.codec,
+      fileSizeBytes: data.fileSizeBytes.present
+          ? data.fileSizeBytes.value
+          : this.fileSizeBytes,
+      width: data.width.present ? data.width.value : this.width,
+      height: data.height.present ? data.height.value : this.height,
+      durationMs: data.durationMs.present
+          ? data.durationMs.value
+          : this.durationMs,
+      integrityStatus: data.integrityStatus.present
+          ? data.integrityStatus.value
+          : this.integrityStatus,
+      createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
+      updatedAt: data.updatedAt.present ? data.updatedAt.value : this.updatedAt,
+      deletedAt: data.deletedAt.present ? data.deletedAt.value : this.deletedAt,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('MediaBlob(')
+          ..write('id: $id, ')
+          ..write('contentHash: $contentHash, ')
+          ..write('relativePath: $relativePath, ')
+          ..write('mimeType: $mimeType, ')
+          ..write('codec: $codec, ')
+          ..write('fileSizeBytes: $fileSizeBytes, ')
+          ..write('width: $width, ')
+          ..write('height: $height, ')
+          ..write('durationMs: $durationMs, ')
+          ..write('integrityStatus: $integrityStatus, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('deletedAt: $deletedAt')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    id,
+    contentHash,
+    relativePath,
+    mimeType,
+    codec,
+    fileSizeBytes,
+    width,
+    height,
+    durationMs,
+    integrityStatus,
+    createdAt,
+    updatedAt,
+    deletedAt,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is MediaBlob &&
+          other.id == this.id &&
+          other.contentHash == this.contentHash &&
+          other.relativePath == this.relativePath &&
+          other.mimeType == this.mimeType &&
+          other.codec == this.codec &&
+          other.fileSizeBytes == this.fileSizeBytes &&
+          other.width == this.width &&
+          other.height == this.height &&
+          other.durationMs == this.durationMs &&
+          other.integrityStatus == this.integrityStatus &&
+          other.createdAt == this.createdAt &&
+          other.updatedAt == this.updatedAt &&
+          other.deletedAt == this.deletedAt);
+}
+
+class MediaBlobsCompanion extends UpdateCompanion<MediaBlob> {
+  final Value<String> id;
+  final Value<String> contentHash;
+  final Value<String> relativePath;
+  final Value<String> mimeType;
+  final Value<String?> codec;
+  final Value<int> fileSizeBytes;
+  final Value<int?> width;
+  final Value<int?> height;
+  final Value<int?> durationMs;
+  final Value<String> integrityStatus;
+  final Value<int> createdAt;
+  final Value<int> updatedAt;
+  final Value<int?> deletedAt;
+  final Value<int> rowid;
+  const MediaBlobsCompanion({
+    this.id = const Value.absent(),
+    this.contentHash = const Value.absent(),
+    this.relativePath = const Value.absent(),
+    this.mimeType = const Value.absent(),
+    this.codec = const Value.absent(),
+    this.fileSizeBytes = const Value.absent(),
+    this.width = const Value.absent(),
+    this.height = const Value.absent(),
+    this.durationMs = const Value.absent(),
+    this.integrityStatus = const Value.absent(),
+    this.createdAt = const Value.absent(),
+    this.updatedAt = const Value.absent(),
+    this.deletedAt = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  MediaBlobsCompanion.insert({
+    this.id = const Value.absent(),
+    required String contentHash,
+    required String relativePath,
+    required String mimeType,
+    this.codec = const Value.absent(),
+    required int fileSizeBytes,
+    this.width = const Value.absent(),
+    this.height = const Value.absent(),
+    this.durationMs = const Value.absent(),
+    required String integrityStatus,
+    required int createdAt,
+    required int updatedAt,
+    this.deletedAt = const Value.absent(),
+    this.rowid = const Value.absent(),
+  }) : contentHash = Value(contentHash),
+       relativePath = Value(relativePath),
+       mimeType = Value(mimeType),
+       fileSizeBytes = Value(fileSizeBytes),
+       integrityStatus = Value(integrityStatus),
+       createdAt = Value(createdAt),
+       updatedAt = Value(updatedAt);
+  static Insertable<MediaBlob> custom({
+    Expression<String>? id,
+    Expression<String>? contentHash,
+    Expression<String>? relativePath,
+    Expression<String>? mimeType,
+    Expression<String>? codec,
+    Expression<int>? fileSizeBytes,
+    Expression<int>? width,
+    Expression<int>? height,
+    Expression<int>? durationMs,
+    Expression<String>? integrityStatus,
+    Expression<int>? createdAt,
+    Expression<int>? updatedAt,
+    Expression<int>? deletedAt,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (contentHash != null) 'content_hash': contentHash,
+      if (relativePath != null) 'relative_path': relativePath,
+      if (mimeType != null) 'mime_type': mimeType,
+      if (codec != null) 'codec': codec,
+      if (fileSizeBytes != null) 'file_size_bytes': fileSizeBytes,
+      if (width != null) 'width': width,
+      if (height != null) 'height': height,
+      if (durationMs != null) 'duration_ms': durationMs,
+      if (integrityStatus != null) 'integrity_status': integrityStatus,
+      if (createdAt != null) 'created_at': createdAt,
+      if (updatedAt != null) 'updated_at': updatedAt,
+      if (deletedAt != null) 'deleted_at': deletedAt,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  MediaBlobsCompanion copyWith({
+    Value<String>? id,
+    Value<String>? contentHash,
+    Value<String>? relativePath,
+    Value<String>? mimeType,
+    Value<String?>? codec,
+    Value<int>? fileSizeBytes,
+    Value<int?>? width,
+    Value<int?>? height,
+    Value<int?>? durationMs,
+    Value<String>? integrityStatus,
+    Value<int>? createdAt,
+    Value<int>? updatedAt,
+    Value<int?>? deletedAt,
+    Value<int>? rowid,
+  }) {
+    return MediaBlobsCompanion(
+      id: id ?? this.id,
+      contentHash: contentHash ?? this.contentHash,
+      relativePath: relativePath ?? this.relativePath,
+      mimeType: mimeType ?? this.mimeType,
+      codec: codec ?? this.codec,
+      fileSizeBytes: fileSizeBytes ?? this.fileSizeBytes,
+      width: width ?? this.width,
+      height: height ?? this.height,
+      durationMs: durationMs ?? this.durationMs,
+      integrityStatus: integrityStatus ?? this.integrityStatus,
+      createdAt: createdAt ?? this.createdAt,
+      updatedAt: updatedAt ?? this.updatedAt,
+      deletedAt: deletedAt ?? this.deletedAt,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (contentHash.present) {
+      map['content_hash'] = Variable<String>(contentHash.value);
+    }
+    if (relativePath.present) {
+      map['relative_path'] = Variable<String>(relativePath.value);
+    }
+    if (mimeType.present) {
+      map['mime_type'] = Variable<String>(mimeType.value);
+    }
+    if (codec.present) {
+      map['codec'] = Variable<String>(codec.value);
+    }
+    if (fileSizeBytes.present) {
+      map['file_size_bytes'] = Variable<int>(fileSizeBytes.value);
+    }
+    if (width.present) {
+      map['width'] = Variable<int>(width.value);
+    }
+    if (height.present) {
+      map['height'] = Variable<int>(height.value);
+    }
+    if (durationMs.present) {
+      map['duration_ms'] = Variable<int>(durationMs.value);
+    }
+    if (integrityStatus.present) {
+      map['integrity_status'] = Variable<String>(integrityStatus.value);
+    }
+    if (createdAt.present) {
+      map['created_at'] = Variable<int>(createdAt.value);
+    }
+    if (updatedAt.present) {
+      map['updated_at'] = Variable<int>(updatedAt.value);
+    }
+    if (deletedAt.present) {
+      map['deleted_at'] = Variable<int>(deletedAt.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('MediaBlobsCompanion(')
+          ..write('id: $id, ')
+          ..write('contentHash: $contentHash, ')
+          ..write('relativePath: $relativePath, ')
+          ..write('mimeType: $mimeType, ')
+          ..write('codec: $codec, ')
+          ..write('fileSizeBytes: $fileSizeBytes, ')
+          ..write('width: $width, ')
+          ..write('height: $height, ')
+          ..write('durationMs: $durationMs, ')
+          ..write('integrityStatus: $integrityStatus, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('deletedAt: $deletedAt, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $MediaAssetsTable extends MediaAssets
+    with TableInfo<$MediaAssetsTable, MediaAsset> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $MediaAssetsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    clientDefault: newUuidV4,
+  );
+  static const VerificationMeta _mediaKindMeta = const VerificationMeta(
+    'mediaKind',
+  );
+  @override
+  late final GeneratedColumn<String> mediaKind = GeneratedColumn<String>(
+    'media_kind',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _originalBlobIdMeta = const VerificationMeta(
+    'originalBlobId',
+  );
+  @override
+  late final GeneratedColumn<String> originalBlobId = GeneratedColumn<String>(
+    'original_blob_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'REFERENCES media_blobs (id) ON DELETE RESTRICT',
+    ),
+  );
+  static const VerificationMeta _compressedBlobIdMeta = const VerificationMeta(
+    'compressedBlobId',
+  );
+  @override
+  late final GeneratedColumn<String> compressedBlobId = GeneratedColumn<String>(
+    'compressed_blob_id',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'REFERENCES media_blobs (id) ON DELETE SET NULL',
+    ),
+  );
+  static const VerificationMeta _capturedAtMeta = const VerificationMeta(
+    'capturedAt',
+  );
+  @override
+  late final GeneratedColumn<int> capturedAt = GeneratedColumn<int>(
+    'captured_at',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _compressionStatusMeta = const VerificationMeta(
+    'compressionStatus',
+  );
+  @override
+  late final GeneratedColumn<String>
+  compressionStatus = GeneratedColumn<String>(
+    'compression_status',
+    aliasedName,
+    false,
+    check: () => const CustomExpression<bool>(
+      "compression_status IN ('none','pending','completed','failed','unsupported')",
+    ),
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _compressionErrorMeta = const VerificationMeta(
+    'compressionError',
+  );
+  @override
+  late final GeneratedColumn<String> compressionError = GeneratedColumn<String>(
+    'compression_error',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _createdAtMeta = const VerificationMeta(
+    'createdAt',
+  );
+  @override
+  late final GeneratedColumn<int> createdAt = GeneratedColumn<int>(
+    'created_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _updatedAtMeta = const VerificationMeta(
+    'updatedAt',
+  );
+  @override
+  late final GeneratedColumn<int> updatedAt = GeneratedColumn<int>(
+    'updated_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _deletedAtMeta = const VerificationMeta(
+    'deletedAt',
+  );
+  @override
+  late final GeneratedColumn<int> deletedAt = GeneratedColumn<int>(
+    'deleted_at',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    mediaKind,
+    originalBlobId,
+    compressedBlobId,
+    capturedAt,
+    compressionStatus,
+    compressionError,
+    createdAt,
+    updatedAt,
+    deletedAt,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'media_assets';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<MediaAsset> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    }
+    if (data.containsKey('media_kind')) {
+      context.handle(
+        _mediaKindMeta,
+        mediaKind.isAcceptableOrUnknown(data['media_kind']!, _mediaKindMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_mediaKindMeta);
+    }
+    if (data.containsKey('original_blob_id')) {
+      context.handle(
+        _originalBlobIdMeta,
+        originalBlobId.isAcceptableOrUnknown(
+          data['original_blob_id']!,
+          _originalBlobIdMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_originalBlobIdMeta);
+    }
+    if (data.containsKey('compressed_blob_id')) {
+      context.handle(
+        _compressedBlobIdMeta,
+        compressedBlobId.isAcceptableOrUnknown(
+          data['compressed_blob_id']!,
+          _compressedBlobIdMeta,
+        ),
+      );
+    }
+    if (data.containsKey('captured_at')) {
+      context.handle(
+        _capturedAtMeta,
+        capturedAt.isAcceptableOrUnknown(data['captured_at']!, _capturedAtMeta),
+      );
+    }
+    if (data.containsKey('compression_status')) {
+      context.handle(
+        _compressionStatusMeta,
+        compressionStatus.isAcceptableOrUnknown(
+          data['compression_status']!,
+          _compressionStatusMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_compressionStatusMeta);
+    }
+    if (data.containsKey('compression_error')) {
+      context.handle(
+        _compressionErrorMeta,
+        compressionError.isAcceptableOrUnknown(
+          data['compression_error']!,
+          _compressionErrorMeta,
+        ),
+      );
+    }
+    if (data.containsKey('created_at')) {
+      context.handle(
+        _createdAtMeta,
+        createdAt.isAcceptableOrUnknown(data['created_at']!, _createdAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_createdAtMeta);
+    }
+    if (data.containsKey('updated_at')) {
+      context.handle(
+        _updatedAtMeta,
+        updatedAt.isAcceptableOrUnknown(data['updated_at']!, _updatedAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_updatedAtMeta);
+    }
+    if (data.containsKey('deleted_at')) {
+      context.handle(
+        _deletedAtMeta,
+        deletedAt.isAcceptableOrUnknown(data['deleted_at']!, _deletedAtMeta),
+      );
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  MediaAsset map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return MediaAsset(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}id'],
+      )!,
+      mediaKind: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}media_kind'],
+      )!,
+      originalBlobId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}original_blob_id'],
+      )!,
+      compressedBlobId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}compressed_blob_id'],
+      ),
+      capturedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}captured_at'],
+      ),
+      compressionStatus: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}compression_status'],
+      )!,
+      compressionError: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}compression_error'],
+      ),
+      createdAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}created_at'],
+      )!,
+      updatedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}updated_at'],
+      )!,
+      deletedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}deleted_at'],
+      ),
+    );
+  }
+
+  @override
+  $MediaAssetsTable createAlias(String alias) {
+    return $MediaAssetsTable(attachedDatabase, alias);
+  }
+}
+
+class MediaAsset extends DataClass implements Insertable<MediaAsset> {
+  final String id;
+  final String mediaKind;
+  final String originalBlobId;
+  final String? compressedBlobId;
+  final int? capturedAt;
+  final String compressionStatus;
+  final String? compressionError;
+  final int createdAt;
+  final int updatedAt;
+  final int? deletedAt;
+  const MediaAsset({
+    required this.id,
+    required this.mediaKind,
+    required this.originalBlobId,
+    this.compressedBlobId,
+    this.capturedAt,
+    required this.compressionStatus,
+    this.compressionError,
+    required this.createdAt,
+    required this.updatedAt,
+    this.deletedAt,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    map['media_kind'] = Variable<String>(mediaKind);
+    map['original_blob_id'] = Variable<String>(originalBlobId);
+    if (!nullToAbsent || compressedBlobId != null) {
+      map['compressed_blob_id'] = Variable<String>(compressedBlobId);
+    }
+    if (!nullToAbsent || capturedAt != null) {
+      map['captured_at'] = Variable<int>(capturedAt);
+    }
+    map['compression_status'] = Variable<String>(compressionStatus);
+    if (!nullToAbsent || compressionError != null) {
+      map['compression_error'] = Variable<String>(compressionError);
+    }
+    map['created_at'] = Variable<int>(createdAt);
+    map['updated_at'] = Variable<int>(updatedAt);
+    if (!nullToAbsent || deletedAt != null) {
+      map['deleted_at'] = Variable<int>(deletedAt);
+    }
+    return map;
+  }
+
+  MediaAssetsCompanion toCompanion(bool nullToAbsent) {
+    return MediaAssetsCompanion(
+      id: Value(id),
+      mediaKind: Value(mediaKind),
+      originalBlobId: Value(originalBlobId),
+      compressedBlobId: compressedBlobId == null && nullToAbsent
+          ? const Value.absent()
+          : Value(compressedBlobId),
+      capturedAt: capturedAt == null && nullToAbsent
+          ? const Value.absent()
+          : Value(capturedAt),
+      compressionStatus: Value(compressionStatus),
+      compressionError: compressionError == null && nullToAbsent
+          ? const Value.absent()
+          : Value(compressionError),
+      createdAt: Value(createdAt),
+      updatedAt: Value(updatedAt),
+      deletedAt: deletedAt == null && nullToAbsent
+          ? const Value.absent()
+          : Value(deletedAt),
+    );
+  }
+
+  factory MediaAsset.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return MediaAsset(
+      id: serializer.fromJson<String>(json['id']),
+      mediaKind: serializer.fromJson<String>(json['mediaKind']),
+      originalBlobId: serializer.fromJson<String>(json['originalBlobId']),
+      compressedBlobId: serializer.fromJson<String?>(json['compressedBlobId']),
+      capturedAt: serializer.fromJson<int?>(json['capturedAt']),
+      compressionStatus: serializer.fromJson<String>(json['compressionStatus']),
+      compressionError: serializer.fromJson<String?>(json['compressionError']),
+      createdAt: serializer.fromJson<int>(json['createdAt']),
+      updatedAt: serializer.fromJson<int>(json['updatedAt']),
+      deletedAt: serializer.fromJson<int?>(json['deletedAt']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'mediaKind': serializer.toJson<String>(mediaKind),
+      'originalBlobId': serializer.toJson<String>(originalBlobId),
+      'compressedBlobId': serializer.toJson<String?>(compressedBlobId),
+      'capturedAt': serializer.toJson<int?>(capturedAt),
+      'compressionStatus': serializer.toJson<String>(compressionStatus),
+      'compressionError': serializer.toJson<String?>(compressionError),
+      'createdAt': serializer.toJson<int>(createdAt),
+      'updatedAt': serializer.toJson<int>(updatedAt),
+      'deletedAt': serializer.toJson<int?>(deletedAt),
+    };
+  }
+
+  MediaAsset copyWith({
+    String? id,
+    String? mediaKind,
+    String? originalBlobId,
+    Value<String?> compressedBlobId = const Value.absent(),
+    Value<int?> capturedAt = const Value.absent(),
+    String? compressionStatus,
+    Value<String?> compressionError = const Value.absent(),
+    int? createdAt,
+    int? updatedAt,
+    Value<int?> deletedAt = const Value.absent(),
+  }) => MediaAsset(
+    id: id ?? this.id,
+    mediaKind: mediaKind ?? this.mediaKind,
+    originalBlobId: originalBlobId ?? this.originalBlobId,
+    compressedBlobId: compressedBlobId.present
+        ? compressedBlobId.value
+        : this.compressedBlobId,
+    capturedAt: capturedAt.present ? capturedAt.value : this.capturedAt,
+    compressionStatus: compressionStatus ?? this.compressionStatus,
+    compressionError: compressionError.present
+        ? compressionError.value
+        : this.compressionError,
+    createdAt: createdAt ?? this.createdAt,
+    updatedAt: updatedAt ?? this.updatedAt,
+    deletedAt: deletedAt.present ? deletedAt.value : this.deletedAt,
+  );
+  MediaAsset copyWithCompanion(MediaAssetsCompanion data) {
+    return MediaAsset(
+      id: data.id.present ? data.id.value : this.id,
+      mediaKind: data.mediaKind.present ? data.mediaKind.value : this.mediaKind,
+      originalBlobId: data.originalBlobId.present
+          ? data.originalBlobId.value
+          : this.originalBlobId,
+      compressedBlobId: data.compressedBlobId.present
+          ? data.compressedBlobId.value
+          : this.compressedBlobId,
+      capturedAt: data.capturedAt.present
+          ? data.capturedAt.value
+          : this.capturedAt,
+      compressionStatus: data.compressionStatus.present
+          ? data.compressionStatus.value
+          : this.compressionStatus,
+      compressionError: data.compressionError.present
+          ? data.compressionError.value
+          : this.compressionError,
+      createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
+      updatedAt: data.updatedAt.present ? data.updatedAt.value : this.updatedAt,
+      deletedAt: data.deletedAt.present ? data.deletedAt.value : this.deletedAt,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('MediaAsset(')
+          ..write('id: $id, ')
+          ..write('mediaKind: $mediaKind, ')
+          ..write('originalBlobId: $originalBlobId, ')
+          ..write('compressedBlobId: $compressedBlobId, ')
+          ..write('capturedAt: $capturedAt, ')
+          ..write('compressionStatus: $compressionStatus, ')
+          ..write('compressionError: $compressionError, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('deletedAt: $deletedAt')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    id,
+    mediaKind,
+    originalBlobId,
+    compressedBlobId,
+    capturedAt,
+    compressionStatus,
+    compressionError,
+    createdAt,
+    updatedAt,
+    deletedAt,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is MediaAsset &&
+          other.id == this.id &&
+          other.mediaKind == this.mediaKind &&
+          other.originalBlobId == this.originalBlobId &&
+          other.compressedBlobId == this.compressedBlobId &&
+          other.capturedAt == this.capturedAt &&
+          other.compressionStatus == this.compressionStatus &&
+          other.compressionError == this.compressionError &&
+          other.createdAt == this.createdAt &&
+          other.updatedAt == this.updatedAt &&
+          other.deletedAt == this.deletedAt);
+}
+
+class MediaAssetsCompanion extends UpdateCompanion<MediaAsset> {
+  final Value<String> id;
+  final Value<String> mediaKind;
+  final Value<String> originalBlobId;
+  final Value<String?> compressedBlobId;
+  final Value<int?> capturedAt;
+  final Value<String> compressionStatus;
+  final Value<String?> compressionError;
+  final Value<int> createdAt;
+  final Value<int> updatedAt;
+  final Value<int?> deletedAt;
+  final Value<int> rowid;
+  const MediaAssetsCompanion({
+    this.id = const Value.absent(),
+    this.mediaKind = const Value.absent(),
+    this.originalBlobId = const Value.absent(),
+    this.compressedBlobId = const Value.absent(),
+    this.capturedAt = const Value.absent(),
+    this.compressionStatus = const Value.absent(),
+    this.compressionError = const Value.absent(),
+    this.createdAt = const Value.absent(),
+    this.updatedAt = const Value.absent(),
+    this.deletedAt = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  MediaAssetsCompanion.insert({
+    this.id = const Value.absent(),
+    required String mediaKind,
+    required String originalBlobId,
+    this.compressedBlobId = const Value.absent(),
+    this.capturedAt = const Value.absent(),
+    required String compressionStatus,
+    this.compressionError = const Value.absent(),
+    required int createdAt,
+    required int updatedAt,
+    this.deletedAt = const Value.absent(),
+    this.rowid = const Value.absent(),
+  }) : mediaKind = Value(mediaKind),
+       originalBlobId = Value(originalBlobId),
+       compressionStatus = Value(compressionStatus),
+       createdAt = Value(createdAt),
+       updatedAt = Value(updatedAt);
+  static Insertable<MediaAsset> custom({
+    Expression<String>? id,
+    Expression<String>? mediaKind,
+    Expression<String>? originalBlobId,
+    Expression<String>? compressedBlobId,
+    Expression<int>? capturedAt,
+    Expression<String>? compressionStatus,
+    Expression<String>? compressionError,
+    Expression<int>? createdAt,
+    Expression<int>? updatedAt,
+    Expression<int>? deletedAt,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (mediaKind != null) 'media_kind': mediaKind,
+      if (originalBlobId != null) 'original_blob_id': originalBlobId,
+      if (compressedBlobId != null) 'compressed_blob_id': compressedBlobId,
+      if (capturedAt != null) 'captured_at': capturedAt,
+      if (compressionStatus != null) 'compression_status': compressionStatus,
+      if (compressionError != null) 'compression_error': compressionError,
+      if (createdAt != null) 'created_at': createdAt,
+      if (updatedAt != null) 'updated_at': updatedAt,
+      if (deletedAt != null) 'deleted_at': deletedAt,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  MediaAssetsCompanion copyWith({
+    Value<String>? id,
+    Value<String>? mediaKind,
+    Value<String>? originalBlobId,
+    Value<String?>? compressedBlobId,
+    Value<int?>? capturedAt,
+    Value<String>? compressionStatus,
+    Value<String?>? compressionError,
+    Value<int>? createdAt,
+    Value<int>? updatedAt,
+    Value<int?>? deletedAt,
+    Value<int>? rowid,
+  }) {
+    return MediaAssetsCompanion(
+      id: id ?? this.id,
+      mediaKind: mediaKind ?? this.mediaKind,
+      originalBlobId: originalBlobId ?? this.originalBlobId,
+      compressedBlobId: compressedBlobId ?? this.compressedBlobId,
+      capturedAt: capturedAt ?? this.capturedAt,
+      compressionStatus: compressionStatus ?? this.compressionStatus,
+      compressionError: compressionError ?? this.compressionError,
+      createdAt: createdAt ?? this.createdAt,
+      updatedAt: updatedAt ?? this.updatedAt,
+      deletedAt: deletedAt ?? this.deletedAt,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (mediaKind.present) {
+      map['media_kind'] = Variable<String>(mediaKind.value);
+    }
+    if (originalBlobId.present) {
+      map['original_blob_id'] = Variable<String>(originalBlobId.value);
+    }
+    if (compressedBlobId.present) {
+      map['compressed_blob_id'] = Variable<String>(compressedBlobId.value);
+    }
+    if (capturedAt.present) {
+      map['captured_at'] = Variable<int>(capturedAt.value);
+    }
+    if (compressionStatus.present) {
+      map['compression_status'] = Variable<String>(compressionStatus.value);
+    }
+    if (compressionError.present) {
+      map['compression_error'] = Variable<String>(compressionError.value);
+    }
+    if (createdAt.present) {
+      map['created_at'] = Variable<int>(createdAt.value);
+    }
+    if (updatedAt.present) {
+      map['updated_at'] = Variable<int>(updatedAt.value);
+    }
+    if (deletedAt.present) {
+      map['deleted_at'] = Variable<int>(deletedAt.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('MediaAssetsCompanion(')
+          ..write('id: $id, ')
+          ..write('mediaKind: $mediaKind, ')
+          ..write('originalBlobId: $originalBlobId, ')
+          ..write('compressedBlobId: $compressedBlobId, ')
+          ..write('capturedAt: $capturedAt, ')
+          ..write('compressionStatus: $compressionStatus, ')
+          ..write('compressionError: $compressionError, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('deletedAt: $deletedAt, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $MediaThumbnailsTable extends MediaThumbnails
+    with TableInfo<$MediaThumbnailsTable, MediaThumbnail> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $MediaThumbnailsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    clientDefault: newUuidV4,
+  );
+  static const VerificationMeta _mediaAssetIdMeta = const VerificationMeta(
+    'mediaAssetId',
+  );
+  @override
+  late final GeneratedColumn<String> mediaAssetId = GeneratedColumn<String>(
+    'media_asset_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'REFERENCES media_assets (id) ON DELETE CASCADE',
+    ),
+  );
+  static const VerificationMeta _blobIdMeta = const VerificationMeta('blobId');
+  @override
+  late final GeneratedColumn<String> blobId = GeneratedColumn<String>(
+    'blob_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'REFERENCES media_blobs (id) ON DELETE RESTRICT',
+    ),
+  );
+  static const VerificationMeta _createdAtMeta = const VerificationMeta(
+    'createdAt',
+  );
+  @override
+  late final GeneratedColumn<int> createdAt = GeneratedColumn<int>(
+    'created_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _updatedAtMeta = const VerificationMeta(
+    'updatedAt',
+  );
+  @override
+  late final GeneratedColumn<int> updatedAt = GeneratedColumn<int>(
+    'updated_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _deletedAtMeta = const VerificationMeta(
+    'deletedAt',
+  );
+  @override
+  late final GeneratedColumn<int> deletedAt = GeneratedColumn<int>(
+    'deleted_at',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    mediaAssetId,
+    blobId,
+    createdAt,
+    updatedAt,
+    deletedAt,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'media_thumbnails';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<MediaThumbnail> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    }
+    if (data.containsKey('media_asset_id')) {
+      context.handle(
+        _mediaAssetIdMeta,
+        mediaAssetId.isAcceptableOrUnknown(
+          data['media_asset_id']!,
+          _mediaAssetIdMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_mediaAssetIdMeta);
+    }
+    if (data.containsKey('blob_id')) {
+      context.handle(
+        _blobIdMeta,
+        blobId.isAcceptableOrUnknown(data['blob_id']!, _blobIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_blobIdMeta);
+    }
+    if (data.containsKey('created_at')) {
+      context.handle(
+        _createdAtMeta,
+        createdAt.isAcceptableOrUnknown(data['created_at']!, _createdAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_createdAtMeta);
+    }
+    if (data.containsKey('updated_at')) {
+      context.handle(
+        _updatedAtMeta,
+        updatedAt.isAcceptableOrUnknown(data['updated_at']!, _updatedAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_updatedAtMeta);
+    }
+    if (data.containsKey('deleted_at')) {
+      context.handle(
+        _deletedAtMeta,
+        deletedAt.isAcceptableOrUnknown(data['deleted_at']!, _deletedAtMeta),
+      );
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  MediaThumbnail map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return MediaThumbnail(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}id'],
+      )!,
+      mediaAssetId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}media_asset_id'],
+      )!,
+      blobId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}blob_id'],
+      )!,
+      createdAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}created_at'],
+      )!,
+      updatedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}updated_at'],
+      )!,
+      deletedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}deleted_at'],
+      ),
+    );
+  }
+
+  @override
+  $MediaThumbnailsTable createAlias(String alias) {
+    return $MediaThumbnailsTable(attachedDatabase, alias);
+  }
+}
+
+class MediaThumbnail extends DataClass implements Insertable<MediaThumbnail> {
+  final String id;
+  final String mediaAssetId;
+  final String blobId;
+  final int createdAt;
+  final int updatedAt;
+  final int? deletedAt;
+  const MediaThumbnail({
+    required this.id,
+    required this.mediaAssetId,
+    required this.blobId,
+    required this.createdAt,
+    required this.updatedAt,
+    this.deletedAt,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    map['media_asset_id'] = Variable<String>(mediaAssetId);
+    map['blob_id'] = Variable<String>(blobId);
+    map['created_at'] = Variable<int>(createdAt);
+    map['updated_at'] = Variable<int>(updatedAt);
+    if (!nullToAbsent || deletedAt != null) {
+      map['deleted_at'] = Variable<int>(deletedAt);
+    }
+    return map;
+  }
+
+  MediaThumbnailsCompanion toCompanion(bool nullToAbsent) {
+    return MediaThumbnailsCompanion(
+      id: Value(id),
+      mediaAssetId: Value(mediaAssetId),
+      blobId: Value(blobId),
+      createdAt: Value(createdAt),
+      updatedAt: Value(updatedAt),
+      deletedAt: deletedAt == null && nullToAbsent
+          ? const Value.absent()
+          : Value(deletedAt),
+    );
+  }
+
+  factory MediaThumbnail.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return MediaThumbnail(
+      id: serializer.fromJson<String>(json['id']),
+      mediaAssetId: serializer.fromJson<String>(json['mediaAssetId']),
+      blobId: serializer.fromJson<String>(json['blobId']),
+      createdAt: serializer.fromJson<int>(json['createdAt']),
+      updatedAt: serializer.fromJson<int>(json['updatedAt']),
+      deletedAt: serializer.fromJson<int?>(json['deletedAt']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'mediaAssetId': serializer.toJson<String>(mediaAssetId),
+      'blobId': serializer.toJson<String>(blobId),
+      'createdAt': serializer.toJson<int>(createdAt),
+      'updatedAt': serializer.toJson<int>(updatedAt),
+      'deletedAt': serializer.toJson<int?>(deletedAt),
+    };
+  }
+
+  MediaThumbnail copyWith({
+    String? id,
+    String? mediaAssetId,
+    String? blobId,
+    int? createdAt,
+    int? updatedAt,
+    Value<int?> deletedAt = const Value.absent(),
+  }) => MediaThumbnail(
+    id: id ?? this.id,
+    mediaAssetId: mediaAssetId ?? this.mediaAssetId,
+    blobId: blobId ?? this.blobId,
+    createdAt: createdAt ?? this.createdAt,
+    updatedAt: updatedAt ?? this.updatedAt,
+    deletedAt: deletedAt.present ? deletedAt.value : this.deletedAt,
+  );
+  MediaThumbnail copyWithCompanion(MediaThumbnailsCompanion data) {
+    return MediaThumbnail(
+      id: data.id.present ? data.id.value : this.id,
+      mediaAssetId: data.mediaAssetId.present
+          ? data.mediaAssetId.value
+          : this.mediaAssetId,
+      blobId: data.blobId.present ? data.blobId.value : this.blobId,
+      createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
+      updatedAt: data.updatedAt.present ? data.updatedAt.value : this.updatedAt,
+      deletedAt: data.deletedAt.present ? data.deletedAt.value : this.deletedAt,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('MediaThumbnail(')
+          ..write('id: $id, ')
+          ..write('mediaAssetId: $mediaAssetId, ')
+          ..write('blobId: $blobId, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('deletedAt: $deletedAt')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode =>
+      Object.hash(id, mediaAssetId, blobId, createdAt, updatedAt, deletedAt);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is MediaThumbnail &&
+          other.id == this.id &&
+          other.mediaAssetId == this.mediaAssetId &&
+          other.blobId == this.blobId &&
+          other.createdAt == this.createdAt &&
+          other.updatedAt == this.updatedAt &&
+          other.deletedAt == this.deletedAt);
+}
+
+class MediaThumbnailsCompanion extends UpdateCompanion<MediaThumbnail> {
+  final Value<String> id;
+  final Value<String> mediaAssetId;
+  final Value<String> blobId;
+  final Value<int> createdAt;
+  final Value<int> updatedAt;
+  final Value<int?> deletedAt;
+  final Value<int> rowid;
+  const MediaThumbnailsCompanion({
+    this.id = const Value.absent(),
+    this.mediaAssetId = const Value.absent(),
+    this.blobId = const Value.absent(),
+    this.createdAt = const Value.absent(),
+    this.updatedAt = const Value.absent(),
+    this.deletedAt = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  MediaThumbnailsCompanion.insert({
+    this.id = const Value.absent(),
+    required String mediaAssetId,
+    required String blobId,
+    required int createdAt,
+    required int updatedAt,
+    this.deletedAt = const Value.absent(),
+    this.rowid = const Value.absent(),
+  }) : mediaAssetId = Value(mediaAssetId),
+       blobId = Value(blobId),
+       createdAt = Value(createdAt),
+       updatedAt = Value(updatedAt);
+  static Insertable<MediaThumbnail> custom({
+    Expression<String>? id,
+    Expression<String>? mediaAssetId,
+    Expression<String>? blobId,
+    Expression<int>? createdAt,
+    Expression<int>? updatedAt,
+    Expression<int>? deletedAt,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (mediaAssetId != null) 'media_asset_id': mediaAssetId,
+      if (blobId != null) 'blob_id': blobId,
+      if (createdAt != null) 'created_at': createdAt,
+      if (updatedAt != null) 'updated_at': updatedAt,
+      if (deletedAt != null) 'deleted_at': deletedAt,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  MediaThumbnailsCompanion copyWith({
+    Value<String>? id,
+    Value<String>? mediaAssetId,
+    Value<String>? blobId,
+    Value<int>? createdAt,
+    Value<int>? updatedAt,
+    Value<int?>? deletedAt,
+    Value<int>? rowid,
+  }) {
+    return MediaThumbnailsCompanion(
+      id: id ?? this.id,
+      mediaAssetId: mediaAssetId ?? this.mediaAssetId,
+      blobId: blobId ?? this.blobId,
+      createdAt: createdAt ?? this.createdAt,
+      updatedAt: updatedAt ?? this.updatedAt,
+      deletedAt: deletedAt ?? this.deletedAt,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (mediaAssetId.present) {
+      map['media_asset_id'] = Variable<String>(mediaAssetId.value);
+    }
+    if (blobId.present) {
+      map['blob_id'] = Variable<String>(blobId.value);
+    }
+    if (createdAt.present) {
+      map['created_at'] = Variable<int>(createdAt.value);
+    }
+    if (updatedAt.present) {
+      map['updated_at'] = Variable<int>(updatedAt.value);
+    }
+    if (deletedAt.present) {
+      map['deleted_at'] = Variable<int>(deletedAt.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('MediaThumbnailsCompanion(')
+          ..write('id: $id, ')
+          ..write('mediaAssetId: $mediaAssetId, ')
+          ..write('blobId: $blobId, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('deletedAt: $deletedAt, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $ExerciseMediaTable extends ExerciseMedia
+    with TableInfo<$ExerciseMediaTable, ExerciseMediaData> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $ExerciseMediaTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _exerciseIdMeta = const VerificationMeta(
+    'exerciseId',
+  );
+  @override
+  late final GeneratedColumn<String> exerciseId = GeneratedColumn<String>(
+    'exercise_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'REFERENCES exercises (id) ON DELETE CASCADE',
+    ),
+  );
+  static const VerificationMeta _mediaAssetIdMeta = const VerificationMeta(
+    'mediaAssetId',
+  );
+  @override
+  late final GeneratedColumn<String> mediaAssetId = GeneratedColumn<String>(
+    'media_asset_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'REFERENCES media_assets (id) ON DELETE RESTRICT',
+    ),
+  );
+  static const VerificationMeta _sortOrderMeta = const VerificationMeta(
+    'sortOrder',
+  );
+  @override
+  late final GeneratedColumn<int> sortOrder = GeneratedColumn<int>(
+    'sort_order',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _createdAtMeta = const VerificationMeta(
+    'createdAt',
+  );
+  @override
+  late final GeneratedColumn<int> createdAt = GeneratedColumn<int>(
+    'created_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    exerciseId,
+    mediaAssetId,
+    sortOrder,
+    createdAt,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'exercise_media';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<ExerciseMediaData> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('exercise_id')) {
+      context.handle(
+        _exerciseIdMeta,
+        exerciseId.isAcceptableOrUnknown(data['exercise_id']!, _exerciseIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_exerciseIdMeta);
+    }
+    if (data.containsKey('media_asset_id')) {
+      context.handle(
+        _mediaAssetIdMeta,
+        mediaAssetId.isAcceptableOrUnknown(
+          data['media_asset_id']!,
+          _mediaAssetIdMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_mediaAssetIdMeta);
+    }
+    if (data.containsKey('sort_order')) {
+      context.handle(
+        _sortOrderMeta,
+        sortOrder.isAcceptableOrUnknown(data['sort_order']!, _sortOrderMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_sortOrderMeta);
+    }
+    if (data.containsKey('created_at')) {
+      context.handle(
+        _createdAtMeta,
+        createdAt.isAcceptableOrUnknown(data['created_at']!, _createdAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_createdAtMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {exerciseId, mediaAssetId};
+  @override
+  ExerciseMediaData map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return ExerciseMediaData(
+      exerciseId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}exercise_id'],
+      )!,
+      mediaAssetId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}media_asset_id'],
+      )!,
+      sortOrder: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}sort_order'],
+      )!,
+      createdAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}created_at'],
+      )!,
+    );
+  }
+
+  @override
+  $ExerciseMediaTable createAlias(String alias) {
+    return $ExerciseMediaTable(attachedDatabase, alias);
+  }
+}
+
+class ExerciseMediaData extends DataClass
+    implements Insertable<ExerciseMediaData> {
+  final String exerciseId;
+  final String mediaAssetId;
+  final int sortOrder;
+  final int createdAt;
+  const ExerciseMediaData({
+    required this.exerciseId,
+    required this.mediaAssetId,
+    required this.sortOrder,
+    required this.createdAt,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['exercise_id'] = Variable<String>(exerciseId);
+    map['media_asset_id'] = Variable<String>(mediaAssetId);
+    map['sort_order'] = Variable<int>(sortOrder);
+    map['created_at'] = Variable<int>(createdAt);
+    return map;
+  }
+
+  ExerciseMediaCompanion toCompanion(bool nullToAbsent) {
+    return ExerciseMediaCompanion(
+      exerciseId: Value(exerciseId),
+      mediaAssetId: Value(mediaAssetId),
+      sortOrder: Value(sortOrder),
+      createdAt: Value(createdAt),
+    );
+  }
+
+  factory ExerciseMediaData.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return ExerciseMediaData(
+      exerciseId: serializer.fromJson<String>(json['exerciseId']),
+      mediaAssetId: serializer.fromJson<String>(json['mediaAssetId']),
+      sortOrder: serializer.fromJson<int>(json['sortOrder']),
+      createdAt: serializer.fromJson<int>(json['createdAt']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'exerciseId': serializer.toJson<String>(exerciseId),
+      'mediaAssetId': serializer.toJson<String>(mediaAssetId),
+      'sortOrder': serializer.toJson<int>(sortOrder),
+      'createdAt': serializer.toJson<int>(createdAt),
+    };
+  }
+
+  ExerciseMediaData copyWith({
+    String? exerciseId,
+    String? mediaAssetId,
+    int? sortOrder,
+    int? createdAt,
+  }) => ExerciseMediaData(
+    exerciseId: exerciseId ?? this.exerciseId,
+    mediaAssetId: mediaAssetId ?? this.mediaAssetId,
+    sortOrder: sortOrder ?? this.sortOrder,
+    createdAt: createdAt ?? this.createdAt,
+  );
+  ExerciseMediaData copyWithCompanion(ExerciseMediaCompanion data) {
+    return ExerciseMediaData(
+      exerciseId: data.exerciseId.present
+          ? data.exerciseId.value
+          : this.exerciseId,
+      mediaAssetId: data.mediaAssetId.present
+          ? data.mediaAssetId.value
+          : this.mediaAssetId,
+      sortOrder: data.sortOrder.present ? data.sortOrder.value : this.sortOrder,
+      createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('ExerciseMediaData(')
+          ..write('exerciseId: $exerciseId, ')
+          ..write('mediaAssetId: $mediaAssetId, ')
+          ..write('sortOrder: $sortOrder, ')
+          ..write('createdAt: $createdAt')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode =>
+      Object.hash(exerciseId, mediaAssetId, sortOrder, createdAt);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is ExerciseMediaData &&
+          other.exerciseId == this.exerciseId &&
+          other.mediaAssetId == this.mediaAssetId &&
+          other.sortOrder == this.sortOrder &&
+          other.createdAt == this.createdAt);
+}
+
+class ExerciseMediaCompanion extends UpdateCompanion<ExerciseMediaData> {
+  final Value<String> exerciseId;
+  final Value<String> mediaAssetId;
+  final Value<int> sortOrder;
+  final Value<int> createdAt;
+  final Value<int> rowid;
+  const ExerciseMediaCompanion({
+    this.exerciseId = const Value.absent(),
+    this.mediaAssetId = const Value.absent(),
+    this.sortOrder = const Value.absent(),
+    this.createdAt = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  ExerciseMediaCompanion.insert({
+    required String exerciseId,
+    required String mediaAssetId,
+    required int sortOrder,
+    required int createdAt,
+    this.rowid = const Value.absent(),
+  }) : exerciseId = Value(exerciseId),
+       mediaAssetId = Value(mediaAssetId),
+       sortOrder = Value(sortOrder),
+       createdAt = Value(createdAt);
+  static Insertable<ExerciseMediaData> custom({
+    Expression<String>? exerciseId,
+    Expression<String>? mediaAssetId,
+    Expression<int>? sortOrder,
+    Expression<int>? createdAt,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (exerciseId != null) 'exercise_id': exerciseId,
+      if (mediaAssetId != null) 'media_asset_id': mediaAssetId,
+      if (sortOrder != null) 'sort_order': sortOrder,
+      if (createdAt != null) 'created_at': createdAt,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  ExerciseMediaCompanion copyWith({
+    Value<String>? exerciseId,
+    Value<String>? mediaAssetId,
+    Value<int>? sortOrder,
+    Value<int>? createdAt,
+    Value<int>? rowid,
+  }) {
+    return ExerciseMediaCompanion(
+      exerciseId: exerciseId ?? this.exerciseId,
+      mediaAssetId: mediaAssetId ?? this.mediaAssetId,
+      sortOrder: sortOrder ?? this.sortOrder,
+      createdAt: createdAt ?? this.createdAt,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (exerciseId.present) {
+      map['exercise_id'] = Variable<String>(exerciseId.value);
+    }
+    if (mediaAssetId.present) {
+      map['media_asset_id'] = Variable<String>(mediaAssetId.value);
+    }
+    if (sortOrder.present) {
+      map['sort_order'] = Variable<int>(sortOrder.value);
+    }
+    if (createdAt.present) {
+      map['created_at'] = Variable<int>(createdAt.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('ExerciseMediaCompanion(')
+          ..write('exerciseId: $exerciseId, ')
+          ..write('mediaAssetId: $mediaAssetId, ')
+          ..write('sortOrder: $sortOrder, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $ProgressPhotosTable extends ProgressPhotos
+    with TableInfo<$ProgressPhotosTable, ProgressPhoto> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $ProgressPhotosTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    clientDefault: newUuidV4,
+  );
+  static const VerificationMeta _profileIdMeta = const VerificationMeta(
+    'profileId',
+  );
+  @override
+  late final GeneratedColumn<String> profileId = GeneratedColumn<String>(
+    'profile_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'REFERENCES app_profile (id) ON DELETE RESTRICT',
+    ),
+  );
+  static const VerificationMeta _measurementIdMeta = const VerificationMeta(
+    'measurementId',
+  );
+  @override
+  late final GeneratedColumn<String> measurementId = GeneratedColumn<String>(
+    'measurement_id',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'REFERENCES body_measurements (id) ON DELETE SET NULL',
+    ),
+  );
+  static const VerificationMeta _mediaAssetIdMeta = const VerificationMeta(
+    'mediaAssetId',
+  );
+  @override
+  late final GeneratedColumn<String> mediaAssetId = GeneratedColumn<String>(
+    'media_asset_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'REFERENCES media_assets (id) ON DELETE RESTRICT',
+    ),
+  );
+  static const VerificationMeta _capturedAtMeta = const VerificationMeta(
+    'capturedAt',
+  );
+  @override
+  late final GeneratedColumn<int> capturedAt = GeneratedColumn<int>(
+    'captured_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _poseMeta = const VerificationMeta('pose');
+  @override
+  late final GeneratedColumn<String> pose = GeneratedColumn<String>(
+    'pose',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _createdAtMeta = const VerificationMeta(
+    'createdAt',
+  );
+  @override
+  late final GeneratedColumn<int> createdAt = GeneratedColumn<int>(
+    'created_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _updatedAtMeta = const VerificationMeta(
+    'updatedAt',
+  );
+  @override
+  late final GeneratedColumn<int> updatedAt = GeneratedColumn<int>(
+    'updated_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _deletedAtMeta = const VerificationMeta(
+    'deletedAt',
+  );
+  @override
+  late final GeneratedColumn<int> deletedAt = GeneratedColumn<int>(
+    'deleted_at',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    profileId,
+    measurementId,
+    mediaAssetId,
+    capturedAt,
+    pose,
+    createdAt,
+    updatedAt,
+    deletedAt,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'progress_photos';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<ProgressPhoto> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    }
+    if (data.containsKey('profile_id')) {
+      context.handle(
+        _profileIdMeta,
+        profileId.isAcceptableOrUnknown(data['profile_id']!, _profileIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_profileIdMeta);
+    }
+    if (data.containsKey('measurement_id')) {
+      context.handle(
+        _measurementIdMeta,
+        measurementId.isAcceptableOrUnknown(
+          data['measurement_id']!,
+          _measurementIdMeta,
+        ),
+      );
+    }
+    if (data.containsKey('media_asset_id')) {
+      context.handle(
+        _mediaAssetIdMeta,
+        mediaAssetId.isAcceptableOrUnknown(
+          data['media_asset_id']!,
+          _mediaAssetIdMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_mediaAssetIdMeta);
+    }
+    if (data.containsKey('captured_at')) {
+      context.handle(
+        _capturedAtMeta,
+        capturedAt.isAcceptableOrUnknown(data['captured_at']!, _capturedAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_capturedAtMeta);
+    }
+    if (data.containsKey('pose')) {
+      context.handle(
+        _poseMeta,
+        pose.isAcceptableOrUnknown(data['pose']!, _poseMeta),
+      );
+    }
+    if (data.containsKey('created_at')) {
+      context.handle(
+        _createdAtMeta,
+        createdAt.isAcceptableOrUnknown(data['created_at']!, _createdAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_createdAtMeta);
+    }
+    if (data.containsKey('updated_at')) {
+      context.handle(
+        _updatedAtMeta,
+        updatedAt.isAcceptableOrUnknown(data['updated_at']!, _updatedAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_updatedAtMeta);
+    }
+    if (data.containsKey('deleted_at')) {
+      context.handle(
+        _deletedAtMeta,
+        deletedAt.isAcceptableOrUnknown(data['deleted_at']!, _deletedAtMeta),
+      );
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  ProgressPhoto map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return ProgressPhoto(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}id'],
+      )!,
+      profileId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}profile_id'],
+      )!,
+      measurementId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}measurement_id'],
+      ),
+      mediaAssetId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}media_asset_id'],
+      )!,
+      capturedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}captured_at'],
+      )!,
+      pose: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}pose'],
+      ),
+      createdAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}created_at'],
+      )!,
+      updatedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}updated_at'],
+      )!,
+      deletedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}deleted_at'],
+      ),
+    );
+  }
+
+  @override
+  $ProgressPhotosTable createAlias(String alias) {
+    return $ProgressPhotosTable(attachedDatabase, alias);
+  }
+}
+
+class ProgressPhoto extends DataClass implements Insertable<ProgressPhoto> {
+  final String id;
+  final String profileId;
+  final String? measurementId;
+  final String mediaAssetId;
+  final int capturedAt;
+  final String? pose;
+  final int createdAt;
+  final int updatedAt;
+  final int? deletedAt;
+  const ProgressPhoto({
+    required this.id,
+    required this.profileId,
+    this.measurementId,
+    required this.mediaAssetId,
+    required this.capturedAt,
+    this.pose,
+    required this.createdAt,
+    required this.updatedAt,
+    this.deletedAt,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    map['profile_id'] = Variable<String>(profileId);
+    if (!nullToAbsent || measurementId != null) {
+      map['measurement_id'] = Variable<String>(measurementId);
+    }
+    map['media_asset_id'] = Variable<String>(mediaAssetId);
+    map['captured_at'] = Variable<int>(capturedAt);
+    if (!nullToAbsent || pose != null) {
+      map['pose'] = Variable<String>(pose);
+    }
+    map['created_at'] = Variable<int>(createdAt);
+    map['updated_at'] = Variable<int>(updatedAt);
+    if (!nullToAbsent || deletedAt != null) {
+      map['deleted_at'] = Variable<int>(deletedAt);
+    }
+    return map;
+  }
+
+  ProgressPhotosCompanion toCompanion(bool nullToAbsent) {
+    return ProgressPhotosCompanion(
+      id: Value(id),
+      profileId: Value(profileId),
+      measurementId: measurementId == null && nullToAbsent
+          ? const Value.absent()
+          : Value(measurementId),
+      mediaAssetId: Value(mediaAssetId),
+      capturedAt: Value(capturedAt),
+      pose: pose == null && nullToAbsent ? const Value.absent() : Value(pose),
+      createdAt: Value(createdAt),
+      updatedAt: Value(updatedAt),
+      deletedAt: deletedAt == null && nullToAbsent
+          ? const Value.absent()
+          : Value(deletedAt),
+    );
+  }
+
+  factory ProgressPhoto.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return ProgressPhoto(
+      id: serializer.fromJson<String>(json['id']),
+      profileId: serializer.fromJson<String>(json['profileId']),
+      measurementId: serializer.fromJson<String?>(json['measurementId']),
+      mediaAssetId: serializer.fromJson<String>(json['mediaAssetId']),
+      capturedAt: serializer.fromJson<int>(json['capturedAt']),
+      pose: serializer.fromJson<String?>(json['pose']),
+      createdAt: serializer.fromJson<int>(json['createdAt']),
+      updatedAt: serializer.fromJson<int>(json['updatedAt']),
+      deletedAt: serializer.fromJson<int?>(json['deletedAt']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'profileId': serializer.toJson<String>(profileId),
+      'measurementId': serializer.toJson<String?>(measurementId),
+      'mediaAssetId': serializer.toJson<String>(mediaAssetId),
+      'capturedAt': serializer.toJson<int>(capturedAt),
+      'pose': serializer.toJson<String?>(pose),
+      'createdAt': serializer.toJson<int>(createdAt),
+      'updatedAt': serializer.toJson<int>(updatedAt),
+      'deletedAt': serializer.toJson<int?>(deletedAt),
+    };
+  }
+
+  ProgressPhoto copyWith({
+    String? id,
+    String? profileId,
+    Value<String?> measurementId = const Value.absent(),
+    String? mediaAssetId,
+    int? capturedAt,
+    Value<String?> pose = const Value.absent(),
+    int? createdAt,
+    int? updatedAt,
+    Value<int?> deletedAt = const Value.absent(),
+  }) => ProgressPhoto(
+    id: id ?? this.id,
+    profileId: profileId ?? this.profileId,
+    measurementId: measurementId.present
+        ? measurementId.value
+        : this.measurementId,
+    mediaAssetId: mediaAssetId ?? this.mediaAssetId,
+    capturedAt: capturedAt ?? this.capturedAt,
+    pose: pose.present ? pose.value : this.pose,
+    createdAt: createdAt ?? this.createdAt,
+    updatedAt: updatedAt ?? this.updatedAt,
+    deletedAt: deletedAt.present ? deletedAt.value : this.deletedAt,
+  );
+  ProgressPhoto copyWithCompanion(ProgressPhotosCompanion data) {
+    return ProgressPhoto(
+      id: data.id.present ? data.id.value : this.id,
+      profileId: data.profileId.present ? data.profileId.value : this.profileId,
+      measurementId: data.measurementId.present
+          ? data.measurementId.value
+          : this.measurementId,
+      mediaAssetId: data.mediaAssetId.present
+          ? data.mediaAssetId.value
+          : this.mediaAssetId,
+      capturedAt: data.capturedAt.present
+          ? data.capturedAt.value
+          : this.capturedAt,
+      pose: data.pose.present ? data.pose.value : this.pose,
+      createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
+      updatedAt: data.updatedAt.present ? data.updatedAt.value : this.updatedAt,
+      deletedAt: data.deletedAt.present ? data.deletedAt.value : this.deletedAt,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('ProgressPhoto(')
+          ..write('id: $id, ')
+          ..write('profileId: $profileId, ')
+          ..write('measurementId: $measurementId, ')
+          ..write('mediaAssetId: $mediaAssetId, ')
+          ..write('capturedAt: $capturedAt, ')
+          ..write('pose: $pose, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('deletedAt: $deletedAt')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    id,
+    profileId,
+    measurementId,
+    mediaAssetId,
+    capturedAt,
+    pose,
+    createdAt,
+    updatedAt,
+    deletedAt,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is ProgressPhoto &&
+          other.id == this.id &&
+          other.profileId == this.profileId &&
+          other.measurementId == this.measurementId &&
+          other.mediaAssetId == this.mediaAssetId &&
+          other.capturedAt == this.capturedAt &&
+          other.pose == this.pose &&
+          other.createdAt == this.createdAt &&
+          other.updatedAt == this.updatedAt &&
+          other.deletedAt == this.deletedAt);
+}
+
+class ProgressPhotosCompanion extends UpdateCompanion<ProgressPhoto> {
+  final Value<String> id;
+  final Value<String> profileId;
+  final Value<String?> measurementId;
+  final Value<String> mediaAssetId;
+  final Value<int> capturedAt;
+  final Value<String?> pose;
+  final Value<int> createdAt;
+  final Value<int> updatedAt;
+  final Value<int?> deletedAt;
+  final Value<int> rowid;
+  const ProgressPhotosCompanion({
+    this.id = const Value.absent(),
+    this.profileId = const Value.absent(),
+    this.measurementId = const Value.absent(),
+    this.mediaAssetId = const Value.absent(),
+    this.capturedAt = const Value.absent(),
+    this.pose = const Value.absent(),
+    this.createdAt = const Value.absent(),
+    this.updatedAt = const Value.absent(),
+    this.deletedAt = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  ProgressPhotosCompanion.insert({
+    this.id = const Value.absent(),
+    required String profileId,
+    this.measurementId = const Value.absent(),
+    required String mediaAssetId,
+    required int capturedAt,
+    this.pose = const Value.absent(),
+    required int createdAt,
+    required int updatedAt,
+    this.deletedAt = const Value.absent(),
+    this.rowid = const Value.absent(),
+  }) : profileId = Value(profileId),
+       mediaAssetId = Value(mediaAssetId),
+       capturedAt = Value(capturedAt),
+       createdAt = Value(createdAt),
+       updatedAt = Value(updatedAt);
+  static Insertable<ProgressPhoto> custom({
+    Expression<String>? id,
+    Expression<String>? profileId,
+    Expression<String>? measurementId,
+    Expression<String>? mediaAssetId,
+    Expression<int>? capturedAt,
+    Expression<String>? pose,
+    Expression<int>? createdAt,
+    Expression<int>? updatedAt,
+    Expression<int>? deletedAt,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (profileId != null) 'profile_id': profileId,
+      if (measurementId != null) 'measurement_id': measurementId,
+      if (mediaAssetId != null) 'media_asset_id': mediaAssetId,
+      if (capturedAt != null) 'captured_at': capturedAt,
+      if (pose != null) 'pose': pose,
+      if (createdAt != null) 'created_at': createdAt,
+      if (updatedAt != null) 'updated_at': updatedAt,
+      if (deletedAt != null) 'deleted_at': deletedAt,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  ProgressPhotosCompanion copyWith({
+    Value<String>? id,
+    Value<String>? profileId,
+    Value<String?>? measurementId,
+    Value<String>? mediaAssetId,
+    Value<int>? capturedAt,
+    Value<String?>? pose,
+    Value<int>? createdAt,
+    Value<int>? updatedAt,
+    Value<int?>? deletedAt,
+    Value<int>? rowid,
+  }) {
+    return ProgressPhotosCompanion(
+      id: id ?? this.id,
+      profileId: profileId ?? this.profileId,
+      measurementId: measurementId ?? this.measurementId,
+      mediaAssetId: mediaAssetId ?? this.mediaAssetId,
+      capturedAt: capturedAt ?? this.capturedAt,
+      pose: pose ?? this.pose,
+      createdAt: createdAt ?? this.createdAt,
+      updatedAt: updatedAt ?? this.updatedAt,
+      deletedAt: deletedAt ?? this.deletedAt,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (profileId.present) {
+      map['profile_id'] = Variable<String>(profileId.value);
+    }
+    if (measurementId.present) {
+      map['measurement_id'] = Variable<String>(measurementId.value);
+    }
+    if (mediaAssetId.present) {
+      map['media_asset_id'] = Variable<String>(mediaAssetId.value);
+    }
+    if (capturedAt.present) {
+      map['captured_at'] = Variable<int>(capturedAt.value);
+    }
+    if (pose.present) {
+      map['pose'] = Variable<String>(pose.value);
+    }
+    if (createdAt.present) {
+      map['created_at'] = Variable<int>(createdAt.value);
+    }
+    if (updatedAt.present) {
+      map['updated_at'] = Variable<int>(updatedAt.value);
+    }
+    if (deletedAt.present) {
+      map['deleted_at'] = Variable<int>(deletedAt.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('ProgressPhotosCompanion(')
+          ..write('id: $id, ')
+          ..write('profileId: $profileId, ')
+          ..write('measurementId: $measurementId, ')
+          ..write('mediaAssetId: $mediaAssetId, ')
+          ..write('capturedAt: $capturedAt, ')
+          ..write('pose: $pose, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('deletedAt: $deletedAt, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $VirtualJourneysTable extends VirtualJourneys
+    with TableInfo<$VirtualJourneysTable, VirtualJourney> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $VirtualJourneysTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    clientDefault: newUuidV4,
+  );
+  static const VerificationMeta _profileIdMeta = const VerificationMeta(
+    'profileId',
+  );
+  @override
+  late final GeneratedColumn<String> profileId = GeneratedColumn<String>(
+    'profile_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'REFERENCES app_profile (id) ON DELETE RESTRICT',
+    ),
+  );
+  static const VerificationMeta _nameMeta = const VerificationMeta('name');
+  @override
+  late final GeneratedColumn<String> name = GeneratedColumn<String>(
+    'name',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _descriptionMeta = const VerificationMeta(
+    'description',
+  );
+  @override
+  late final GeneratedColumn<String> description = GeneratedColumn<String>(
+    'description',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _totalDistanceMMeta = const VerificationMeta(
+    'totalDistanceM',
+  );
+  @override
+  late final GeneratedColumn<double> totalDistanceM = GeneratedColumn<double>(
+    'total_distance_m',
+    aliasedName,
+    false,
+    check: () => const CustomExpression<bool>('total_distance_m >= 0'),
+    type: DriftSqlType.double,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _mediaAssetIdMeta = const VerificationMeta(
+    'mediaAssetId',
+  );
+  @override
+  late final GeneratedColumn<String> mediaAssetId = GeneratedColumn<String>(
+    'media_asset_id',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'REFERENCES media_assets (id) ON DELETE SET NULL',
+    ),
+  );
+  static const VerificationMeta _createdAtMeta = const VerificationMeta(
+    'createdAt',
+  );
+  @override
+  late final GeneratedColumn<int> createdAt = GeneratedColumn<int>(
+    'created_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _updatedAtMeta = const VerificationMeta(
+    'updatedAt',
+  );
+  @override
+  late final GeneratedColumn<int> updatedAt = GeneratedColumn<int>(
+    'updated_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _deletedAtMeta = const VerificationMeta(
+    'deletedAt',
+  );
+  @override
+  late final GeneratedColumn<int> deletedAt = GeneratedColumn<int>(
+    'deleted_at',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    profileId,
+    name,
+    description,
+    totalDistanceM,
+    mediaAssetId,
+    createdAt,
+    updatedAt,
+    deletedAt,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'virtual_journeys';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<VirtualJourney> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    }
+    if (data.containsKey('profile_id')) {
+      context.handle(
+        _profileIdMeta,
+        profileId.isAcceptableOrUnknown(data['profile_id']!, _profileIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_profileIdMeta);
+    }
+    if (data.containsKey('name')) {
+      context.handle(
+        _nameMeta,
+        name.isAcceptableOrUnknown(data['name']!, _nameMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_nameMeta);
+    }
+    if (data.containsKey('description')) {
+      context.handle(
+        _descriptionMeta,
+        description.isAcceptableOrUnknown(
+          data['description']!,
+          _descriptionMeta,
+        ),
+      );
+    }
+    if (data.containsKey('total_distance_m')) {
+      context.handle(
+        _totalDistanceMMeta,
+        totalDistanceM.isAcceptableOrUnknown(
+          data['total_distance_m']!,
+          _totalDistanceMMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_totalDistanceMMeta);
+    }
+    if (data.containsKey('media_asset_id')) {
+      context.handle(
+        _mediaAssetIdMeta,
+        mediaAssetId.isAcceptableOrUnknown(
+          data['media_asset_id']!,
+          _mediaAssetIdMeta,
+        ),
+      );
+    }
+    if (data.containsKey('created_at')) {
+      context.handle(
+        _createdAtMeta,
+        createdAt.isAcceptableOrUnknown(data['created_at']!, _createdAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_createdAtMeta);
+    }
+    if (data.containsKey('updated_at')) {
+      context.handle(
+        _updatedAtMeta,
+        updatedAt.isAcceptableOrUnknown(data['updated_at']!, _updatedAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_updatedAtMeta);
+    }
+    if (data.containsKey('deleted_at')) {
+      context.handle(
+        _deletedAtMeta,
+        deletedAt.isAcceptableOrUnknown(data['deleted_at']!, _deletedAtMeta),
+      );
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  VirtualJourney map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return VirtualJourney(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}id'],
+      )!,
+      profileId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}profile_id'],
+      )!,
+      name: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}name'],
+      )!,
+      description: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}description'],
+      ),
+      totalDistanceM: attachedDatabase.typeMapping.read(
+        DriftSqlType.double,
+        data['${effectivePrefix}total_distance_m'],
+      )!,
+      mediaAssetId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}media_asset_id'],
+      ),
+      createdAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}created_at'],
+      )!,
+      updatedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}updated_at'],
+      )!,
+      deletedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}deleted_at'],
+      ),
+    );
+  }
+
+  @override
+  $VirtualJourneysTable createAlias(String alias) {
+    return $VirtualJourneysTable(attachedDatabase, alias);
+  }
+}
+
+class VirtualJourney extends DataClass implements Insertable<VirtualJourney> {
+  final String id;
+  final String profileId;
+  final String name;
+  final String? description;
+  final double totalDistanceM;
+  final String? mediaAssetId;
+  final int createdAt;
+  final int updatedAt;
+  final int? deletedAt;
+  const VirtualJourney({
+    required this.id,
+    required this.profileId,
+    required this.name,
+    this.description,
+    required this.totalDistanceM,
+    this.mediaAssetId,
+    required this.createdAt,
+    required this.updatedAt,
+    this.deletedAt,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    map['profile_id'] = Variable<String>(profileId);
+    map['name'] = Variable<String>(name);
+    if (!nullToAbsent || description != null) {
+      map['description'] = Variable<String>(description);
+    }
+    map['total_distance_m'] = Variable<double>(totalDistanceM);
+    if (!nullToAbsent || mediaAssetId != null) {
+      map['media_asset_id'] = Variable<String>(mediaAssetId);
+    }
+    map['created_at'] = Variable<int>(createdAt);
+    map['updated_at'] = Variable<int>(updatedAt);
+    if (!nullToAbsent || deletedAt != null) {
+      map['deleted_at'] = Variable<int>(deletedAt);
+    }
+    return map;
+  }
+
+  VirtualJourneysCompanion toCompanion(bool nullToAbsent) {
+    return VirtualJourneysCompanion(
+      id: Value(id),
+      profileId: Value(profileId),
+      name: Value(name),
+      description: description == null && nullToAbsent
+          ? const Value.absent()
+          : Value(description),
+      totalDistanceM: Value(totalDistanceM),
+      mediaAssetId: mediaAssetId == null && nullToAbsent
+          ? const Value.absent()
+          : Value(mediaAssetId),
+      createdAt: Value(createdAt),
+      updatedAt: Value(updatedAt),
+      deletedAt: deletedAt == null && nullToAbsent
+          ? const Value.absent()
+          : Value(deletedAt),
+    );
+  }
+
+  factory VirtualJourney.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return VirtualJourney(
+      id: serializer.fromJson<String>(json['id']),
+      profileId: serializer.fromJson<String>(json['profileId']),
+      name: serializer.fromJson<String>(json['name']),
+      description: serializer.fromJson<String?>(json['description']),
+      totalDistanceM: serializer.fromJson<double>(json['totalDistanceM']),
+      mediaAssetId: serializer.fromJson<String?>(json['mediaAssetId']),
+      createdAt: serializer.fromJson<int>(json['createdAt']),
+      updatedAt: serializer.fromJson<int>(json['updatedAt']),
+      deletedAt: serializer.fromJson<int?>(json['deletedAt']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'profileId': serializer.toJson<String>(profileId),
+      'name': serializer.toJson<String>(name),
+      'description': serializer.toJson<String?>(description),
+      'totalDistanceM': serializer.toJson<double>(totalDistanceM),
+      'mediaAssetId': serializer.toJson<String?>(mediaAssetId),
+      'createdAt': serializer.toJson<int>(createdAt),
+      'updatedAt': serializer.toJson<int>(updatedAt),
+      'deletedAt': serializer.toJson<int?>(deletedAt),
+    };
+  }
+
+  VirtualJourney copyWith({
+    String? id,
+    String? profileId,
+    String? name,
+    Value<String?> description = const Value.absent(),
+    double? totalDistanceM,
+    Value<String?> mediaAssetId = const Value.absent(),
+    int? createdAt,
+    int? updatedAt,
+    Value<int?> deletedAt = const Value.absent(),
+  }) => VirtualJourney(
+    id: id ?? this.id,
+    profileId: profileId ?? this.profileId,
+    name: name ?? this.name,
+    description: description.present ? description.value : this.description,
+    totalDistanceM: totalDistanceM ?? this.totalDistanceM,
+    mediaAssetId: mediaAssetId.present ? mediaAssetId.value : this.mediaAssetId,
+    createdAt: createdAt ?? this.createdAt,
+    updatedAt: updatedAt ?? this.updatedAt,
+    deletedAt: deletedAt.present ? deletedAt.value : this.deletedAt,
+  );
+  VirtualJourney copyWithCompanion(VirtualJourneysCompanion data) {
+    return VirtualJourney(
+      id: data.id.present ? data.id.value : this.id,
+      profileId: data.profileId.present ? data.profileId.value : this.profileId,
+      name: data.name.present ? data.name.value : this.name,
+      description: data.description.present
+          ? data.description.value
+          : this.description,
+      totalDistanceM: data.totalDistanceM.present
+          ? data.totalDistanceM.value
+          : this.totalDistanceM,
+      mediaAssetId: data.mediaAssetId.present
+          ? data.mediaAssetId.value
+          : this.mediaAssetId,
+      createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
+      updatedAt: data.updatedAt.present ? data.updatedAt.value : this.updatedAt,
+      deletedAt: data.deletedAt.present ? data.deletedAt.value : this.deletedAt,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('VirtualJourney(')
+          ..write('id: $id, ')
+          ..write('profileId: $profileId, ')
+          ..write('name: $name, ')
+          ..write('description: $description, ')
+          ..write('totalDistanceM: $totalDistanceM, ')
+          ..write('mediaAssetId: $mediaAssetId, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('deletedAt: $deletedAt')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    id,
+    profileId,
+    name,
+    description,
+    totalDistanceM,
+    mediaAssetId,
+    createdAt,
+    updatedAt,
+    deletedAt,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is VirtualJourney &&
+          other.id == this.id &&
+          other.profileId == this.profileId &&
+          other.name == this.name &&
+          other.description == this.description &&
+          other.totalDistanceM == this.totalDistanceM &&
+          other.mediaAssetId == this.mediaAssetId &&
+          other.createdAt == this.createdAt &&
+          other.updatedAt == this.updatedAt &&
+          other.deletedAt == this.deletedAt);
+}
+
+class VirtualJourneysCompanion extends UpdateCompanion<VirtualJourney> {
+  final Value<String> id;
+  final Value<String> profileId;
+  final Value<String> name;
+  final Value<String?> description;
+  final Value<double> totalDistanceM;
+  final Value<String?> mediaAssetId;
+  final Value<int> createdAt;
+  final Value<int> updatedAt;
+  final Value<int?> deletedAt;
+  final Value<int> rowid;
+  const VirtualJourneysCompanion({
+    this.id = const Value.absent(),
+    this.profileId = const Value.absent(),
+    this.name = const Value.absent(),
+    this.description = const Value.absent(),
+    this.totalDistanceM = const Value.absent(),
+    this.mediaAssetId = const Value.absent(),
+    this.createdAt = const Value.absent(),
+    this.updatedAt = const Value.absent(),
+    this.deletedAt = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  VirtualJourneysCompanion.insert({
+    this.id = const Value.absent(),
+    required String profileId,
+    required String name,
+    this.description = const Value.absent(),
+    required double totalDistanceM,
+    this.mediaAssetId = const Value.absent(),
+    required int createdAt,
+    required int updatedAt,
+    this.deletedAt = const Value.absent(),
+    this.rowid = const Value.absent(),
+  }) : profileId = Value(profileId),
+       name = Value(name),
+       totalDistanceM = Value(totalDistanceM),
+       createdAt = Value(createdAt),
+       updatedAt = Value(updatedAt);
+  static Insertable<VirtualJourney> custom({
+    Expression<String>? id,
+    Expression<String>? profileId,
+    Expression<String>? name,
+    Expression<String>? description,
+    Expression<double>? totalDistanceM,
+    Expression<String>? mediaAssetId,
+    Expression<int>? createdAt,
+    Expression<int>? updatedAt,
+    Expression<int>? deletedAt,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (profileId != null) 'profile_id': profileId,
+      if (name != null) 'name': name,
+      if (description != null) 'description': description,
+      if (totalDistanceM != null) 'total_distance_m': totalDistanceM,
+      if (mediaAssetId != null) 'media_asset_id': mediaAssetId,
+      if (createdAt != null) 'created_at': createdAt,
+      if (updatedAt != null) 'updated_at': updatedAt,
+      if (deletedAt != null) 'deleted_at': deletedAt,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  VirtualJourneysCompanion copyWith({
+    Value<String>? id,
+    Value<String>? profileId,
+    Value<String>? name,
+    Value<String?>? description,
+    Value<double>? totalDistanceM,
+    Value<String?>? mediaAssetId,
+    Value<int>? createdAt,
+    Value<int>? updatedAt,
+    Value<int?>? deletedAt,
+    Value<int>? rowid,
+  }) {
+    return VirtualJourneysCompanion(
+      id: id ?? this.id,
+      profileId: profileId ?? this.profileId,
+      name: name ?? this.name,
+      description: description ?? this.description,
+      totalDistanceM: totalDistanceM ?? this.totalDistanceM,
+      mediaAssetId: mediaAssetId ?? this.mediaAssetId,
+      createdAt: createdAt ?? this.createdAt,
+      updatedAt: updatedAt ?? this.updatedAt,
+      deletedAt: deletedAt ?? this.deletedAt,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (profileId.present) {
+      map['profile_id'] = Variable<String>(profileId.value);
+    }
+    if (name.present) {
+      map['name'] = Variable<String>(name.value);
+    }
+    if (description.present) {
+      map['description'] = Variable<String>(description.value);
+    }
+    if (totalDistanceM.present) {
+      map['total_distance_m'] = Variable<double>(totalDistanceM.value);
+    }
+    if (mediaAssetId.present) {
+      map['media_asset_id'] = Variable<String>(mediaAssetId.value);
+    }
+    if (createdAt.present) {
+      map['created_at'] = Variable<int>(createdAt.value);
+    }
+    if (updatedAt.present) {
+      map['updated_at'] = Variable<int>(updatedAt.value);
+    }
+    if (deletedAt.present) {
+      map['deleted_at'] = Variable<int>(deletedAt.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('VirtualJourneysCompanion(')
+          ..write('id: $id, ')
+          ..write('profileId: $profileId, ')
+          ..write('name: $name, ')
+          ..write('description: $description, ')
+          ..write('totalDistanceM: $totalDistanceM, ')
+          ..write('mediaAssetId: $mediaAssetId, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('deletedAt: $deletedAt, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $CardioSessionsTable extends CardioSessions
+    with TableInfo<$CardioSessionsTable, CardioSession> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $CardioSessionsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    clientDefault: newUuidV4,
+  );
+  static const VerificationMeta _profileIdMeta = const VerificationMeta(
+    'profileId',
+  );
+  @override
+  late final GeneratedColumn<String> profileId = GeneratedColumn<String>(
+    'profile_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'REFERENCES app_profile (id) ON DELETE RESTRICT',
+    ),
+  );
+  static const VerificationMeta _workoutSessionIdMeta = const VerificationMeta(
+    'workoutSessionId',
+  );
+  @override
+  late final GeneratedColumn<String> workoutSessionId = GeneratedColumn<String>(
+    'workout_session_id',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'REFERENCES workout_sessions (id) ON DELETE SET NULL',
+    ),
+  );
+  static const VerificationMeta _guidedTemplateIdMeta = const VerificationMeta(
+    'guidedTemplateId',
+  );
+  @override
+  late final GeneratedColumn<String> guidedTemplateId = GeneratedColumn<String>(
+    'guided_template_id',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'REFERENCES cardio_guided_templates (id) ON DELETE SET NULL',
+    ),
+  );
+  static const VerificationMeta _journeyIdMeta = const VerificationMeta(
+    'journeyId',
+  );
+  @override
+  late final GeneratedColumn<String> journeyId = GeneratedColumn<String>(
+    'journey_id',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'REFERENCES virtual_journeys (id) ON DELETE SET NULL',
+    ),
+  );
+  static const VerificationMeta _activityTypeMeta = const VerificationMeta(
+    'activityType',
+  );
+  @override
+  late final GeneratedColumn<String> activityType = GeneratedColumn<String>(
+    'activity_type',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _statusMeta = const VerificationMeta('status');
+  @override
+  late final GeneratedColumn<String> status = GeneratedColumn<String>(
+    'status',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _startedAtMeta = const VerificationMeta(
+    'startedAt',
+  );
+  @override
+  late final GeneratedColumn<int> startedAt = GeneratedColumn<int>(
+    'started_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _finishedAtMeta = const VerificationMeta(
+    'finishedAt',
+  );
+  @override
+  late final GeneratedColumn<int> finishedAt = GeneratedColumn<int>(
+    'finished_at',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _durationMsMeta = const VerificationMeta(
+    'durationMs',
+  );
+  @override
+  late final GeneratedColumn<int> durationMs = GeneratedColumn<int>(
+    'duration_ms',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _distanceMMeta = const VerificationMeta(
+    'distanceM',
+  );
+  @override
+  late final GeneratedColumn<double> distanceM = GeneratedColumn<double>(
+    'distance_m',
+    aliasedName,
+    true,
+    type: DriftSqlType.double,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _caloriesKcalMeta = const VerificationMeta(
+    'caloriesKcal',
+  );
+  @override
+  late final GeneratedColumn<double> caloriesKcal = GeneratedColumn<double>(
+    'calories_kcal',
+    aliasedName,
+    true,
+    type: DriftSqlType.double,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _notesMeta = const VerificationMeta('notes');
+  @override
+  late final GeneratedColumn<String> notes = GeneratedColumn<String>(
+    'notes',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _createdAtMeta = const VerificationMeta(
+    'createdAt',
+  );
+  @override
+  late final GeneratedColumn<int> createdAt = GeneratedColumn<int>(
+    'created_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _updatedAtMeta = const VerificationMeta(
+    'updatedAt',
+  );
+  @override
+  late final GeneratedColumn<int> updatedAt = GeneratedColumn<int>(
+    'updated_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _deletedAtMeta = const VerificationMeta(
+    'deletedAt',
+  );
+  @override
+  late final GeneratedColumn<int> deletedAt = GeneratedColumn<int>(
+    'deleted_at',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    profileId,
+    workoutSessionId,
+    guidedTemplateId,
+    journeyId,
+    activityType,
+    status,
+    startedAt,
+    finishedAt,
+    durationMs,
+    distanceM,
+    caloriesKcal,
+    notes,
+    createdAt,
+    updatedAt,
+    deletedAt,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'cardio_sessions';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<CardioSession> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    }
+    if (data.containsKey('profile_id')) {
+      context.handle(
+        _profileIdMeta,
+        profileId.isAcceptableOrUnknown(data['profile_id']!, _profileIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_profileIdMeta);
+    }
+    if (data.containsKey('workout_session_id')) {
+      context.handle(
+        _workoutSessionIdMeta,
+        workoutSessionId.isAcceptableOrUnknown(
+          data['workout_session_id']!,
+          _workoutSessionIdMeta,
+        ),
+      );
+    }
+    if (data.containsKey('guided_template_id')) {
+      context.handle(
+        _guidedTemplateIdMeta,
+        guidedTemplateId.isAcceptableOrUnknown(
+          data['guided_template_id']!,
+          _guidedTemplateIdMeta,
+        ),
+      );
+    }
+    if (data.containsKey('journey_id')) {
+      context.handle(
+        _journeyIdMeta,
+        journeyId.isAcceptableOrUnknown(data['journey_id']!, _journeyIdMeta),
+      );
+    }
+    if (data.containsKey('activity_type')) {
+      context.handle(
+        _activityTypeMeta,
+        activityType.isAcceptableOrUnknown(
+          data['activity_type']!,
+          _activityTypeMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_activityTypeMeta);
+    }
+    if (data.containsKey('status')) {
+      context.handle(
+        _statusMeta,
+        status.isAcceptableOrUnknown(data['status']!, _statusMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_statusMeta);
+    }
+    if (data.containsKey('started_at')) {
+      context.handle(
+        _startedAtMeta,
+        startedAt.isAcceptableOrUnknown(data['started_at']!, _startedAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_startedAtMeta);
+    }
+    if (data.containsKey('finished_at')) {
+      context.handle(
+        _finishedAtMeta,
+        finishedAt.isAcceptableOrUnknown(data['finished_at']!, _finishedAtMeta),
+      );
+    }
+    if (data.containsKey('duration_ms')) {
+      context.handle(
+        _durationMsMeta,
+        durationMs.isAcceptableOrUnknown(data['duration_ms']!, _durationMsMeta),
+      );
+    }
+    if (data.containsKey('distance_m')) {
+      context.handle(
+        _distanceMMeta,
+        distanceM.isAcceptableOrUnknown(data['distance_m']!, _distanceMMeta),
+      );
+    }
+    if (data.containsKey('calories_kcal')) {
+      context.handle(
+        _caloriesKcalMeta,
+        caloriesKcal.isAcceptableOrUnknown(
+          data['calories_kcal']!,
+          _caloriesKcalMeta,
+        ),
+      );
+    }
+    if (data.containsKey('notes')) {
+      context.handle(
+        _notesMeta,
+        notes.isAcceptableOrUnknown(data['notes']!, _notesMeta),
+      );
+    }
+    if (data.containsKey('created_at')) {
+      context.handle(
+        _createdAtMeta,
+        createdAt.isAcceptableOrUnknown(data['created_at']!, _createdAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_createdAtMeta);
+    }
+    if (data.containsKey('updated_at')) {
+      context.handle(
+        _updatedAtMeta,
+        updatedAt.isAcceptableOrUnknown(data['updated_at']!, _updatedAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_updatedAtMeta);
+    }
+    if (data.containsKey('deleted_at')) {
+      context.handle(
+        _deletedAtMeta,
+        deletedAt.isAcceptableOrUnknown(data['deleted_at']!, _deletedAtMeta),
+      );
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  CardioSession map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return CardioSession(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}id'],
+      )!,
+      profileId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}profile_id'],
+      )!,
+      workoutSessionId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}workout_session_id'],
+      ),
+      guidedTemplateId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}guided_template_id'],
+      ),
+      journeyId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}journey_id'],
+      ),
+      activityType: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}activity_type'],
+      )!,
+      status: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}status'],
+      )!,
+      startedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}started_at'],
+      )!,
+      finishedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}finished_at'],
+      ),
+      durationMs: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}duration_ms'],
+      ),
+      distanceM: attachedDatabase.typeMapping.read(
+        DriftSqlType.double,
+        data['${effectivePrefix}distance_m'],
+      ),
+      caloriesKcal: attachedDatabase.typeMapping.read(
+        DriftSqlType.double,
+        data['${effectivePrefix}calories_kcal'],
+      ),
+      notes: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}notes'],
+      ),
+      createdAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}created_at'],
+      )!,
+      updatedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}updated_at'],
+      )!,
+      deletedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}deleted_at'],
+      ),
+    );
+  }
+
+  @override
+  $CardioSessionsTable createAlias(String alias) {
+    return $CardioSessionsTable(attachedDatabase, alias);
+  }
+}
+
+class CardioSession extends DataClass implements Insertable<CardioSession> {
+  final String id;
+  final String profileId;
+  final String? workoutSessionId;
+  final String? guidedTemplateId;
+  final String? journeyId;
+  final String activityType;
+  final String status;
+  final int startedAt;
+  final int? finishedAt;
+  final int? durationMs;
+  final double? distanceM;
+  final double? caloriesKcal;
+  final String? notes;
+  final int createdAt;
+  final int updatedAt;
+  final int? deletedAt;
+  const CardioSession({
+    required this.id,
+    required this.profileId,
+    this.workoutSessionId,
+    this.guidedTemplateId,
+    this.journeyId,
+    required this.activityType,
+    required this.status,
+    required this.startedAt,
+    this.finishedAt,
+    this.durationMs,
+    this.distanceM,
+    this.caloriesKcal,
+    this.notes,
+    required this.createdAt,
+    required this.updatedAt,
+    this.deletedAt,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    map['profile_id'] = Variable<String>(profileId);
+    if (!nullToAbsent || workoutSessionId != null) {
+      map['workout_session_id'] = Variable<String>(workoutSessionId);
+    }
+    if (!nullToAbsent || guidedTemplateId != null) {
+      map['guided_template_id'] = Variable<String>(guidedTemplateId);
+    }
+    if (!nullToAbsent || journeyId != null) {
+      map['journey_id'] = Variable<String>(journeyId);
+    }
+    map['activity_type'] = Variable<String>(activityType);
+    map['status'] = Variable<String>(status);
+    map['started_at'] = Variable<int>(startedAt);
+    if (!nullToAbsent || finishedAt != null) {
+      map['finished_at'] = Variable<int>(finishedAt);
+    }
+    if (!nullToAbsent || durationMs != null) {
+      map['duration_ms'] = Variable<int>(durationMs);
+    }
+    if (!nullToAbsent || distanceM != null) {
+      map['distance_m'] = Variable<double>(distanceM);
+    }
+    if (!nullToAbsent || caloriesKcal != null) {
+      map['calories_kcal'] = Variable<double>(caloriesKcal);
+    }
+    if (!nullToAbsent || notes != null) {
+      map['notes'] = Variable<String>(notes);
+    }
+    map['created_at'] = Variable<int>(createdAt);
+    map['updated_at'] = Variable<int>(updatedAt);
+    if (!nullToAbsent || deletedAt != null) {
+      map['deleted_at'] = Variable<int>(deletedAt);
+    }
+    return map;
+  }
+
+  CardioSessionsCompanion toCompanion(bool nullToAbsent) {
+    return CardioSessionsCompanion(
+      id: Value(id),
+      profileId: Value(profileId),
+      workoutSessionId: workoutSessionId == null && nullToAbsent
+          ? const Value.absent()
+          : Value(workoutSessionId),
+      guidedTemplateId: guidedTemplateId == null && nullToAbsent
+          ? const Value.absent()
+          : Value(guidedTemplateId),
+      journeyId: journeyId == null && nullToAbsent
+          ? const Value.absent()
+          : Value(journeyId),
+      activityType: Value(activityType),
+      status: Value(status),
+      startedAt: Value(startedAt),
+      finishedAt: finishedAt == null && nullToAbsent
+          ? const Value.absent()
+          : Value(finishedAt),
+      durationMs: durationMs == null && nullToAbsent
+          ? const Value.absent()
+          : Value(durationMs),
+      distanceM: distanceM == null && nullToAbsent
+          ? const Value.absent()
+          : Value(distanceM),
+      caloriesKcal: caloriesKcal == null && nullToAbsent
+          ? const Value.absent()
+          : Value(caloriesKcal),
+      notes: notes == null && nullToAbsent
+          ? const Value.absent()
+          : Value(notes),
+      createdAt: Value(createdAt),
+      updatedAt: Value(updatedAt),
+      deletedAt: deletedAt == null && nullToAbsent
+          ? const Value.absent()
+          : Value(deletedAt),
+    );
+  }
+
+  factory CardioSession.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return CardioSession(
+      id: serializer.fromJson<String>(json['id']),
+      profileId: serializer.fromJson<String>(json['profileId']),
+      workoutSessionId: serializer.fromJson<String?>(json['workoutSessionId']),
+      guidedTemplateId: serializer.fromJson<String?>(json['guidedTemplateId']),
+      journeyId: serializer.fromJson<String?>(json['journeyId']),
+      activityType: serializer.fromJson<String>(json['activityType']),
+      status: serializer.fromJson<String>(json['status']),
+      startedAt: serializer.fromJson<int>(json['startedAt']),
+      finishedAt: serializer.fromJson<int?>(json['finishedAt']),
+      durationMs: serializer.fromJson<int?>(json['durationMs']),
+      distanceM: serializer.fromJson<double?>(json['distanceM']),
+      caloriesKcal: serializer.fromJson<double?>(json['caloriesKcal']),
+      notes: serializer.fromJson<String?>(json['notes']),
+      createdAt: serializer.fromJson<int>(json['createdAt']),
+      updatedAt: serializer.fromJson<int>(json['updatedAt']),
+      deletedAt: serializer.fromJson<int?>(json['deletedAt']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'profileId': serializer.toJson<String>(profileId),
+      'workoutSessionId': serializer.toJson<String?>(workoutSessionId),
+      'guidedTemplateId': serializer.toJson<String?>(guidedTemplateId),
+      'journeyId': serializer.toJson<String?>(journeyId),
+      'activityType': serializer.toJson<String>(activityType),
+      'status': serializer.toJson<String>(status),
+      'startedAt': serializer.toJson<int>(startedAt),
+      'finishedAt': serializer.toJson<int?>(finishedAt),
+      'durationMs': serializer.toJson<int?>(durationMs),
+      'distanceM': serializer.toJson<double?>(distanceM),
+      'caloriesKcal': serializer.toJson<double?>(caloriesKcal),
+      'notes': serializer.toJson<String?>(notes),
+      'createdAt': serializer.toJson<int>(createdAt),
+      'updatedAt': serializer.toJson<int>(updatedAt),
+      'deletedAt': serializer.toJson<int?>(deletedAt),
+    };
+  }
+
+  CardioSession copyWith({
+    String? id,
+    String? profileId,
+    Value<String?> workoutSessionId = const Value.absent(),
+    Value<String?> guidedTemplateId = const Value.absent(),
+    Value<String?> journeyId = const Value.absent(),
+    String? activityType,
+    String? status,
+    int? startedAt,
+    Value<int?> finishedAt = const Value.absent(),
+    Value<int?> durationMs = const Value.absent(),
+    Value<double?> distanceM = const Value.absent(),
+    Value<double?> caloriesKcal = const Value.absent(),
+    Value<String?> notes = const Value.absent(),
+    int? createdAt,
+    int? updatedAt,
+    Value<int?> deletedAt = const Value.absent(),
+  }) => CardioSession(
+    id: id ?? this.id,
+    profileId: profileId ?? this.profileId,
+    workoutSessionId: workoutSessionId.present
+        ? workoutSessionId.value
+        : this.workoutSessionId,
+    guidedTemplateId: guidedTemplateId.present
+        ? guidedTemplateId.value
+        : this.guidedTemplateId,
+    journeyId: journeyId.present ? journeyId.value : this.journeyId,
+    activityType: activityType ?? this.activityType,
+    status: status ?? this.status,
+    startedAt: startedAt ?? this.startedAt,
+    finishedAt: finishedAt.present ? finishedAt.value : this.finishedAt,
+    durationMs: durationMs.present ? durationMs.value : this.durationMs,
+    distanceM: distanceM.present ? distanceM.value : this.distanceM,
+    caloriesKcal: caloriesKcal.present ? caloriesKcal.value : this.caloriesKcal,
+    notes: notes.present ? notes.value : this.notes,
+    createdAt: createdAt ?? this.createdAt,
+    updatedAt: updatedAt ?? this.updatedAt,
+    deletedAt: deletedAt.present ? deletedAt.value : this.deletedAt,
+  );
+  CardioSession copyWithCompanion(CardioSessionsCompanion data) {
+    return CardioSession(
+      id: data.id.present ? data.id.value : this.id,
+      profileId: data.profileId.present ? data.profileId.value : this.profileId,
+      workoutSessionId: data.workoutSessionId.present
+          ? data.workoutSessionId.value
+          : this.workoutSessionId,
+      guidedTemplateId: data.guidedTemplateId.present
+          ? data.guidedTemplateId.value
+          : this.guidedTemplateId,
+      journeyId: data.journeyId.present ? data.journeyId.value : this.journeyId,
+      activityType: data.activityType.present
+          ? data.activityType.value
+          : this.activityType,
+      status: data.status.present ? data.status.value : this.status,
+      startedAt: data.startedAt.present ? data.startedAt.value : this.startedAt,
+      finishedAt: data.finishedAt.present
+          ? data.finishedAt.value
+          : this.finishedAt,
+      durationMs: data.durationMs.present
+          ? data.durationMs.value
+          : this.durationMs,
+      distanceM: data.distanceM.present ? data.distanceM.value : this.distanceM,
+      caloriesKcal: data.caloriesKcal.present
+          ? data.caloriesKcal.value
+          : this.caloriesKcal,
+      notes: data.notes.present ? data.notes.value : this.notes,
+      createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
+      updatedAt: data.updatedAt.present ? data.updatedAt.value : this.updatedAt,
+      deletedAt: data.deletedAt.present ? data.deletedAt.value : this.deletedAt,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('CardioSession(')
+          ..write('id: $id, ')
+          ..write('profileId: $profileId, ')
+          ..write('workoutSessionId: $workoutSessionId, ')
+          ..write('guidedTemplateId: $guidedTemplateId, ')
+          ..write('journeyId: $journeyId, ')
+          ..write('activityType: $activityType, ')
+          ..write('status: $status, ')
+          ..write('startedAt: $startedAt, ')
+          ..write('finishedAt: $finishedAt, ')
+          ..write('durationMs: $durationMs, ')
+          ..write('distanceM: $distanceM, ')
+          ..write('caloriesKcal: $caloriesKcal, ')
+          ..write('notes: $notes, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('deletedAt: $deletedAt')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    id,
+    profileId,
+    workoutSessionId,
+    guidedTemplateId,
+    journeyId,
+    activityType,
+    status,
+    startedAt,
+    finishedAt,
+    durationMs,
+    distanceM,
+    caloriesKcal,
+    notes,
+    createdAt,
+    updatedAt,
+    deletedAt,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is CardioSession &&
+          other.id == this.id &&
+          other.profileId == this.profileId &&
+          other.workoutSessionId == this.workoutSessionId &&
+          other.guidedTemplateId == this.guidedTemplateId &&
+          other.journeyId == this.journeyId &&
+          other.activityType == this.activityType &&
+          other.status == this.status &&
+          other.startedAt == this.startedAt &&
+          other.finishedAt == this.finishedAt &&
+          other.durationMs == this.durationMs &&
+          other.distanceM == this.distanceM &&
+          other.caloriesKcal == this.caloriesKcal &&
+          other.notes == this.notes &&
+          other.createdAt == this.createdAt &&
+          other.updatedAt == this.updatedAt &&
+          other.deletedAt == this.deletedAt);
+}
+
+class CardioSessionsCompanion extends UpdateCompanion<CardioSession> {
+  final Value<String> id;
+  final Value<String> profileId;
+  final Value<String?> workoutSessionId;
+  final Value<String?> guidedTemplateId;
+  final Value<String?> journeyId;
+  final Value<String> activityType;
+  final Value<String> status;
+  final Value<int> startedAt;
+  final Value<int?> finishedAt;
+  final Value<int?> durationMs;
+  final Value<double?> distanceM;
+  final Value<double?> caloriesKcal;
+  final Value<String?> notes;
+  final Value<int> createdAt;
+  final Value<int> updatedAt;
+  final Value<int?> deletedAt;
+  final Value<int> rowid;
+  const CardioSessionsCompanion({
+    this.id = const Value.absent(),
+    this.profileId = const Value.absent(),
+    this.workoutSessionId = const Value.absent(),
+    this.guidedTemplateId = const Value.absent(),
+    this.journeyId = const Value.absent(),
+    this.activityType = const Value.absent(),
+    this.status = const Value.absent(),
+    this.startedAt = const Value.absent(),
+    this.finishedAt = const Value.absent(),
+    this.durationMs = const Value.absent(),
+    this.distanceM = const Value.absent(),
+    this.caloriesKcal = const Value.absent(),
+    this.notes = const Value.absent(),
+    this.createdAt = const Value.absent(),
+    this.updatedAt = const Value.absent(),
+    this.deletedAt = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  CardioSessionsCompanion.insert({
+    this.id = const Value.absent(),
+    required String profileId,
+    this.workoutSessionId = const Value.absent(),
+    this.guidedTemplateId = const Value.absent(),
+    this.journeyId = const Value.absent(),
+    required String activityType,
+    required String status,
+    required int startedAt,
+    this.finishedAt = const Value.absent(),
+    this.durationMs = const Value.absent(),
+    this.distanceM = const Value.absent(),
+    this.caloriesKcal = const Value.absent(),
+    this.notes = const Value.absent(),
+    required int createdAt,
+    required int updatedAt,
+    this.deletedAt = const Value.absent(),
+    this.rowid = const Value.absent(),
+  }) : profileId = Value(profileId),
+       activityType = Value(activityType),
+       status = Value(status),
+       startedAt = Value(startedAt),
+       createdAt = Value(createdAt),
+       updatedAt = Value(updatedAt);
+  static Insertable<CardioSession> custom({
+    Expression<String>? id,
+    Expression<String>? profileId,
+    Expression<String>? workoutSessionId,
+    Expression<String>? guidedTemplateId,
+    Expression<String>? journeyId,
+    Expression<String>? activityType,
+    Expression<String>? status,
+    Expression<int>? startedAt,
+    Expression<int>? finishedAt,
+    Expression<int>? durationMs,
+    Expression<double>? distanceM,
+    Expression<double>? caloriesKcal,
+    Expression<String>? notes,
+    Expression<int>? createdAt,
+    Expression<int>? updatedAt,
+    Expression<int>? deletedAt,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (profileId != null) 'profile_id': profileId,
+      if (workoutSessionId != null) 'workout_session_id': workoutSessionId,
+      if (guidedTemplateId != null) 'guided_template_id': guidedTemplateId,
+      if (journeyId != null) 'journey_id': journeyId,
+      if (activityType != null) 'activity_type': activityType,
+      if (status != null) 'status': status,
+      if (startedAt != null) 'started_at': startedAt,
+      if (finishedAt != null) 'finished_at': finishedAt,
+      if (durationMs != null) 'duration_ms': durationMs,
+      if (distanceM != null) 'distance_m': distanceM,
+      if (caloriesKcal != null) 'calories_kcal': caloriesKcal,
+      if (notes != null) 'notes': notes,
+      if (createdAt != null) 'created_at': createdAt,
+      if (updatedAt != null) 'updated_at': updatedAt,
+      if (deletedAt != null) 'deleted_at': deletedAt,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  CardioSessionsCompanion copyWith({
+    Value<String>? id,
+    Value<String>? profileId,
+    Value<String?>? workoutSessionId,
+    Value<String?>? guidedTemplateId,
+    Value<String?>? journeyId,
+    Value<String>? activityType,
+    Value<String>? status,
+    Value<int>? startedAt,
+    Value<int?>? finishedAt,
+    Value<int?>? durationMs,
+    Value<double?>? distanceM,
+    Value<double?>? caloriesKcal,
+    Value<String?>? notes,
+    Value<int>? createdAt,
+    Value<int>? updatedAt,
+    Value<int?>? deletedAt,
+    Value<int>? rowid,
+  }) {
+    return CardioSessionsCompanion(
+      id: id ?? this.id,
+      profileId: profileId ?? this.profileId,
+      workoutSessionId: workoutSessionId ?? this.workoutSessionId,
+      guidedTemplateId: guidedTemplateId ?? this.guidedTemplateId,
+      journeyId: journeyId ?? this.journeyId,
+      activityType: activityType ?? this.activityType,
+      status: status ?? this.status,
+      startedAt: startedAt ?? this.startedAt,
+      finishedAt: finishedAt ?? this.finishedAt,
+      durationMs: durationMs ?? this.durationMs,
+      distanceM: distanceM ?? this.distanceM,
+      caloriesKcal: caloriesKcal ?? this.caloriesKcal,
+      notes: notes ?? this.notes,
+      createdAt: createdAt ?? this.createdAt,
+      updatedAt: updatedAt ?? this.updatedAt,
+      deletedAt: deletedAt ?? this.deletedAt,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (profileId.present) {
+      map['profile_id'] = Variable<String>(profileId.value);
+    }
+    if (workoutSessionId.present) {
+      map['workout_session_id'] = Variable<String>(workoutSessionId.value);
+    }
+    if (guidedTemplateId.present) {
+      map['guided_template_id'] = Variable<String>(guidedTemplateId.value);
+    }
+    if (journeyId.present) {
+      map['journey_id'] = Variable<String>(journeyId.value);
+    }
+    if (activityType.present) {
+      map['activity_type'] = Variable<String>(activityType.value);
+    }
+    if (status.present) {
+      map['status'] = Variable<String>(status.value);
+    }
+    if (startedAt.present) {
+      map['started_at'] = Variable<int>(startedAt.value);
+    }
+    if (finishedAt.present) {
+      map['finished_at'] = Variable<int>(finishedAt.value);
+    }
+    if (durationMs.present) {
+      map['duration_ms'] = Variable<int>(durationMs.value);
+    }
+    if (distanceM.present) {
+      map['distance_m'] = Variable<double>(distanceM.value);
+    }
+    if (caloriesKcal.present) {
+      map['calories_kcal'] = Variable<double>(caloriesKcal.value);
+    }
+    if (notes.present) {
+      map['notes'] = Variable<String>(notes.value);
+    }
+    if (createdAt.present) {
+      map['created_at'] = Variable<int>(createdAt.value);
+    }
+    if (updatedAt.present) {
+      map['updated_at'] = Variable<int>(updatedAt.value);
+    }
+    if (deletedAt.present) {
+      map['deleted_at'] = Variable<int>(deletedAt.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('CardioSessionsCompanion(')
+          ..write('id: $id, ')
+          ..write('profileId: $profileId, ')
+          ..write('workoutSessionId: $workoutSessionId, ')
+          ..write('guidedTemplateId: $guidedTemplateId, ')
+          ..write('journeyId: $journeyId, ')
+          ..write('activityType: $activityType, ')
+          ..write('status: $status, ')
+          ..write('startedAt: $startedAt, ')
+          ..write('finishedAt: $finishedAt, ')
+          ..write('durationMs: $durationMs, ')
+          ..write('distanceM: $distanceM, ')
+          ..write('caloriesKcal: $caloriesKcal, ')
+          ..write('notes: $notes, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('deletedAt: $deletedAt, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $TreadmillSegmentsTable extends TreadmillSegments
+    with TableInfo<$TreadmillSegmentsTable, TreadmillSegment> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $TreadmillSegmentsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    clientDefault: newUuidV4,
+  );
+  static const VerificationMeta _cardioSessionIdMeta = const VerificationMeta(
+    'cardioSessionId',
+  );
+  @override
+  late final GeneratedColumn<String> cardioSessionId = GeneratedColumn<String>(
+    'cardio_session_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'REFERENCES cardio_sessions (id) ON DELETE CASCADE',
+    ),
+  );
+  static const VerificationMeta _segmentNumberMeta = const VerificationMeta(
+    'segmentNumber',
+  );
+  @override
+  late final GeneratedColumn<int> segmentNumber = GeneratedColumn<int>(
+    'segment_number',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _startedAtMeta = const VerificationMeta(
+    'startedAt',
+  );
+  @override
+  late final GeneratedColumn<int> startedAt = GeneratedColumn<int>(
+    'started_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _durationMsMeta = const VerificationMeta(
+    'durationMs',
+  );
+  @override
+  late final GeneratedColumn<int> durationMs = GeneratedColumn<int>(
+    'duration_ms',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _distanceMMeta = const VerificationMeta(
+    'distanceM',
+  );
+  @override
+  late final GeneratedColumn<double> distanceM = GeneratedColumn<double>(
+    'distance_m',
+    aliasedName,
+    true,
+    type: DriftSqlType.double,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _speedKphMeta = const VerificationMeta(
+    'speedKph',
+  );
+  @override
+  late final GeneratedColumn<double> speedKph = GeneratedColumn<double>(
+    'speed_kph',
+    aliasedName,
+    true,
+    type: DriftSqlType.double,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _inclinePercentMeta = const VerificationMeta(
+    'inclinePercent',
+  );
+  @override
+  late final GeneratedColumn<double> inclinePercent = GeneratedColumn<double>(
+    'incline_percent',
+    aliasedName,
+    true,
+    type: DriftSqlType.double,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _heartRateBpmMeta = const VerificationMeta(
+    'heartRateBpm',
+  );
+  @override
+  late final GeneratedColumn<int> heartRateBpm = GeneratedColumn<int>(
+    'heart_rate_bpm',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _createdAtMeta = const VerificationMeta(
+    'createdAt',
+  );
+  @override
+  late final GeneratedColumn<int> createdAt = GeneratedColumn<int>(
+    'created_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _updatedAtMeta = const VerificationMeta(
+    'updatedAt',
+  );
+  @override
+  late final GeneratedColumn<int> updatedAt = GeneratedColumn<int>(
+    'updated_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _deletedAtMeta = const VerificationMeta(
+    'deletedAt',
+  );
+  @override
+  late final GeneratedColumn<int> deletedAt = GeneratedColumn<int>(
+    'deleted_at',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    cardioSessionId,
+    segmentNumber,
+    startedAt,
+    durationMs,
+    distanceM,
+    speedKph,
+    inclinePercent,
+    heartRateBpm,
+    createdAt,
+    updatedAt,
+    deletedAt,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'treadmill_segments';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<TreadmillSegment> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    }
+    if (data.containsKey('cardio_session_id')) {
+      context.handle(
+        _cardioSessionIdMeta,
+        cardioSessionId.isAcceptableOrUnknown(
+          data['cardio_session_id']!,
+          _cardioSessionIdMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_cardioSessionIdMeta);
+    }
+    if (data.containsKey('segment_number')) {
+      context.handle(
+        _segmentNumberMeta,
+        segmentNumber.isAcceptableOrUnknown(
+          data['segment_number']!,
+          _segmentNumberMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_segmentNumberMeta);
+    }
+    if (data.containsKey('started_at')) {
+      context.handle(
+        _startedAtMeta,
+        startedAt.isAcceptableOrUnknown(data['started_at']!, _startedAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_startedAtMeta);
+    }
+    if (data.containsKey('duration_ms')) {
+      context.handle(
+        _durationMsMeta,
+        durationMs.isAcceptableOrUnknown(data['duration_ms']!, _durationMsMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_durationMsMeta);
+    }
+    if (data.containsKey('distance_m')) {
+      context.handle(
+        _distanceMMeta,
+        distanceM.isAcceptableOrUnknown(data['distance_m']!, _distanceMMeta),
+      );
+    }
+    if (data.containsKey('speed_kph')) {
+      context.handle(
+        _speedKphMeta,
+        speedKph.isAcceptableOrUnknown(data['speed_kph']!, _speedKphMeta),
+      );
+    }
+    if (data.containsKey('incline_percent')) {
+      context.handle(
+        _inclinePercentMeta,
+        inclinePercent.isAcceptableOrUnknown(
+          data['incline_percent']!,
+          _inclinePercentMeta,
+        ),
+      );
+    }
+    if (data.containsKey('heart_rate_bpm')) {
+      context.handle(
+        _heartRateBpmMeta,
+        heartRateBpm.isAcceptableOrUnknown(
+          data['heart_rate_bpm']!,
+          _heartRateBpmMeta,
+        ),
+      );
+    }
+    if (data.containsKey('created_at')) {
+      context.handle(
+        _createdAtMeta,
+        createdAt.isAcceptableOrUnknown(data['created_at']!, _createdAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_createdAtMeta);
+    }
+    if (data.containsKey('updated_at')) {
+      context.handle(
+        _updatedAtMeta,
+        updatedAt.isAcceptableOrUnknown(data['updated_at']!, _updatedAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_updatedAtMeta);
+    }
+    if (data.containsKey('deleted_at')) {
+      context.handle(
+        _deletedAtMeta,
+        deletedAt.isAcceptableOrUnknown(data['deleted_at']!, _deletedAtMeta),
+      );
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  TreadmillSegment map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return TreadmillSegment(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}id'],
+      )!,
+      cardioSessionId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}cardio_session_id'],
+      )!,
+      segmentNumber: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}segment_number'],
+      )!,
+      startedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}started_at'],
+      )!,
+      durationMs: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}duration_ms'],
+      )!,
+      distanceM: attachedDatabase.typeMapping.read(
+        DriftSqlType.double,
+        data['${effectivePrefix}distance_m'],
+      ),
+      speedKph: attachedDatabase.typeMapping.read(
+        DriftSqlType.double,
+        data['${effectivePrefix}speed_kph'],
+      ),
+      inclinePercent: attachedDatabase.typeMapping.read(
+        DriftSqlType.double,
+        data['${effectivePrefix}incline_percent'],
+      ),
+      heartRateBpm: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}heart_rate_bpm'],
+      ),
+      createdAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}created_at'],
+      )!,
+      updatedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}updated_at'],
+      )!,
+      deletedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}deleted_at'],
+      ),
+    );
+  }
+
+  @override
+  $TreadmillSegmentsTable createAlias(String alias) {
+    return $TreadmillSegmentsTable(attachedDatabase, alias);
+  }
+}
+
+class TreadmillSegment extends DataClass
+    implements Insertable<TreadmillSegment> {
+  final String id;
+  final String cardioSessionId;
+  final int segmentNumber;
+  final int startedAt;
+  final int durationMs;
+  final double? distanceM;
+  final double? speedKph;
+  final double? inclinePercent;
+  final int? heartRateBpm;
+  final int createdAt;
+  final int updatedAt;
+  final int? deletedAt;
+  const TreadmillSegment({
+    required this.id,
+    required this.cardioSessionId,
+    required this.segmentNumber,
+    required this.startedAt,
+    required this.durationMs,
+    this.distanceM,
+    this.speedKph,
+    this.inclinePercent,
+    this.heartRateBpm,
+    required this.createdAt,
+    required this.updatedAt,
+    this.deletedAt,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    map['cardio_session_id'] = Variable<String>(cardioSessionId);
+    map['segment_number'] = Variable<int>(segmentNumber);
+    map['started_at'] = Variable<int>(startedAt);
+    map['duration_ms'] = Variable<int>(durationMs);
+    if (!nullToAbsent || distanceM != null) {
+      map['distance_m'] = Variable<double>(distanceM);
+    }
+    if (!nullToAbsent || speedKph != null) {
+      map['speed_kph'] = Variable<double>(speedKph);
+    }
+    if (!nullToAbsent || inclinePercent != null) {
+      map['incline_percent'] = Variable<double>(inclinePercent);
+    }
+    if (!nullToAbsent || heartRateBpm != null) {
+      map['heart_rate_bpm'] = Variable<int>(heartRateBpm);
+    }
+    map['created_at'] = Variable<int>(createdAt);
+    map['updated_at'] = Variable<int>(updatedAt);
+    if (!nullToAbsent || deletedAt != null) {
+      map['deleted_at'] = Variable<int>(deletedAt);
+    }
+    return map;
+  }
+
+  TreadmillSegmentsCompanion toCompanion(bool nullToAbsent) {
+    return TreadmillSegmentsCompanion(
+      id: Value(id),
+      cardioSessionId: Value(cardioSessionId),
+      segmentNumber: Value(segmentNumber),
+      startedAt: Value(startedAt),
+      durationMs: Value(durationMs),
+      distanceM: distanceM == null && nullToAbsent
+          ? const Value.absent()
+          : Value(distanceM),
+      speedKph: speedKph == null && nullToAbsent
+          ? const Value.absent()
+          : Value(speedKph),
+      inclinePercent: inclinePercent == null && nullToAbsent
+          ? const Value.absent()
+          : Value(inclinePercent),
+      heartRateBpm: heartRateBpm == null && nullToAbsent
+          ? const Value.absent()
+          : Value(heartRateBpm),
+      createdAt: Value(createdAt),
+      updatedAt: Value(updatedAt),
+      deletedAt: deletedAt == null && nullToAbsent
+          ? const Value.absent()
+          : Value(deletedAt),
+    );
+  }
+
+  factory TreadmillSegment.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return TreadmillSegment(
+      id: serializer.fromJson<String>(json['id']),
+      cardioSessionId: serializer.fromJson<String>(json['cardioSessionId']),
+      segmentNumber: serializer.fromJson<int>(json['segmentNumber']),
+      startedAt: serializer.fromJson<int>(json['startedAt']),
+      durationMs: serializer.fromJson<int>(json['durationMs']),
+      distanceM: serializer.fromJson<double?>(json['distanceM']),
+      speedKph: serializer.fromJson<double?>(json['speedKph']),
+      inclinePercent: serializer.fromJson<double?>(json['inclinePercent']),
+      heartRateBpm: serializer.fromJson<int?>(json['heartRateBpm']),
+      createdAt: serializer.fromJson<int>(json['createdAt']),
+      updatedAt: serializer.fromJson<int>(json['updatedAt']),
+      deletedAt: serializer.fromJson<int?>(json['deletedAt']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'cardioSessionId': serializer.toJson<String>(cardioSessionId),
+      'segmentNumber': serializer.toJson<int>(segmentNumber),
+      'startedAt': serializer.toJson<int>(startedAt),
+      'durationMs': serializer.toJson<int>(durationMs),
+      'distanceM': serializer.toJson<double?>(distanceM),
+      'speedKph': serializer.toJson<double?>(speedKph),
+      'inclinePercent': serializer.toJson<double?>(inclinePercent),
+      'heartRateBpm': serializer.toJson<int?>(heartRateBpm),
+      'createdAt': serializer.toJson<int>(createdAt),
+      'updatedAt': serializer.toJson<int>(updatedAt),
+      'deletedAt': serializer.toJson<int?>(deletedAt),
+    };
+  }
+
+  TreadmillSegment copyWith({
+    String? id,
+    String? cardioSessionId,
+    int? segmentNumber,
+    int? startedAt,
+    int? durationMs,
+    Value<double?> distanceM = const Value.absent(),
+    Value<double?> speedKph = const Value.absent(),
+    Value<double?> inclinePercent = const Value.absent(),
+    Value<int?> heartRateBpm = const Value.absent(),
+    int? createdAt,
+    int? updatedAt,
+    Value<int?> deletedAt = const Value.absent(),
+  }) => TreadmillSegment(
+    id: id ?? this.id,
+    cardioSessionId: cardioSessionId ?? this.cardioSessionId,
+    segmentNumber: segmentNumber ?? this.segmentNumber,
+    startedAt: startedAt ?? this.startedAt,
+    durationMs: durationMs ?? this.durationMs,
+    distanceM: distanceM.present ? distanceM.value : this.distanceM,
+    speedKph: speedKph.present ? speedKph.value : this.speedKph,
+    inclinePercent: inclinePercent.present
+        ? inclinePercent.value
+        : this.inclinePercent,
+    heartRateBpm: heartRateBpm.present ? heartRateBpm.value : this.heartRateBpm,
+    createdAt: createdAt ?? this.createdAt,
+    updatedAt: updatedAt ?? this.updatedAt,
+    deletedAt: deletedAt.present ? deletedAt.value : this.deletedAt,
+  );
+  TreadmillSegment copyWithCompanion(TreadmillSegmentsCompanion data) {
+    return TreadmillSegment(
+      id: data.id.present ? data.id.value : this.id,
+      cardioSessionId: data.cardioSessionId.present
+          ? data.cardioSessionId.value
+          : this.cardioSessionId,
+      segmentNumber: data.segmentNumber.present
+          ? data.segmentNumber.value
+          : this.segmentNumber,
+      startedAt: data.startedAt.present ? data.startedAt.value : this.startedAt,
+      durationMs: data.durationMs.present
+          ? data.durationMs.value
+          : this.durationMs,
+      distanceM: data.distanceM.present ? data.distanceM.value : this.distanceM,
+      speedKph: data.speedKph.present ? data.speedKph.value : this.speedKph,
+      inclinePercent: data.inclinePercent.present
+          ? data.inclinePercent.value
+          : this.inclinePercent,
+      heartRateBpm: data.heartRateBpm.present
+          ? data.heartRateBpm.value
+          : this.heartRateBpm,
+      createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
+      updatedAt: data.updatedAt.present ? data.updatedAt.value : this.updatedAt,
+      deletedAt: data.deletedAt.present ? data.deletedAt.value : this.deletedAt,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('TreadmillSegment(')
+          ..write('id: $id, ')
+          ..write('cardioSessionId: $cardioSessionId, ')
+          ..write('segmentNumber: $segmentNumber, ')
+          ..write('startedAt: $startedAt, ')
+          ..write('durationMs: $durationMs, ')
+          ..write('distanceM: $distanceM, ')
+          ..write('speedKph: $speedKph, ')
+          ..write('inclinePercent: $inclinePercent, ')
+          ..write('heartRateBpm: $heartRateBpm, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('deletedAt: $deletedAt')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    id,
+    cardioSessionId,
+    segmentNumber,
+    startedAt,
+    durationMs,
+    distanceM,
+    speedKph,
+    inclinePercent,
+    heartRateBpm,
+    createdAt,
+    updatedAt,
+    deletedAt,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is TreadmillSegment &&
+          other.id == this.id &&
+          other.cardioSessionId == this.cardioSessionId &&
+          other.segmentNumber == this.segmentNumber &&
+          other.startedAt == this.startedAt &&
+          other.durationMs == this.durationMs &&
+          other.distanceM == this.distanceM &&
+          other.speedKph == this.speedKph &&
+          other.inclinePercent == this.inclinePercent &&
+          other.heartRateBpm == this.heartRateBpm &&
+          other.createdAt == this.createdAt &&
+          other.updatedAt == this.updatedAt &&
+          other.deletedAt == this.deletedAt);
+}
+
+class TreadmillSegmentsCompanion extends UpdateCompanion<TreadmillSegment> {
+  final Value<String> id;
+  final Value<String> cardioSessionId;
+  final Value<int> segmentNumber;
+  final Value<int> startedAt;
+  final Value<int> durationMs;
+  final Value<double?> distanceM;
+  final Value<double?> speedKph;
+  final Value<double?> inclinePercent;
+  final Value<int?> heartRateBpm;
+  final Value<int> createdAt;
+  final Value<int> updatedAt;
+  final Value<int?> deletedAt;
+  final Value<int> rowid;
+  const TreadmillSegmentsCompanion({
+    this.id = const Value.absent(),
+    this.cardioSessionId = const Value.absent(),
+    this.segmentNumber = const Value.absent(),
+    this.startedAt = const Value.absent(),
+    this.durationMs = const Value.absent(),
+    this.distanceM = const Value.absent(),
+    this.speedKph = const Value.absent(),
+    this.inclinePercent = const Value.absent(),
+    this.heartRateBpm = const Value.absent(),
+    this.createdAt = const Value.absent(),
+    this.updatedAt = const Value.absent(),
+    this.deletedAt = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  TreadmillSegmentsCompanion.insert({
+    this.id = const Value.absent(),
+    required String cardioSessionId,
+    required int segmentNumber,
+    required int startedAt,
+    required int durationMs,
+    this.distanceM = const Value.absent(),
+    this.speedKph = const Value.absent(),
+    this.inclinePercent = const Value.absent(),
+    this.heartRateBpm = const Value.absent(),
+    required int createdAt,
+    required int updatedAt,
+    this.deletedAt = const Value.absent(),
+    this.rowid = const Value.absent(),
+  }) : cardioSessionId = Value(cardioSessionId),
+       segmentNumber = Value(segmentNumber),
+       startedAt = Value(startedAt),
+       durationMs = Value(durationMs),
+       createdAt = Value(createdAt),
+       updatedAt = Value(updatedAt);
+  static Insertable<TreadmillSegment> custom({
+    Expression<String>? id,
+    Expression<String>? cardioSessionId,
+    Expression<int>? segmentNumber,
+    Expression<int>? startedAt,
+    Expression<int>? durationMs,
+    Expression<double>? distanceM,
+    Expression<double>? speedKph,
+    Expression<double>? inclinePercent,
+    Expression<int>? heartRateBpm,
+    Expression<int>? createdAt,
+    Expression<int>? updatedAt,
+    Expression<int>? deletedAt,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (cardioSessionId != null) 'cardio_session_id': cardioSessionId,
+      if (segmentNumber != null) 'segment_number': segmentNumber,
+      if (startedAt != null) 'started_at': startedAt,
+      if (durationMs != null) 'duration_ms': durationMs,
+      if (distanceM != null) 'distance_m': distanceM,
+      if (speedKph != null) 'speed_kph': speedKph,
+      if (inclinePercent != null) 'incline_percent': inclinePercent,
+      if (heartRateBpm != null) 'heart_rate_bpm': heartRateBpm,
+      if (createdAt != null) 'created_at': createdAt,
+      if (updatedAt != null) 'updated_at': updatedAt,
+      if (deletedAt != null) 'deleted_at': deletedAt,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  TreadmillSegmentsCompanion copyWith({
+    Value<String>? id,
+    Value<String>? cardioSessionId,
+    Value<int>? segmentNumber,
+    Value<int>? startedAt,
+    Value<int>? durationMs,
+    Value<double?>? distanceM,
+    Value<double?>? speedKph,
+    Value<double?>? inclinePercent,
+    Value<int?>? heartRateBpm,
+    Value<int>? createdAt,
+    Value<int>? updatedAt,
+    Value<int?>? deletedAt,
+    Value<int>? rowid,
+  }) {
+    return TreadmillSegmentsCompanion(
+      id: id ?? this.id,
+      cardioSessionId: cardioSessionId ?? this.cardioSessionId,
+      segmentNumber: segmentNumber ?? this.segmentNumber,
+      startedAt: startedAt ?? this.startedAt,
+      durationMs: durationMs ?? this.durationMs,
+      distanceM: distanceM ?? this.distanceM,
+      speedKph: speedKph ?? this.speedKph,
+      inclinePercent: inclinePercent ?? this.inclinePercent,
+      heartRateBpm: heartRateBpm ?? this.heartRateBpm,
+      createdAt: createdAt ?? this.createdAt,
+      updatedAt: updatedAt ?? this.updatedAt,
+      deletedAt: deletedAt ?? this.deletedAt,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (cardioSessionId.present) {
+      map['cardio_session_id'] = Variable<String>(cardioSessionId.value);
+    }
+    if (segmentNumber.present) {
+      map['segment_number'] = Variable<int>(segmentNumber.value);
+    }
+    if (startedAt.present) {
+      map['started_at'] = Variable<int>(startedAt.value);
+    }
+    if (durationMs.present) {
+      map['duration_ms'] = Variable<int>(durationMs.value);
+    }
+    if (distanceM.present) {
+      map['distance_m'] = Variable<double>(distanceM.value);
+    }
+    if (speedKph.present) {
+      map['speed_kph'] = Variable<double>(speedKph.value);
+    }
+    if (inclinePercent.present) {
+      map['incline_percent'] = Variable<double>(inclinePercent.value);
+    }
+    if (heartRateBpm.present) {
+      map['heart_rate_bpm'] = Variable<int>(heartRateBpm.value);
+    }
+    if (createdAt.present) {
+      map['created_at'] = Variable<int>(createdAt.value);
+    }
+    if (updatedAt.present) {
+      map['updated_at'] = Variable<int>(updatedAt.value);
+    }
+    if (deletedAt.present) {
+      map['deleted_at'] = Variable<int>(deletedAt.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('TreadmillSegmentsCompanion(')
+          ..write('id: $id, ')
+          ..write('cardioSessionId: $cardioSessionId, ')
+          ..write('segmentNumber: $segmentNumber, ')
+          ..write('startedAt: $startedAt, ')
+          ..write('durationMs: $durationMs, ')
+          ..write('distanceM: $distanceM, ')
+          ..write('speedKph: $speedKph, ')
+          ..write('inclinePercent: $inclinePercent, ')
+          ..write('heartRateBpm: $heartRateBpm, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('deletedAt: $deletedAt, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $JourneyCheckpointsTable extends JourneyCheckpoints
+    with TableInfo<$JourneyCheckpointsTable, JourneyCheckpoint> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $JourneyCheckpointsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    clientDefault: newUuidV4,
+  );
+  static const VerificationMeta _journeyIdMeta = const VerificationMeta(
+    'journeyId',
+  );
+  @override
+  late final GeneratedColumn<String> journeyId = GeneratedColumn<String>(
+    'journey_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'REFERENCES virtual_journeys (id) ON DELETE CASCADE',
+    ),
+  );
+  static const VerificationMeta _checkpointNumberMeta = const VerificationMeta(
+    'checkpointNumber',
+  );
+  @override
+  late final GeneratedColumn<int> checkpointNumber = GeneratedColumn<int>(
+    'checkpoint_number',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _distanceMMeta = const VerificationMeta(
+    'distanceM',
+  );
+  @override
+  late final GeneratedColumn<double> distanceM = GeneratedColumn<double>(
+    'distance_m',
+    aliasedName,
+    false,
+    check: () => const CustomExpression<bool>('distance_m >= 0'),
+    type: DriftSqlType.double,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _nameMeta = const VerificationMeta('name');
+  @override
+  late final GeneratedColumn<String> name = GeneratedColumn<String>(
+    'name',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _descriptionMeta = const VerificationMeta(
+    'description',
+  );
+  @override
+  late final GeneratedColumn<String> description = GeneratedColumn<String>(
+    'description',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _mediaAssetIdMeta = const VerificationMeta(
+    'mediaAssetId',
+  );
+  @override
+  late final GeneratedColumn<String> mediaAssetId = GeneratedColumn<String>(
+    'media_asset_id',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'REFERENCES media_assets (id) ON DELETE SET NULL',
+    ),
+  );
+  static const VerificationMeta _createdAtMeta = const VerificationMeta(
+    'createdAt',
+  );
+  @override
+  late final GeneratedColumn<int> createdAt = GeneratedColumn<int>(
+    'created_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _updatedAtMeta = const VerificationMeta(
+    'updatedAt',
+  );
+  @override
+  late final GeneratedColumn<int> updatedAt = GeneratedColumn<int>(
+    'updated_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _deletedAtMeta = const VerificationMeta(
+    'deletedAt',
+  );
+  @override
+  late final GeneratedColumn<int> deletedAt = GeneratedColumn<int>(
+    'deleted_at',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    journeyId,
+    checkpointNumber,
+    distanceM,
+    name,
+    description,
+    mediaAssetId,
+    createdAt,
+    updatedAt,
+    deletedAt,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'journey_checkpoints';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<JourneyCheckpoint> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    }
+    if (data.containsKey('journey_id')) {
+      context.handle(
+        _journeyIdMeta,
+        journeyId.isAcceptableOrUnknown(data['journey_id']!, _journeyIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_journeyIdMeta);
+    }
+    if (data.containsKey('checkpoint_number')) {
+      context.handle(
+        _checkpointNumberMeta,
+        checkpointNumber.isAcceptableOrUnknown(
+          data['checkpoint_number']!,
+          _checkpointNumberMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_checkpointNumberMeta);
+    }
+    if (data.containsKey('distance_m')) {
+      context.handle(
+        _distanceMMeta,
+        distanceM.isAcceptableOrUnknown(data['distance_m']!, _distanceMMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_distanceMMeta);
+    }
+    if (data.containsKey('name')) {
+      context.handle(
+        _nameMeta,
+        name.isAcceptableOrUnknown(data['name']!, _nameMeta),
+      );
+    }
+    if (data.containsKey('description')) {
+      context.handle(
+        _descriptionMeta,
+        description.isAcceptableOrUnknown(
+          data['description']!,
+          _descriptionMeta,
+        ),
+      );
+    }
+    if (data.containsKey('media_asset_id')) {
+      context.handle(
+        _mediaAssetIdMeta,
+        mediaAssetId.isAcceptableOrUnknown(
+          data['media_asset_id']!,
+          _mediaAssetIdMeta,
+        ),
+      );
+    }
+    if (data.containsKey('created_at')) {
+      context.handle(
+        _createdAtMeta,
+        createdAt.isAcceptableOrUnknown(data['created_at']!, _createdAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_createdAtMeta);
+    }
+    if (data.containsKey('updated_at')) {
+      context.handle(
+        _updatedAtMeta,
+        updatedAt.isAcceptableOrUnknown(data['updated_at']!, _updatedAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_updatedAtMeta);
+    }
+    if (data.containsKey('deleted_at')) {
+      context.handle(
+        _deletedAtMeta,
+        deletedAt.isAcceptableOrUnknown(data['deleted_at']!, _deletedAtMeta),
+      );
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  JourneyCheckpoint map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return JourneyCheckpoint(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}id'],
+      )!,
+      journeyId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}journey_id'],
+      )!,
+      checkpointNumber: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}checkpoint_number'],
+      )!,
+      distanceM: attachedDatabase.typeMapping.read(
+        DriftSqlType.double,
+        data['${effectivePrefix}distance_m'],
+      )!,
+      name: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}name'],
+      ),
+      description: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}description'],
+      ),
+      mediaAssetId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}media_asset_id'],
+      ),
+      createdAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}created_at'],
+      )!,
+      updatedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}updated_at'],
+      )!,
+      deletedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}deleted_at'],
+      ),
+    );
+  }
+
+  @override
+  $JourneyCheckpointsTable createAlias(String alias) {
+    return $JourneyCheckpointsTable(attachedDatabase, alias);
+  }
+}
+
+class JourneyCheckpoint extends DataClass
+    implements Insertable<JourneyCheckpoint> {
+  final String id;
+  final String journeyId;
+  final int checkpointNumber;
+  final double distanceM;
+  final String? name;
+  final String? description;
+  final String? mediaAssetId;
+  final int createdAt;
+  final int updatedAt;
+  final int? deletedAt;
+  const JourneyCheckpoint({
+    required this.id,
+    required this.journeyId,
+    required this.checkpointNumber,
+    required this.distanceM,
+    this.name,
+    this.description,
+    this.mediaAssetId,
+    required this.createdAt,
+    required this.updatedAt,
+    this.deletedAt,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    map['journey_id'] = Variable<String>(journeyId);
+    map['checkpoint_number'] = Variable<int>(checkpointNumber);
+    map['distance_m'] = Variable<double>(distanceM);
+    if (!nullToAbsent || name != null) {
+      map['name'] = Variable<String>(name);
+    }
+    if (!nullToAbsent || description != null) {
+      map['description'] = Variable<String>(description);
+    }
+    if (!nullToAbsent || mediaAssetId != null) {
+      map['media_asset_id'] = Variable<String>(mediaAssetId);
+    }
+    map['created_at'] = Variable<int>(createdAt);
+    map['updated_at'] = Variable<int>(updatedAt);
+    if (!nullToAbsent || deletedAt != null) {
+      map['deleted_at'] = Variable<int>(deletedAt);
+    }
+    return map;
+  }
+
+  JourneyCheckpointsCompanion toCompanion(bool nullToAbsent) {
+    return JourneyCheckpointsCompanion(
+      id: Value(id),
+      journeyId: Value(journeyId),
+      checkpointNumber: Value(checkpointNumber),
+      distanceM: Value(distanceM),
+      name: name == null && nullToAbsent ? const Value.absent() : Value(name),
+      description: description == null && nullToAbsent
+          ? const Value.absent()
+          : Value(description),
+      mediaAssetId: mediaAssetId == null && nullToAbsent
+          ? const Value.absent()
+          : Value(mediaAssetId),
+      createdAt: Value(createdAt),
+      updatedAt: Value(updatedAt),
+      deletedAt: deletedAt == null && nullToAbsent
+          ? const Value.absent()
+          : Value(deletedAt),
+    );
+  }
+
+  factory JourneyCheckpoint.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return JourneyCheckpoint(
+      id: serializer.fromJson<String>(json['id']),
+      journeyId: serializer.fromJson<String>(json['journeyId']),
+      checkpointNumber: serializer.fromJson<int>(json['checkpointNumber']),
+      distanceM: serializer.fromJson<double>(json['distanceM']),
+      name: serializer.fromJson<String?>(json['name']),
+      description: serializer.fromJson<String?>(json['description']),
+      mediaAssetId: serializer.fromJson<String?>(json['mediaAssetId']),
+      createdAt: serializer.fromJson<int>(json['createdAt']),
+      updatedAt: serializer.fromJson<int>(json['updatedAt']),
+      deletedAt: serializer.fromJson<int?>(json['deletedAt']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'journeyId': serializer.toJson<String>(journeyId),
+      'checkpointNumber': serializer.toJson<int>(checkpointNumber),
+      'distanceM': serializer.toJson<double>(distanceM),
+      'name': serializer.toJson<String?>(name),
+      'description': serializer.toJson<String?>(description),
+      'mediaAssetId': serializer.toJson<String?>(mediaAssetId),
+      'createdAt': serializer.toJson<int>(createdAt),
+      'updatedAt': serializer.toJson<int>(updatedAt),
+      'deletedAt': serializer.toJson<int?>(deletedAt),
+    };
+  }
+
+  JourneyCheckpoint copyWith({
+    String? id,
+    String? journeyId,
+    int? checkpointNumber,
+    double? distanceM,
+    Value<String?> name = const Value.absent(),
+    Value<String?> description = const Value.absent(),
+    Value<String?> mediaAssetId = const Value.absent(),
+    int? createdAt,
+    int? updatedAt,
+    Value<int?> deletedAt = const Value.absent(),
+  }) => JourneyCheckpoint(
+    id: id ?? this.id,
+    journeyId: journeyId ?? this.journeyId,
+    checkpointNumber: checkpointNumber ?? this.checkpointNumber,
+    distanceM: distanceM ?? this.distanceM,
+    name: name.present ? name.value : this.name,
+    description: description.present ? description.value : this.description,
+    mediaAssetId: mediaAssetId.present ? mediaAssetId.value : this.mediaAssetId,
+    createdAt: createdAt ?? this.createdAt,
+    updatedAt: updatedAt ?? this.updatedAt,
+    deletedAt: deletedAt.present ? deletedAt.value : this.deletedAt,
+  );
+  JourneyCheckpoint copyWithCompanion(JourneyCheckpointsCompanion data) {
+    return JourneyCheckpoint(
+      id: data.id.present ? data.id.value : this.id,
+      journeyId: data.journeyId.present ? data.journeyId.value : this.journeyId,
+      checkpointNumber: data.checkpointNumber.present
+          ? data.checkpointNumber.value
+          : this.checkpointNumber,
+      distanceM: data.distanceM.present ? data.distanceM.value : this.distanceM,
+      name: data.name.present ? data.name.value : this.name,
+      description: data.description.present
+          ? data.description.value
+          : this.description,
+      mediaAssetId: data.mediaAssetId.present
+          ? data.mediaAssetId.value
+          : this.mediaAssetId,
+      createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
+      updatedAt: data.updatedAt.present ? data.updatedAt.value : this.updatedAt,
+      deletedAt: data.deletedAt.present ? data.deletedAt.value : this.deletedAt,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('JourneyCheckpoint(')
+          ..write('id: $id, ')
+          ..write('journeyId: $journeyId, ')
+          ..write('checkpointNumber: $checkpointNumber, ')
+          ..write('distanceM: $distanceM, ')
+          ..write('name: $name, ')
+          ..write('description: $description, ')
+          ..write('mediaAssetId: $mediaAssetId, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('deletedAt: $deletedAt')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    id,
+    journeyId,
+    checkpointNumber,
+    distanceM,
+    name,
+    description,
+    mediaAssetId,
+    createdAt,
+    updatedAt,
+    deletedAt,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is JourneyCheckpoint &&
+          other.id == this.id &&
+          other.journeyId == this.journeyId &&
+          other.checkpointNumber == this.checkpointNumber &&
+          other.distanceM == this.distanceM &&
+          other.name == this.name &&
+          other.description == this.description &&
+          other.mediaAssetId == this.mediaAssetId &&
+          other.createdAt == this.createdAt &&
+          other.updatedAt == this.updatedAt &&
+          other.deletedAt == this.deletedAt);
+}
+
+class JourneyCheckpointsCompanion extends UpdateCompanion<JourneyCheckpoint> {
+  final Value<String> id;
+  final Value<String> journeyId;
+  final Value<int> checkpointNumber;
+  final Value<double> distanceM;
+  final Value<String?> name;
+  final Value<String?> description;
+  final Value<String?> mediaAssetId;
+  final Value<int> createdAt;
+  final Value<int> updatedAt;
+  final Value<int?> deletedAt;
+  final Value<int> rowid;
+  const JourneyCheckpointsCompanion({
+    this.id = const Value.absent(),
+    this.journeyId = const Value.absent(),
+    this.checkpointNumber = const Value.absent(),
+    this.distanceM = const Value.absent(),
+    this.name = const Value.absent(),
+    this.description = const Value.absent(),
+    this.mediaAssetId = const Value.absent(),
+    this.createdAt = const Value.absent(),
+    this.updatedAt = const Value.absent(),
+    this.deletedAt = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  JourneyCheckpointsCompanion.insert({
+    this.id = const Value.absent(),
+    required String journeyId,
+    required int checkpointNumber,
+    required double distanceM,
+    this.name = const Value.absent(),
+    this.description = const Value.absent(),
+    this.mediaAssetId = const Value.absent(),
+    required int createdAt,
+    required int updatedAt,
+    this.deletedAt = const Value.absent(),
+    this.rowid = const Value.absent(),
+  }) : journeyId = Value(journeyId),
+       checkpointNumber = Value(checkpointNumber),
+       distanceM = Value(distanceM),
+       createdAt = Value(createdAt),
+       updatedAt = Value(updatedAt);
+  static Insertable<JourneyCheckpoint> custom({
+    Expression<String>? id,
+    Expression<String>? journeyId,
+    Expression<int>? checkpointNumber,
+    Expression<double>? distanceM,
+    Expression<String>? name,
+    Expression<String>? description,
+    Expression<String>? mediaAssetId,
+    Expression<int>? createdAt,
+    Expression<int>? updatedAt,
+    Expression<int>? deletedAt,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (journeyId != null) 'journey_id': journeyId,
+      if (checkpointNumber != null) 'checkpoint_number': checkpointNumber,
+      if (distanceM != null) 'distance_m': distanceM,
+      if (name != null) 'name': name,
+      if (description != null) 'description': description,
+      if (mediaAssetId != null) 'media_asset_id': mediaAssetId,
+      if (createdAt != null) 'created_at': createdAt,
+      if (updatedAt != null) 'updated_at': updatedAt,
+      if (deletedAt != null) 'deleted_at': deletedAt,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  JourneyCheckpointsCompanion copyWith({
+    Value<String>? id,
+    Value<String>? journeyId,
+    Value<int>? checkpointNumber,
+    Value<double>? distanceM,
+    Value<String?>? name,
+    Value<String?>? description,
+    Value<String?>? mediaAssetId,
+    Value<int>? createdAt,
+    Value<int>? updatedAt,
+    Value<int?>? deletedAt,
+    Value<int>? rowid,
+  }) {
+    return JourneyCheckpointsCompanion(
+      id: id ?? this.id,
+      journeyId: journeyId ?? this.journeyId,
+      checkpointNumber: checkpointNumber ?? this.checkpointNumber,
+      distanceM: distanceM ?? this.distanceM,
+      name: name ?? this.name,
+      description: description ?? this.description,
+      mediaAssetId: mediaAssetId ?? this.mediaAssetId,
+      createdAt: createdAt ?? this.createdAt,
+      updatedAt: updatedAt ?? this.updatedAt,
+      deletedAt: deletedAt ?? this.deletedAt,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (journeyId.present) {
+      map['journey_id'] = Variable<String>(journeyId.value);
+    }
+    if (checkpointNumber.present) {
+      map['checkpoint_number'] = Variable<int>(checkpointNumber.value);
+    }
+    if (distanceM.present) {
+      map['distance_m'] = Variable<double>(distanceM.value);
+    }
+    if (name.present) {
+      map['name'] = Variable<String>(name.value);
+    }
+    if (description.present) {
+      map['description'] = Variable<String>(description.value);
+    }
+    if (mediaAssetId.present) {
+      map['media_asset_id'] = Variable<String>(mediaAssetId.value);
+    }
+    if (createdAt.present) {
+      map['created_at'] = Variable<int>(createdAt.value);
+    }
+    if (updatedAt.present) {
+      map['updated_at'] = Variable<int>(updatedAt.value);
+    }
+    if (deletedAt.present) {
+      map['deleted_at'] = Variable<int>(deletedAt.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('JourneyCheckpointsCompanion(')
+          ..write('id: $id, ')
+          ..write('journeyId: $journeyId, ')
+          ..write('checkpointNumber: $checkpointNumber, ')
+          ..write('distanceM: $distanceM, ')
+          ..write('name: $name, ')
+          ..write('description: $description, ')
+          ..write('mediaAssetId: $mediaAssetId, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('deletedAt: $deletedAt, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $AudioCueReferencesTable extends AudioCueReferences
+    with TableInfo<$AudioCueReferencesTable, AudioCueReference> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $AudioCueReferencesTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    clientDefault: newUuidV4,
+  );
+  static const VerificationMeta _localeMeta = const VerificationMeta('locale');
+  @override
+  late final GeneratedColumn<String> locale = GeneratedColumn<String>(
+    'locale',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _triggerTypeMeta = const VerificationMeta(
+    'triggerType',
+  );
+  @override
+  late final GeneratedColumn<String> triggerType = GeneratedColumn<String>(
+    'trigger_type',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _triggerValueMeta = const VerificationMeta(
+    'triggerValue',
+  );
+  @override
+  late final GeneratedColumn<String> triggerValue = GeneratedColumn<String>(
+    'trigger_value',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _mediaAssetIdMeta = const VerificationMeta(
+    'mediaAssetId',
+  );
+  @override
+  late final GeneratedColumn<String> mediaAssetId = GeneratedColumn<String>(
+    'media_asset_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'REFERENCES media_assets (id) ON DELETE RESTRICT',
+    ),
+  );
+  static const VerificationMeta _guidedPhaseIdMeta = const VerificationMeta(
+    'guidedPhaseId',
+  );
+  @override
+  late final GeneratedColumn<String> guidedPhaseId = GeneratedColumn<String>(
+    'guided_phase_id',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'REFERENCES cardio_guided_phases (id) ON DELETE CASCADE',
+    ),
+  );
+  static const VerificationMeta _journeyCheckpointIdMeta =
+      const VerificationMeta('journeyCheckpointId');
+  @override
+  late final GeneratedColumn<String> journeyCheckpointId =
+      GeneratedColumn<String>(
+        'journey_checkpoint_id',
+        aliasedName,
+        true,
+        type: DriftSqlType.string,
+        requiredDuringInsert: false,
+        defaultConstraints: GeneratedColumn.constraintIsAlways(
+          'REFERENCES journey_checkpoints (id) ON DELETE CASCADE',
+        ),
+      );
+  static const VerificationMeta _createdAtMeta = const VerificationMeta(
+    'createdAt',
+  );
+  @override
+  late final GeneratedColumn<int> createdAt = GeneratedColumn<int>(
+    'created_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _updatedAtMeta = const VerificationMeta(
+    'updatedAt',
+  );
+  @override
+  late final GeneratedColumn<int> updatedAt = GeneratedColumn<int>(
+    'updated_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _deletedAtMeta = const VerificationMeta(
+    'deletedAt',
+  );
+  @override
+  late final GeneratedColumn<int> deletedAt = GeneratedColumn<int>(
+    'deleted_at',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    locale,
+    triggerType,
+    triggerValue,
+    mediaAssetId,
+    guidedPhaseId,
+    journeyCheckpointId,
+    createdAt,
+    updatedAt,
+    deletedAt,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'audio_cue_references';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<AudioCueReference> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    }
+    if (data.containsKey('locale')) {
+      context.handle(
+        _localeMeta,
+        locale.isAcceptableOrUnknown(data['locale']!, _localeMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_localeMeta);
+    }
+    if (data.containsKey('trigger_type')) {
+      context.handle(
+        _triggerTypeMeta,
+        triggerType.isAcceptableOrUnknown(
+          data['trigger_type']!,
+          _triggerTypeMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_triggerTypeMeta);
+    }
+    if (data.containsKey('trigger_value')) {
+      context.handle(
+        _triggerValueMeta,
+        triggerValue.isAcceptableOrUnknown(
+          data['trigger_value']!,
+          _triggerValueMeta,
+        ),
+      );
+    }
+    if (data.containsKey('media_asset_id')) {
+      context.handle(
+        _mediaAssetIdMeta,
+        mediaAssetId.isAcceptableOrUnknown(
+          data['media_asset_id']!,
+          _mediaAssetIdMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_mediaAssetIdMeta);
+    }
+    if (data.containsKey('guided_phase_id')) {
+      context.handle(
+        _guidedPhaseIdMeta,
+        guidedPhaseId.isAcceptableOrUnknown(
+          data['guided_phase_id']!,
+          _guidedPhaseIdMeta,
+        ),
+      );
+    }
+    if (data.containsKey('journey_checkpoint_id')) {
+      context.handle(
+        _journeyCheckpointIdMeta,
+        journeyCheckpointId.isAcceptableOrUnknown(
+          data['journey_checkpoint_id']!,
+          _journeyCheckpointIdMeta,
+        ),
+      );
+    }
+    if (data.containsKey('created_at')) {
+      context.handle(
+        _createdAtMeta,
+        createdAt.isAcceptableOrUnknown(data['created_at']!, _createdAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_createdAtMeta);
+    }
+    if (data.containsKey('updated_at')) {
+      context.handle(
+        _updatedAtMeta,
+        updatedAt.isAcceptableOrUnknown(data['updated_at']!, _updatedAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_updatedAtMeta);
+    }
+    if (data.containsKey('deleted_at')) {
+      context.handle(
+        _deletedAtMeta,
+        deletedAt.isAcceptableOrUnknown(data['deleted_at']!, _deletedAtMeta),
+      );
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  AudioCueReference map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return AudioCueReference(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}id'],
+      )!,
+      locale: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}locale'],
+      )!,
+      triggerType: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}trigger_type'],
+      )!,
+      triggerValue: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}trigger_value'],
+      ),
+      mediaAssetId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}media_asset_id'],
+      )!,
+      guidedPhaseId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}guided_phase_id'],
+      ),
+      journeyCheckpointId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}journey_checkpoint_id'],
+      ),
+      createdAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}created_at'],
+      )!,
+      updatedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}updated_at'],
+      )!,
+      deletedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}deleted_at'],
+      ),
+    );
+  }
+
+  @override
+  $AudioCueReferencesTable createAlias(String alias) {
+    return $AudioCueReferencesTable(attachedDatabase, alias);
+  }
+}
+
+class AudioCueReference extends DataClass
+    implements Insertable<AudioCueReference> {
+  final String id;
+  final String locale;
+  final String triggerType;
+  final String? triggerValue;
+  final String mediaAssetId;
+  final String? guidedPhaseId;
+  final String? journeyCheckpointId;
+  final int createdAt;
+  final int updatedAt;
+  final int? deletedAt;
+  const AudioCueReference({
+    required this.id,
+    required this.locale,
+    required this.triggerType,
+    this.triggerValue,
+    required this.mediaAssetId,
+    this.guidedPhaseId,
+    this.journeyCheckpointId,
+    required this.createdAt,
+    required this.updatedAt,
+    this.deletedAt,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    map['locale'] = Variable<String>(locale);
+    map['trigger_type'] = Variable<String>(triggerType);
+    if (!nullToAbsent || triggerValue != null) {
+      map['trigger_value'] = Variable<String>(triggerValue);
+    }
+    map['media_asset_id'] = Variable<String>(mediaAssetId);
+    if (!nullToAbsent || guidedPhaseId != null) {
+      map['guided_phase_id'] = Variable<String>(guidedPhaseId);
+    }
+    if (!nullToAbsent || journeyCheckpointId != null) {
+      map['journey_checkpoint_id'] = Variable<String>(journeyCheckpointId);
+    }
+    map['created_at'] = Variable<int>(createdAt);
+    map['updated_at'] = Variable<int>(updatedAt);
+    if (!nullToAbsent || deletedAt != null) {
+      map['deleted_at'] = Variable<int>(deletedAt);
+    }
+    return map;
+  }
+
+  AudioCueReferencesCompanion toCompanion(bool nullToAbsent) {
+    return AudioCueReferencesCompanion(
+      id: Value(id),
+      locale: Value(locale),
+      triggerType: Value(triggerType),
+      triggerValue: triggerValue == null && nullToAbsent
+          ? const Value.absent()
+          : Value(triggerValue),
+      mediaAssetId: Value(mediaAssetId),
+      guidedPhaseId: guidedPhaseId == null && nullToAbsent
+          ? const Value.absent()
+          : Value(guidedPhaseId),
+      journeyCheckpointId: journeyCheckpointId == null && nullToAbsent
+          ? const Value.absent()
+          : Value(journeyCheckpointId),
+      createdAt: Value(createdAt),
+      updatedAt: Value(updatedAt),
+      deletedAt: deletedAt == null && nullToAbsent
+          ? const Value.absent()
+          : Value(deletedAt),
+    );
+  }
+
+  factory AudioCueReference.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return AudioCueReference(
+      id: serializer.fromJson<String>(json['id']),
+      locale: serializer.fromJson<String>(json['locale']),
+      triggerType: serializer.fromJson<String>(json['triggerType']),
+      triggerValue: serializer.fromJson<String?>(json['triggerValue']),
+      mediaAssetId: serializer.fromJson<String>(json['mediaAssetId']),
+      guidedPhaseId: serializer.fromJson<String?>(json['guidedPhaseId']),
+      journeyCheckpointId: serializer.fromJson<String?>(
+        json['journeyCheckpointId'],
+      ),
+      createdAt: serializer.fromJson<int>(json['createdAt']),
+      updatedAt: serializer.fromJson<int>(json['updatedAt']),
+      deletedAt: serializer.fromJson<int?>(json['deletedAt']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'locale': serializer.toJson<String>(locale),
+      'triggerType': serializer.toJson<String>(triggerType),
+      'triggerValue': serializer.toJson<String?>(triggerValue),
+      'mediaAssetId': serializer.toJson<String>(mediaAssetId),
+      'guidedPhaseId': serializer.toJson<String?>(guidedPhaseId),
+      'journeyCheckpointId': serializer.toJson<String?>(journeyCheckpointId),
+      'createdAt': serializer.toJson<int>(createdAt),
+      'updatedAt': serializer.toJson<int>(updatedAt),
+      'deletedAt': serializer.toJson<int?>(deletedAt),
+    };
+  }
+
+  AudioCueReference copyWith({
+    String? id,
+    String? locale,
+    String? triggerType,
+    Value<String?> triggerValue = const Value.absent(),
+    String? mediaAssetId,
+    Value<String?> guidedPhaseId = const Value.absent(),
+    Value<String?> journeyCheckpointId = const Value.absent(),
+    int? createdAt,
+    int? updatedAt,
+    Value<int?> deletedAt = const Value.absent(),
+  }) => AudioCueReference(
+    id: id ?? this.id,
+    locale: locale ?? this.locale,
+    triggerType: triggerType ?? this.triggerType,
+    triggerValue: triggerValue.present ? triggerValue.value : this.triggerValue,
+    mediaAssetId: mediaAssetId ?? this.mediaAssetId,
+    guidedPhaseId: guidedPhaseId.present
+        ? guidedPhaseId.value
+        : this.guidedPhaseId,
+    journeyCheckpointId: journeyCheckpointId.present
+        ? journeyCheckpointId.value
+        : this.journeyCheckpointId,
+    createdAt: createdAt ?? this.createdAt,
+    updatedAt: updatedAt ?? this.updatedAt,
+    deletedAt: deletedAt.present ? deletedAt.value : this.deletedAt,
+  );
+  AudioCueReference copyWithCompanion(AudioCueReferencesCompanion data) {
+    return AudioCueReference(
+      id: data.id.present ? data.id.value : this.id,
+      locale: data.locale.present ? data.locale.value : this.locale,
+      triggerType: data.triggerType.present
+          ? data.triggerType.value
+          : this.triggerType,
+      triggerValue: data.triggerValue.present
+          ? data.triggerValue.value
+          : this.triggerValue,
+      mediaAssetId: data.mediaAssetId.present
+          ? data.mediaAssetId.value
+          : this.mediaAssetId,
+      guidedPhaseId: data.guidedPhaseId.present
+          ? data.guidedPhaseId.value
+          : this.guidedPhaseId,
+      journeyCheckpointId: data.journeyCheckpointId.present
+          ? data.journeyCheckpointId.value
+          : this.journeyCheckpointId,
+      createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
+      updatedAt: data.updatedAt.present ? data.updatedAt.value : this.updatedAt,
+      deletedAt: data.deletedAt.present ? data.deletedAt.value : this.deletedAt,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('AudioCueReference(')
+          ..write('id: $id, ')
+          ..write('locale: $locale, ')
+          ..write('triggerType: $triggerType, ')
+          ..write('triggerValue: $triggerValue, ')
+          ..write('mediaAssetId: $mediaAssetId, ')
+          ..write('guidedPhaseId: $guidedPhaseId, ')
+          ..write('journeyCheckpointId: $journeyCheckpointId, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('deletedAt: $deletedAt')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    id,
+    locale,
+    triggerType,
+    triggerValue,
+    mediaAssetId,
+    guidedPhaseId,
+    journeyCheckpointId,
+    createdAt,
+    updatedAt,
+    deletedAt,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is AudioCueReference &&
+          other.id == this.id &&
+          other.locale == this.locale &&
+          other.triggerType == this.triggerType &&
+          other.triggerValue == this.triggerValue &&
+          other.mediaAssetId == this.mediaAssetId &&
+          other.guidedPhaseId == this.guidedPhaseId &&
+          other.journeyCheckpointId == this.journeyCheckpointId &&
+          other.createdAt == this.createdAt &&
+          other.updatedAt == this.updatedAt &&
+          other.deletedAt == this.deletedAt);
+}
+
+class AudioCueReferencesCompanion extends UpdateCompanion<AudioCueReference> {
+  final Value<String> id;
+  final Value<String> locale;
+  final Value<String> triggerType;
+  final Value<String?> triggerValue;
+  final Value<String> mediaAssetId;
+  final Value<String?> guidedPhaseId;
+  final Value<String?> journeyCheckpointId;
+  final Value<int> createdAt;
+  final Value<int> updatedAt;
+  final Value<int?> deletedAt;
+  final Value<int> rowid;
+  const AudioCueReferencesCompanion({
+    this.id = const Value.absent(),
+    this.locale = const Value.absent(),
+    this.triggerType = const Value.absent(),
+    this.triggerValue = const Value.absent(),
+    this.mediaAssetId = const Value.absent(),
+    this.guidedPhaseId = const Value.absent(),
+    this.journeyCheckpointId = const Value.absent(),
+    this.createdAt = const Value.absent(),
+    this.updatedAt = const Value.absent(),
+    this.deletedAt = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  AudioCueReferencesCompanion.insert({
+    this.id = const Value.absent(),
+    required String locale,
+    required String triggerType,
+    this.triggerValue = const Value.absent(),
+    required String mediaAssetId,
+    this.guidedPhaseId = const Value.absent(),
+    this.journeyCheckpointId = const Value.absent(),
+    required int createdAt,
+    required int updatedAt,
+    this.deletedAt = const Value.absent(),
+    this.rowid = const Value.absent(),
+  }) : locale = Value(locale),
+       triggerType = Value(triggerType),
+       mediaAssetId = Value(mediaAssetId),
+       createdAt = Value(createdAt),
+       updatedAt = Value(updatedAt);
+  static Insertable<AudioCueReference> custom({
+    Expression<String>? id,
+    Expression<String>? locale,
+    Expression<String>? triggerType,
+    Expression<String>? triggerValue,
+    Expression<String>? mediaAssetId,
+    Expression<String>? guidedPhaseId,
+    Expression<String>? journeyCheckpointId,
+    Expression<int>? createdAt,
+    Expression<int>? updatedAt,
+    Expression<int>? deletedAt,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (locale != null) 'locale': locale,
+      if (triggerType != null) 'trigger_type': triggerType,
+      if (triggerValue != null) 'trigger_value': triggerValue,
+      if (mediaAssetId != null) 'media_asset_id': mediaAssetId,
+      if (guidedPhaseId != null) 'guided_phase_id': guidedPhaseId,
+      if (journeyCheckpointId != null)
+        'journey_checkpoint_id': journeyCheckpointId,
+      if (createdAt != null) 'created_at': createdAt,
+      if (updatedAt != null) 'updated_at': updatedAt,
+      if (deletedAt != null) 'deleted_at': deletedAt,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  AudioCueReferencesCompanion copyWith({
+    Value<String>? id,
+    Value<String>? locale,
+    Value<String>? triggerType,
+    Value<String?>? triggerValue,
+    Value<String>? mediaAssetId,
+    Value<String?>? guidedPhaseId,
+    Value<String?>? journeyCheckpointId,
+    Value<int>? createdAt,
+    Value<int>? updatedAt,
+    Value<int?>? deletedAt,
+    Value<int>? rowid,
+  }) {
+    return AudioCueReferencesCompanion(
+      id: id ?? this.id,
+      locale: locale ?? this.locale,
+      triggerType: triggerType ?? this.triggerType,
+      triggerValue: triggerValue ?? this.triggerValue,
+      mediaAssetId: mediaAssetId ?? this.mediaAssetId,
+      guidedPhaseId: guidedPhaseId ?? this.guidedPhaseId,
+      journeyCheckpointId: journeyCheckpointId ?? this.journeyCheckpointId,
+      createdAt: createdAt ?? this.createdAt,
+      updatedAt: updatedAt ?? this.updatedAt,
+      deletedAt: deletedAt ?? this.deletedAt,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (locale.present) {
+      map['locale'] = Variable<String>(locale.value);
+    }
+    if (triggerType.present) {
+      map['trigger_type'] = Variable<String>(triggerType.value);
+    }
+    if (triggerValue.present) {
+      map['trigger_value'] = Variable<String>(triggerValue.value);
+    }
+    if (mediaAssetId.present) {
+      map['media_asset_id'] = Variable<String>(mediaAssetId.value);
+    }
+    if (guidedPhaseId.present) {
+      map['guided_phase_id'] = Variable<String>(guidedPhaseId.value);
+    }
+    if (journeyCheckpointId.present) {
+      map['journey_checkpoint_id'] = Variable<String>(
+        journeyCheckpointId.value,
+      );
+    }
+    if (createdAt.present) {
+      map['created_at'] = Variable<int>(createdAt.value);
+    }
+    if (updatedAt.present) {
+      map['updated_at'] = Variable<int>(updatedAt.value);
+    }
+    if (deletedAt.present) {
+      map['deleted_at'] = Variable<int>(deletedAt.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('AudioCueReferencesCompanion(')
+          ..write('id: $id, ')
+          ..write('locale: $locale, ')
+          ..write('triggerType: $triggerType, ')
+          ..write('triggerValue: $triggerValue, ')
+          ..write('mediaAssetId: $mediaAssetId, ')
+          ..write('guidedPhaseId: $guidedPhaseId, ')
+          ..write('journeyCheckpointId: $journeyCheckpointId, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('deletedAt: $deletedAt, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
 abstract class _$AppDatabase extends GeneratedDatabase {
   _$AppDatabase(QueryExecutor e) : super(e);
   $AppDatabaseManager get managers => $AppDatabaseManager(this);
@@ -22639,6 +28931,23 @@ abstract class _$AppDatabase extends GeneratedDatabase {
   late final $RecoveryRecordsTable recoveryRecords = $RecoveryRecordsTable(
     this,
   );
+  late final $MediaBlobsTable mediaBlobs = $MediaBlobsTable(this);
+  late final $MediaAssetsTable mediaAssets = $MediaAssetsTable(this);
+  late final $MediaThumbnailsTable mediaThumbnails = $MediaThumbnailsTable(
+    this,
+  );
+  late final $ExerciseMediaTable exerciseMedia = $ExerciseMediaTable(this);
+  late final $ProgressPhotosTable progressPhotos = $ProgressPhotosTable(this);
+  late final $VirtualJourneysTable virtualJourneys = $VirtualJourneysTable(
+    this,
+  );
+  late final $CardioSessionsTable cardioSessions = $CardioSessionsTable(this);
+  late final $TreadmillSegmentsTable treadmillSegments =
+      $TreadmillSegmentsTable(this);
+  late final $JourneyCheckpointsTable journeyCheckpoints =
+      $JourneyCheckpointsTable(this);
+  late final $AudioCueReferencesTable audioCueReferences =
+      $AudioCueReferencesTable(this);
   late final ProfileDao profileDao = ProfileDao(this as AppDatabase);
   late final ExerciseLibraryDao exerciseLibraryDao = ExerciseLibraryDao(
     this as AppDatabase,
@@ -22650,6 +28959,7 @@ abstract class _$AppDatabase extends GeneratedDatabase {
   late final TimerDao timerDao = TimerDao(this as AppDatabase);
   late final NutritionDao nutritionDao = NutritionDao(this as AppDatabase);
   late final RecoveryDao recoveryDao = RecoveryDao(this as AppDatabase);
+  late final MediaDao mediaDao = MediaDao(this as AppDatabase);
   @override
   Iterable<TableInfo<Table, Object?>> get allTables =>
       allSchemaEntities.whereType<TableInfo<Table, Object?>>();
@@ -22691,6 +29001,16 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     waterEntries,
     sleepRecords,
     recoveryRecords,
+    mediaBlobs,
+    mediaAssets,
+    mediaThumbnails,
+    exerciseMedia,
+    progressPhotos,
+    virtualJourneys,
+    cardioSessions,
+    treadmillSegments,
+    journeyCheckpoints,
+    audioCueReferences,
   ];
   @override
   StreamQueryUpdateRules get streamUpdateRules => const StreamQueryUpdateRules([
@@ -22903,6 +29223,97 @@ abstract class _$AppDatabase extends GeneratedDatabase {
         limitUpdateKind: UpdateKind.delete,
       ),
       result: [TableUpdate('meal_items', kind: UpdateKind.delete)],
+    ),
+    WritePropagation(
+      on: TableUpdateQuery.onTableName(
+        'media_blobs',
+        limitUpdateKind: UpdateKind.delete,
+      ),
+      result: [TableUpdate('media_assets', kind: UpdateKind.update)],
+    ),
+    WritePropagation(
+      on: TableUpdateQuery.onTableName(
+        'media_assets',
+        limitUpdateKind: UpdateKind.delete,
+      ),
+      result: [TableUpdate('media_thumbnails', kind: UpdateKind.delete)],
+    ),
+    WritePropagation(
+      on: TableUpdateQuery.onTableName(
+        'exercises',
+        limitUpdateKind: UpdateKind.delete,
+      ),
+      result: [TableUpdate('exercise_media', kind: UpdateKind.delete)],
+    ),
+    WritePropagation(
+      on: TableUpdateQuery.onTableName(
+        'body_measurements',
+        limitUpdateKind: UpdateKind.delete,
+      ),
+      result: [TableUpdate('progress_photos', kind: UpdateKind.update)],
+    ),
+    WritePropagation(
+      on: TableUpdateQuery.onTableName(
+        'media_assets',
+        limitUpdateKind: UpdateKind.delete,
+      ),
+      result: [TableUpdate('virtual_journeys', kind: UpdateKind.update)],
+    ),
+    WritePropagation(
+      on: TableUpdateQuery.onTableName(
+        'workout_sessions',
+        limitUpdateKind: UpdateKind.delete,
+      ),
+      result: [TableUpdate('cardio_sessions', kind: UpdateKind.update)],
+    ),
+    WritePropagation(
+      on: TableUpdateQuery.onTableName(
+        'cardio_guided_templates',
+        limitUpdateKind: UpdateKind.delete,
+      ),
+      result: [TableUpdate('cardio_sessions', kind: UpdateKind.update)],
+    ),
+    WritePropagation(
+      on: TableUpdateQuery.onTableName(
+        'virtual_journeys',
+        limitUpdateKind: UpdateKind.delete,
+      ),
+      result: [TableUpdate('cardio_sessions', kind: UpdateKind.update)],
+    ),
+    WritePropagation(
+      on: TableUpdateQuery.onTableName(
+        'cardio_sessions',
+        limitUpdateKind: UpdateKind.delete,
+      ),
+      result: [TableUpdate('treadmill_segments', kind: UpdateKind.delete)],
+    ),
+    WritePropagation(
+      on: TableUpdateQuery.onTableName(
+        'virtual_journeys',
+        limitUpdateKind: UpdateKind.delete,
+      ),
+      result: [TableUpdate('journey_checkpoints', kind: UpdateKind.delete)],
+    ),
+    WritePropagation(
+      on: TableUpdateQuery.onTableName(
+        'media_assets',
+        limitUpdateKind: UpdateKind.delete,
+      ),
+      result: [TableUpdate('journey_checkpoints', kind: UpdateKind.update)],
+    ),
+    WritePropagation(
+      on: TableUpdateQuery.onTableName(
+        'cardio_guided_phases',
+        limitUpdateKind: UpdateKind.delete,
+      ),
+      result: [TableUpdate('audio_cue_references', kind: UpdateKind.delete)],
+    ),
+    WritePropagation(
+      on: TableUpdateQuery.onTableName(
+        'journey_checkpoints',
+        limitUpdateKind: UpdateKind.delete,
+      ),
+      result: [TableUpdate('audio_cue_references', kind: UpdateKind.delete)],
     ),
   ]);
 }
@@ -23276,6 +29687,71 @@ final class $$AppProfilesTableReferences
     final cache = $_typedResult.readTableOrNull(
       _recoveryRecordsRefsTable($_db),
     );
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: cache),
+    );
+  }
+
+  static MultiTypedResultKey<$ProgressPhotosTable, List<ProgressPhoto>>
+  _progressPhotosRefsTable(_$AppDatabase db) => MultiTypedResultKey.fromTable(
+    db.progressPhotos,
+    aliasName: $_aliasNameGenerator(
+      db.appProfiles.id,
+      db.progressPhotos.profileId,
+    ),
+  );
+
+  $$ProgressPhotosTableProcessedTableManager get progressPhotosRefs {
+    final manager = $$ProgressPhotosTableTableManager(
+      $_db,
+      $_db.progressPhotos,
+    ).filter((f) => f.profileId.id.sqlEquals($_itemColumn<String>('id')!));
+
+    final cache = $_typedResult.readTableOrNull(_progressPhotosRefsTable($_db));
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: cache),
+    );
+  }
+
+  static MultiTypedResultKey<$VirtualJourneysTable, List<VirtualJourney>>
+  _virtualJourneysRefsTable(_$AppDatabase db) => MultiTypedResultKey.fromTable(
+    db.virtualJourneys,
+    aliasName: $_aliasNameGenerator(
+      db.appProfiles.id,
+      db.virtualJourneys.profileId,
+    ),
+  );
+
+  $$VirtualJourneysTableProcessedTableManager get virtualJourneysRefs {
+    final manager = $$VirtualJourneysTableTableManager(
+      $_db,
+      $_db.virtualJourneys,
+    ).filter((f) => f.profileId.id.sqlEquals($_itemColumn<String>('id')!));
+
+    final cache = $_typedResult.readTableOrNull(
+      _virtualJourneysRefsTable($_db),
+    );
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: cache),
+    );
+  }
+
+  static MultiTypedResultKey<$CardioSessionsTable, List<CardioSession>>
+  _cardioSessionsRefsTable(_$AppDatabase db) => MultiTypedResultKey.fromTable(
+    db.cardioSessions,
+    aliasName: $_aliasNameGenerator(
+      db.appProfiles.id,
+      db.cardioSessions.profileId,
+    ),
+  );
+
+  $$CardioSessionsTableProcessedTableManager get cardioSessionsRefs {
+    final manager = $$CardioSessionsTableTableManager(
+      $_db,
+      $_db.cardioSessions,
+    ).filter((f) => f.profileId.id.sqlEquals($_itemColumn<String>('id')!));
+
+    final cache = $_typedResult.readTableOrNull(_cardioSessionsRefsTable($_db));
     return ProcessedTableManager(
       manager.$state.copyWith(prefetchedData: cache),
     );
@@ -23709,6 +30185,81 @@ class $$AppProfilesTableFilterComposer
           }) => $$RecoveryRecordsTableFilterComposer(
             $db: $db,
             $table: $db.recoveryRecords,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+
+  Expression<bool> progressPhotosRefs(
+    Expression<bool> Function($$ProgressPhotosTableFilterComposer f) f,
+  ) {
+    final $$ProgressPhotosTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.progressPhotos,
+      getReferencedColumn: (t) => t.profileId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$ProgressPhotosTableFilterComposer(
+            $db: $db,
+            $table: $db.progressPhotos,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+
+  Expression<bool> virtualJourneysRefs(
+    Expression<bool> Function($$VirtualJourneysTableFilterComposer f) f,
+  ) {
+    final $$VirtualJourneysTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.virtualJourneys,
+      getReferencedColumn: (t) => t.profileId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$VirtualJourneysTableFilterComposer(
+            $db: $db,
+            $table: $db.virtualJourneys,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+
+  Expression<bool> cardioSessionsRefs(
+    Expression<bool> Function($$CardioSessionsTableFilterComposer f) f,
+  ) {
+    final $$CardioSessionsTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.cardioSessions,
+      getReferencedColumn: (t) => t.profileId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$CardioSessionsTableFilterComposer(
+            $db: $db,
+            $table: $db.cardioSessions,
             $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
             joinBuilder: joinBuilder,
             $removeJoinBuilderFromRootComposer:
@@ -24205,6 +30756,81 @@ class $$AppProfilesTableAnnotationComposer
     );
     return f(composer);
   }
+
+  Expression<T> progressPhotosRefs<T extends Object>(
+    Expression<T> Function($$ProgressPhotosTableAnnotationComposer a) f,
+  ) {
+    final $$ProgressPhotosTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.progressPhotos,
+      getReferencedColumn: (t) => t.profileId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$ProgressPhotosTableAnnotationComposer(
+            $db: $db,
+            $table: $db.progressPhotos,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+
+  Expression<T> virtualJourneysRefs<T extends Object>(
+    Expression<T> Function($$VirtualJourneysTableAnnotationComposer a) f,
+  ) {
+    final $$VirtualJourneysTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.virtualJourneys,
+      getReferencedColumn: (t) => t.profileId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$VirtualJourneysTableAnnotationComposer(
+            $db: $db,
+            $table: $db.virtualJourneys,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+
+  Expression<T> cardioSessionsRefs<T extends Object>(
+    Expression<T> Function($$CardioSessionsTableAnnotationComposer a) f,
+  ) {
+    final $$CardioSessionsTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.cardioSessions,
+      getReferencedColumn: (t) => t.profileId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$CardioSessionsTableAnnotationComposer(
+            $db: $db,
+            $table: $db.cardioSessions,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
 }
 
 class $$AppProfilesTableTableManager
@@ -24236,6 +30862,9 @@ class $$AppProfilesTableTableManager
             bool waterEntriesRefs,
             bool sleepRecordsRefs,
             bool recoveryRecordsRefs,
+            bool progressPhotosRefs,
+            bool virtualJourneysRefs,
+            bool cardioSessionsRefs,
           })
         > {
   $$AppProfilesTableTableManager(_$AppDatabase db, $AppProfilesTable table)
@@ -24326,6 +30955,9 @@ class $$AppProfilesTableTableManager
                 waterEntriesRefs = false,
                 sleepRecordsRefs = false,
                 recoveryRecordsRefs = false,
+                progressPhotosRefs = false,
+                virtualJourneysRefs = false,
+                cardioSessionsRefs = false,
               }) {
                 return PrefetchHooks(
                   db: db,
@@ -24345,6 +30977,9 @@ class $$AppProfilesTableTableManager
                     if (waterEntriesRefs) db.waterEntries,
                     if (sleepRecordsRefs) db.sleepRecords,
                     if (recoveryRecordsRefs) db.recoveryRecords,
+                    if (progressPhotosRefs) db.progressPhotos,
+                    if (virtualJourneysRefs) db.virtualJourneys,
+                    if (cardioSessionsRefs) db.cardioSessions,
                   ],
                   addJoins: null,
                   getPrefetchedDataCallback: (items) async {
@@ -24664,6 +31299,69 @@ class $$AppProfilesTableTableManager
                               ),
                           typedResults: items,
                         ),
+                      if (progressPhotosRefs)
+                        await $_getPrefetchedData<
+                          AppProfile,
+                          $AppProfilesTable,
+                          ProgressPhoto
+                        >(
+                          currentTable: table,
+                          referencedTable: $$AppProfilesTableReferences
+                              ._progressPhotosRefsTable(db),
+                          managerFromTypedResult: (p0) =>
+                              $$AppProfilesTableReferences(
+                                db,
+                                table,
+                                p0,
+                              ).progressPhotosRefs,
+                          referencedItemsForCurrentItem:
+                              (item, referencedItems) => referencedItems.where(
+                                (e) => e.profileId == item.id,
+                              ),
+                          typedResults: items,
+                        ),
+                      if (virtualJourneysRefs)
+                        await $_getPrefetchedData<
+                          AppProfile,
+                          $AppProfilesTable,
+                          VirtualJourney
+                        >(
+                          currentTable: table,
+                          referencedTable: $$AppProfilesTableReferences
+                              ._virtualJourneysRefsTable(db),
+                          managerFromTypedResult: (p0) =>
+                              $$AppProfilesTableReferences(
+                                db,
+                                table,
+                                p0,
+                              ).virtualJourneysRefs,
+                          referencedItemsForCurrentItem:
+                              (item, referencedItems) => referencedItems.where(
+                                (e) => e.profileId == item.id,
+                              ),
+                          typedResults: items,
+                        ),
+                      if (cardioSessionsRefs)
+                        await $_getPrefetchedData<
+                          AppProfile,
+                          $AppProfilesTable,
+                          CardioSession
+                        >(
+                          currentTable: table,
+                          referencedTable: $$AppProfilesTableReferences
+                              ._cardioSessionsRefsTable(db),
+                          managerFromTypedResult: (p0) =>
+                              $$AppProfilesTableReferences(
+                                db,
+                                table,
+                                p0,
+                              ).cardioSessionsRefs,
+                          referencedItemsForCurrentItem:
+                              (item, referencedItems) => referencedItems.where(
+                                (e) => e.profileId == item.id,
+                              ),
+                          typedResults: items,
+                        ),
                     ];
                   },
                 );
@@ -24700,6 +31398,9 @@ typedef $$AppProfilesTableProcessedTableManager =
         bool waterEntriesRefs,
         bool sleepRecordsRefs,
         bool recoveryRecordsRefs,
+        bool progressPhotosRefs,
+        bool virtualJourneysRefs,
+        bool cardioSessionsRefs,
       })
     >;
 typedef $$PersonalTrainingGoalsTableCreateCompanionBuilder =
@@ -26022,6 +32723,27 @@ final class $$ExercisesTableReferences
       manager.$state.copyWith(prefetchedData: cache),
     );
   }
+
+  static MultiTypedResultKey<$ExerciseMediaTable, List<ExerciseMediaData>>
+  _exerciseMediaRefsTable(_$AppDatabase db) => MultiTypedResultKey.fromTable(
+    db.exerciseMedia,
+    aliasName: $_aliasNameGenerator(
+      db.exercises.id,
+      db.exerciseMedia.exerciseId,
+    ),
+  );
+
+  $$ExerciseMediaTableProcessedTableManager get exerciseMediaRefs {
+    final manager = $$ExerciseMediaTableTableManager(
+      $_db,
+      $_db.exerciseMedia,
+    ).filter((f) => f.exerciseId.id.sqlEquals($_itemColumn<String>('id')!));
+
+    final cache = $_typedResult.readTableOrNull(_exerciseMediaRefsTable($_db));
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: cache),
+    );
+  }
 }
 
 class $$ExercisesTableFilterComposer
@@ -26230,6 +32952,31 @@ class $$ExercisesTableFilterComposer
           }) => $$PersonalRecordsTableFilterComposer(
             $db: $db,
             $table: $db.personalRecords,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+
+  Expression<bool> exerciseMediaRefs(
+    Expression<bool> Function($$ExerciseMediaTableFilterComposer f) f,
+  ) {
+    final $$ExerciseMediaTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.exerciseMedia,
+      getReferencedColumn: (t) => t.exerciseId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$ExerciseMediaTableFilterComposer(
+            $db: $db,
+            $table: $db.exerciseMedia,
             $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
             joinBuilder: joinBuilder,
             $removeJoinBuilderFromRootComposer:
@@ -26508,6 +33255,31 @@ class $$ExercisesTableAnnotationComposer
     );
     return f(composer);
   }
+
+  Expression<T> exerciseMediaRefs<T extends Object>(
+    Expression<T> Function($$ExerciseMediaTableAnnotationComposer a) f,
+  ) {
+    final $$ExerciseMediaTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.exerciseMedia,
+      getReferencedColumn: (t) => t.exerciseId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$ExerciseMediaTableAnnotationComposer(
+            $db: $db,
+            $table: $db.exerciseMedia,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
 }
 
 class $$ExercisesTableTableManager
@@ -26530,6 +33302,7 @@ class $$ExercisesTableTableManager
             bool templateExercisesRefs,
             bool sessionExercisesRefs,
             bool personalRecordsRefs,
+            bool exerciseMediaRefs,
           })
         > {
   $$ExercisesTableTableManager(_$AppDatabase db, $ExercisesTable table)
@@ -26615,6 +33388,7 @@ class $$ExercisesTableTableManager
                 templateExercisesRefs = false,
                 sessionExercisesRefs = false,
                 personalRecordsRefs = false,
+                exerciseMediaRefs = false,
               }) {
                 return PrefetchHooks(
                   db: db,
@@ -26625,6 +33399,7 @@ class $$ExercisesTableTableManager
                     if (templateExercisesRefs) db.templateExercises,
                     if (sessionExercisesRefs) db.sessionExercises,
                     if (personalRecordsRefs) db.personalRecords,
+                    if (exerciseMediaRefs) db.exerciseMedia,
                   ],
                   addJoins: null,
                   getPrefetchedDataCallback: (items) async {
@@ -26755,6 +33530,27 @@ class $$ExercisesTableTableManager
                               ),
                           typedResults: items,
                         ),
+                      if (exerciseMediaRefs)
+                        await $_getPrefetchedData<
+                          Exercise,
+                          $ExercisesTable,
+                          ExerciseMediaData
+                        >(
+                          currentTable: table,
+                          referencedTable: $$ExercisesTableReferences
+                              ._exerciseMediaRefsTable(db),
+                          managerFromTypedResult: (p0) =>
+                              $$ExercisesTableReferences(
+                                db,
+                                table,
+                                p0,
+                              ).exerciseMediaRefs,
+                          referencedItemsForCurrentItem:
+                              (item, referencedItems) => referencedItems.where(
+                                (e) => e.exerciseId == item.id,
+                              ),
+                          typedResults: items,
+                        ),
                     ];
                   },
                 );
@@ -26782,6 +33578,7 @@ typedef $$ExercisesTableProcessedTableManager =
         bool templateExercisesRefs,
         bool sessionExercisesRefs,
         bool personalRecordsRefs,
+        bool exerciseMediaRefs,
       })
     >;
 typedef $$ExerciseLocalizationsTableCreateCompanionBuilder =
@@ -34640,6 +41437,27 @@ final class $$WorkoutSessionsTableReferences
       manager.$state.copyWith(prefetchedData: cache),
     );
   }
+
+  static MultiTypedResultKey<$CardioSessionsTable, List<CardioSession>>
+  _cardioSessionsRefsTable(_$AppDatabase db) => MultiTypedResultKey.fromTable(
+    db.cardioSessions,
+    aliasName: $_aliasNameGenerator(
+      db.workoutSessions.id,
+      db.cardioSessions.workoutSessionId,
+    ),
+  );
+
+  $$CardioSessionsTableProcessedTableManager get cardioSessionsRefs {
+    final manager = $$CardioSessionsTableTableManager($_db, $_db.cardioSessions)
+        .filter(
+          (f) => f.workoutSessionId.id.sqlEquals($_itemColumn<String>('id')!),
+        );
+
+    final cache = $_typedResult.readTableOrNull(_cardioSessionsRefsTable($_db));
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: cache),
+    );
+  }
 }
 
 class $$WorkoutSessionsTableFilterComposer
@@ -34885,6 +41703,31 @@ class $$WorkoutSessionsTableFilterComposer
           }) => $$TimerRunsTableFilterComposer(
             $db: $db,
             $table: $db.timerRuns,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+
+  Expression<bool> cardioSessionsRefs(
+    Expression<bool> Function($$CardioSessionsTableFilterComposer f) f,
+  ) {
+    final $$CardioSessionsTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.cardioSessions,
+      getReferencedColumn: (t) => t.workoutSessionId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$CardioSessionsTableFilterComposer(
+            $db: $db,
+            $table: $db.cardioSessions,
             $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
             joinBuilder: joinBuilder,
             $removeJoinBuilderFromRootComposer:
@@ -35283,6 +42126,31 @@ class $$WorkoutSessionsTableAnnotationComposer
     );
     return f(composer);
   }
+
+  Expression<T> cardioSessionsRefs<T extends Object>(
+    Expression<T> Function($$CardioSessionsTableAnnotationComposer a) f,
+  ) {
+    final $$CardioSessionsTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.cardioSessions,
+      getReferencedColumn: (t) => t.workoutSessionId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$CardioSessionsTableAnnotationComposer(
+            $db: $db,
+            $table: $db.cardioSessions,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
 }
 
 class $$WorkoutSessionsTableTableManager
@@ -35307,6 +42175,7 @@ class $$WorkoutSessionsTableTableManager
             bool sessionExercisesRefs,
             bool personalRecordsRefs,
             bool timerRunsRefs,
+            bool cardioSessionsRefs,
           })
         > {
   $$WorkoutSessionsTableTableManager(
@@ -35408,6 +42277,7 @@ class $$WorkoutSessionsTableTableManager
                 sessionExercisesRefs = false,
                 personalRecordsRefs = false,
                 timerRunsRefs = false,
+                cardioSessionsRefs = false,
               }) {
                 return PrefetchHooks(
                   db: db,
@@ -35416,6 +42286,7 @@ class $$WorkoutSessionsTableTableManager
                     if (sessionExercisesRefs) db.sessionExercises,
                     if (personalRecordsRefs) db.personalRecords,
                     if (timerRunsRefs) db.timerRuns,
+                    if (cardioSessionsRefs) db.cardioSessions,
                   ],
                   addJoins:
                       <
@@ -35582,6 +42453,27 @@ class $$WorkoutSessionsTableTableManager
                               ),
                           typedResults: items,
                         ),
+                      if (cardioSessionsRefs)
+                        await $_getPrefetchedData<
+                          WorkoutSession,
+                          $WorkoutSessionsTable,
+                          CardioSession
+                        >(
+                          currentTable: table,
+                          referencedTable: $$WorkoutSessionsTableReferences
+                              ._cardioSessionsRefsTable(db),
+                          managerFromTypedResult: (p0) =>
+                              $$WorkoutSessionsTableReferences(
+                                db,
+                                table,
+                                p0,
+                              ).cardioSessionsRefs,
+                          referencedItemsForCurrentItem:
+                              (item, referencedItems) => referencedItems.where(
+                                (e) => e.workoutSessionId == item.id,
+                              ),
+                          typedResults: items,
+                        ),
                     ];
                   },
                 );
@@ -35611,6 +42503,7 @@ typedef $$WorkoutSessionsTableProcessedTableManager =
         bool sessionExercisesRefs,
         bool personalRecordsRefs,
         bool timerRunsRefs,
+        bool cardioSessionsRefs,
       })
     >;
 typedef $$SessionExerciseGroupsTableCreateCompanionBuilder =
@@ -39454,6 +46347,27 @@ final class $$BodyMeasurementsTableReferences
       manager.$state.copyWith(prefetchedData: [item]),
     );
   }
+
+  static MultiTypedResultKey<$ProgressPhotosTable, List<ProgressPhoto>>
+  _progressPhotosRefsTable(_$AppDatabase db) => MultiTypedResultKey.fromTable(
+    db.progressPhotos,
+    aliasName: $_aliasNameGenerator(
+      db.bodyMeasurements.id,
+      db.progressPhotos.measurementId,
+    ),
+  );
+
+  $$ProgressPhotosTableProcessedTableManager get progressPhotosRefs {
+    final manager = $$ProgressPhotosTableTableManager(
+      $_db,
+      $_db.progressPhotos,
+    ).filter((f) => f.measurementId.id.sqlEquals($_itemColumn<String>('id')!));
+
+    final cache = $_typedResult.readTableOrNull(_progressPhotosRefsTable($_db));
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: cache),
+    );
+  }
 }
 
 class $$BodyMeasurementsTableFilterComposer
@@ -39556,6 +46470,31 @@ class $$BodyMeasurementsTableFilterComposer
           ),
     );
     return composer;
+  }
+
+  Expression<bool> progressPhotosRefs(
+    Expression<bool> Function($$ProgressPhotosTableFilterComposer f) f,
+  ) {
+    final $$ProgressPhotosTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.progressPhotos,
+      getReferencedColumn: (t) => t.measurementId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$ProgressPhotosTableFilterComposer(
+            $db: $db,
+            $table: $db.progressPhotos,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
   }
 }
 
@@ -39739,6 +46678,31 @@ class $$BodyMeasurementsTableAnnotationComposer
     );
     return composer;
   }
+
+  Expression<T> progressPhotosRefs<T extends Object>(
+    Expression<T> Function($$ProgressPhotosTableAnnotationComposer a) f,
+  ) {
+    final $$ProgressPhotosTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.progressPhotos,
+      getReferencedColumn: (t) => t.measurementId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$ProgressPhotosTableAnnotationComposer(
+            $db: $db,
+            $table: $db.progressPhotos,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
 }
 
 class $$BodyMeasurementsTableTableManager
@@ -39754,7 +46718,7 @@ class $$BodyMeasurementsTableTableManager
           $$BodyMeasurementsTableUpdateCompanionBuilder,
           (BodyMeasurement, $$BodyMeasurementsTableReferences),
           BodyMeasurement,
-          PrefetchHooks Function({bool profileId})
+          PrefetchHooks Function({bool profileId, bool progressPhotosRefs})
         > {
   $$BodyMeasurementsTableTableManager(
     _$AppDatabase db,
@@ -39849,49 +46813,74 @@ class $$BodyMeasurementsTableTableManager
                 ),
               )
               .toList(),
-          prefetchHooksCallback: ({profileId = false}) {
-            return PrefetchHooks(
-              db: db,
-              explicitlyWatchedTables: [],
-              addJoins:
-                  <
-                    T extends TableManagerState<
-                      dynamic,
-                      dynamic,
-                      dynamic,
-                      dynamic,
-                      dynamic,
-                      dynamic,
-                      dynamic,
-                      dynamic,
-                      dynamic,
-                      dynamic,
-                      dynamic
-                    >
-                  >(state) {
-                    if (profileId) {
-                      state =
-                          state.withJoin(
-                                currentTable: table,
-                                currentColumn: table.profileId,
-                                referencedTable:
-                                    $$BodyMeasurementsTableReferences
-                                        ._profileIdTable(db),
-                                referencedColumn:
-                                    $$BodyMeasurementsTableReferences
-                                        ._profileIdTable(db)
-                                        .id,
-                              )
-                              as T;
-                    }
+          prefetchHooksCallback:
+              ({profileId = false, progressPhotosRefs = false}) {
+                return PrefetchHooks(
+                  db: db,
+                  explicitlyWatchedTables: [
+                    if (progressPhotosRefs) db.progressPhotos,
+                  ],
+                  addJoins:
+                      <
+                        T extends TableManagerState<
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic
+                        >
+                      >(state) {
+                        if (profileId) {
+                          state =
+                              state.withJoin(
+                                    currentTable: table,
+                                    currentColumn: table.profileId,
+                                    referencedTable:
+                                        $$BodyMeasurementsTableReferences
+                                            ._profileIdTable(db),
+                                    referencedColumn:
+                                        $$BodyMeasurementsTableReferences
+                                            ._profileIdTable(db)
+                                            .id,
+                                  )
+                                  as T;
+                        }
 
-                    return state;
+                        return state;
+                      },
+                  getPrefetchedDataCallback: (items) async {
+                    return [
+                      if (progressPhotosRefs)
+                        await $_getPrefetchedData<
+                          BodyMeasurement,
+                          $BodyMeasurementsTable,
+                          ProgressPhoto
+                        >(
+                          currentTable: table,
+                          referencedTable: $$BodyMeasurementsTableReferences
+                              ._progressPhotosRefsTable(db),
+                          managerFromTypedResult: (p0) =>
+                              $$BodyMeasurementsTableReferences(
+                                db,
+                                table,
+                                p0,
+                              ).progressPhotosRefs,
+                          referencedItemsForCurrentItem:
+                              (item, referencedItems) => referencedItems.where(
+                                (e) => e.measurementId == item.id,
+                              ),
+                          typedResults: items,
+                        ),
+                    ];
                   },
-              getPrefetchedDataCallback: (items) async {
-                return [];
+                );
               },
-            );
-          },
         ),
       );
 }
@@ -39908,7 +46897,7 @@ typedef $$BodyMeasurementsTableProcessedTableManager =
       $$BodyMeasurementsTableUpdateCompanionBuilder,
       (BodyMeasurement, $$BodyMeasurementsTableReferences),
       BodyMeasurement,
-      PrefetchHooks Function({bool profileId})
+      PrefetchHooks Function({bool profileId, bool progressPhotosRefs})
     >;
 typedef $$TimerPresetsTableCreateCompanionBuilder =
     TimerPresetsCompanion Function({
@@ -41168,6 +48157,27 @@ final class $$CardioGuidedTemplatesTableReferences
       manager.$state.copyWith(prefetchedData: cache),
     );
   }
+
+  static MultiTypedResultKey<$CardioSessionsTable, List<CardioSession>>
+  _cardioSessionsRefsTable(_$AppDatabase db) => MultiTypedResultKey.fromTable(
+    db.cardioSessions,
+    aliasName: $_aliasNameGenerator(
+      db.cardioGuidedTemplates.id,
+      db.cardioSessions.guidedTemplateId,
+    ),
+  );
+
+  $$CardioSessionsTableProcessedTableManager get cardioSessionsRefs {
+    final manager = $$CardioSessionsTableTableManager($_db, $_db.cardioSessions)
+        .filter(
+          (f) => f.guidedTemplateId.id.sqlEquals($_itemColumn<String>('id')!),
+        );
+
+    final cache = $_typedResult.readTableOrNull(_cardioSessionsRefsTable($_db));
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: cache),
+    );
+  }
 }
 
 class $$CardioGuidedTemplatesTableFilterComposer
@@ -41258,6 +48268,31 @@ class $$CardioGuidedTemplatesTableFilterComposer
           }) => $$CardioGuidedPhasesTableFilterComposer(
             $db: $db,
             $table: $db.cardioGuidedPhases,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+
+  Expression<bool> cardioSessionsRefs(
+    Expression<bool> Function($$CardioSessionsTableFilterComposer f) f,
+  ) {
+    final $$CardioSessionsTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.cardioSessions,
+      getReferencedColumn: (t) => t.guidedTemplateId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$CardioSessionsTableFilterComposer(
+            $db: $db,
+            $table: $db.cardioSessions,
             $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
             joinBuilder: joinBuilder,
             $removeJoinBuilderFromRootComposer:
@@ -41428,6 +48463,31 @@ class $$CardioGuidedTemplatesTableAnnotationComposer
         );
     return f(composer);
   }
+
+  Expression<T> cardioSessionsRefs<T extends Object>(
+    Expression<T> Function($$CardioSessionsTableAnnotationComposer a) f,
+  ) {
+    final $$CardioSessionsTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.cardioSessions,
+      getReferencedColumn: (t) => t.guidedTemplateId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$CardioSessionsTableAnnotationComposer(
+            $db: $db,
+            $table: $db.cardioSessions,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
 }
 
 class $$CardioGuidedTemplatesTableTableManager
@@ -41443,7 +48503,11 @@ class $$CardioGuidedTemplatesTableTableManager
           $$CardioGuidedTemplatesTableUpdateCompanionBuilder,
           (CardioGuidedTemplate, $$CardioGuidedTemplatesTableReferences),
           CardioGuidedTemplate,
-          PrefetchHooks Function({bool profileId, bool cardioGuidedPhasesRefs})
+          PrefetchHooks Function({
+            bool profileId,
+            bool cardioGuidedPhasesRefs,
+            bool cardioSessionsRefs,
+          })
         > {
   $$CardioGuidedTemplatesTableTableManager(
     _$AppDatabase db,
@@ -41524,11 +48588,16 @@ class $$CardioGuidedTemplatesTableTableManager
               )
               .toList(),
           prefetchHooksCallback:
-              ({profileId = false, cardioGuidedPhasesRefs = false}) {
+              ({
+                profileId = false,
+                cardioGuidedPhasesRefs = false,
+                cardioSessionsRefs = false,
+              }) {
                 return PrefetchHooks(
                   db: db,
                   explicitlyWatchedTables: [
                     if (cardioGuidedPhasesRefs) db.cardioGuidedPhases,
+                    if (cardioSessionsRefs) db.cardioSessions,
                   ],
                   addJoins:
                       <
@@ -41588,6 +48657,28 @@ class $$CardioGuidedTemplatesTableTableManager
                               ),
                           typedResults: items,
                         ),
+                      if (cardioSessionsRefs)
+                        await $_getPrefetchedData<
+                          CardioGuidedTemplate,
+                          $CardioGuidedTemplatesTable,
+                          CardioSession
+                        >(
+                          currentTable: table,
+                          referencedTable:
+                              $$CardioGuidedTemplatesTableReferences
+                                  ._cardioSessionsRefsTable(db),
+                          managerFromTypedResult: (p0) =>
+                              $$CardioGuidedTemplatesTableReferences(
+                                db,
+                                table,
+                                p0,
+                              ).cardioSessionsRefs,
+                          referencedItemsForCurrentItem:
+                              (item, referencedItems) => referencedItems.where(
+                                (e) => e.guidedTemplateId == item.id,
+                              ),
+                          typedResults: items,
+                        ),
                     ];
                   },
                 );
@@ -41608,7 +48699,11 @@ typedef $$CardioGuidedTemplatesTableProcessedTableManager =
       $$CardioGuidedTemplatesTableUpdateCompanionBuilder,
       (CardioGuidedTemplate, $$CardioGuidedTemplatesTableReferences),
       CardioGuidedTemplate,
-      PrefetchHooks Function({bool profileId, bool cardioGuidedPhasesRefs})
+      PrefetchHooks Function({
+        bool profileId,
+        bool cardioGuidedPhasesRefs,
+        bool cardioSessionsRefs,
+      })
     >;
 typedef $$CardioGuidedPhasesTableCreateCompanionBuilder =
     CardioGuidedPhasesCompanion Function({
@@ -41675,6 +48770,30 @@ final class $$CardioGuidedPhasesTableReferences
     if (item == null) return manager;
     return ProcessedTableManager(
       manager.$state.copyWith(prefetchedData: [item]),
+    );
+  }
+
+  static MultiTypedResultKey<$AudioCueReferencesTable, List<AudioCueReference>>
+  _audioCueReferencesRefsTable(_$AppDatabase db) =>
+      MultiTypedResultKey.fromTable(
+        db.audioCueReferences,
+        aliasName: $_aliasNameGenerator(
+          db.cardioGuidedPhases.id,
+          db.audioCueReferences.guidedPhaseId,
+        ),
+      );
+
+  $$AudioCueReferencesTableProcessedTableManager get audioCueReferencesRefs {
+    final manager = $$AudioCueReferencesTableTableManager(
+      $_db,
+      $_db.audioCueReferences,
+    ).filter((f) => f.guidedPhaseId.id.sqlEquals($_itemColumn<String>('id')!));
+
+    final cache = $_typedResult.readTableOrNull(
+      _audioCueReferencesRefsTable($_db),
+    );
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: cache),
     );
   }
 }
@@ -41765,6 +48884,31 @@ class $$CardioGuidedPhasesTableFilterComposer
               ),
         );
     return composer;
+  }
+
+  Expression<bool> audioCueReferencesRefs(
+    Expression<bool> Function($$AudioCueReferencesTableFilterComposer f) f,
+  ) {
+    final $$AudioCueReferencesTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.audioCueReferences,
+      getReferencedColumn: (t) => t.guidedPhaseId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$AudioCueReferencesTableFilterComposer(
+            $db: $db,
+            $table: $db.audioCueReferences,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
   }
 }
 
@@ -41932,6 +49076,32 @@ class $$CardioGuidedPhasesTableAnnotationComposer
         );
     return composer;
   }
+
+  Expression<T> audioCueReferencesRefs<T extends Object>(
+    Expression<T> Function($$AudioCueReferencesTableAnnotationComposer a) f,
+  ) {
+    final $$AudioCueReferencesTableAnnotationComposer composer =
+        $composerBuilder(
+          composer: this,
+          getCurrentColumn: (t) => t.id,
+          referencedTable: $db.audioCueReferences,
+          getReferencedColumn: (t) => t.guidedPhaseId,
+          builder:
+              (
+                joinBuilder, {
+                $addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer,
+              }) => $$AudioCueReferencesTableAnnotationComposer(
+                $db: $db,
+                $table: $db.audioCueReferences,
+                $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+                joinBuilder: joinBuilder,
+                $removeJoinBuilderFromRootComposer:
+                    $removeJoinBuilderFromRootComposer,
+              ),
+        );
+    return f(composer);
+  }
 }
 
 class $$CardioGuidedPhasesTableTableManager
@@ -41947,7 +49117,7 @@ class $$CardioGuidedPhasesTableTableManager
           $$CardioGuidedPhasesTableUpdateCompanionBuilder,
           (CardioGuidedPhase, $$CardioGuidedPhasesTableReferences),
           CardioGuidedPhase,
-          PrefetchHooks Function({bool templateId})
+          PrefetchHooks Function({bool templateId, bool audioCueReferencesRefs})
         > {
   $$CardioGuidedPhasesTableTableManager(
     _$AppDatabase db,
@@ -42033,49 +49203,74 @@ class $$CardioGuidedPhasesTableTableManager
                 ),
               )
               .toList(),
-          prefetchHooksCallback: ({templateId = false}) {
-            return PrefetchHooks(
-              db: db,
-              explicitlyWatchedTables: [],
-              addJoins:
-                  <
-                    T extends TableManagerState<
-                      dynamic,
-                      dynamic,
-                      dynamic,
-                      dynamic,
-                      dynamic,
-                      dynamic,
-                      dynamic,
-                      dynamic,
-                      dynamic,
-                      dynamic,
-                      dynamic
-                    >
-                  >(state) {
-                    if (templateId) {
-                      state =
-                          state.withJoin(
-                                currentTable: table,
-                                currentColumn: table.templateId,
-                                referencedTable:
-                                    $$CardioGuidedPhasesTableReferences
-                                        ._templateIdTable(db),
-                                referencedColumn:
-                                    $$CardioGuidedPhasesTableReferences
-                                        ._templateIdTable(db)
-                                        .id,
-                              )
-                              as T;
-                    }
+          prefetchHooksCallback:
+              ({templateId = false, audioCueReferencesRefs = false}) {
+                return PrefetchHooks(
+                  db: db,
+                  explicitlyWatchedTables: [
+                    if (audioCueReferencesRefs) db.audioCueReferences,
+                  ],
+                  addJoins:
+                      <
+                        T extends TableManagerState<
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic
+                        >
+                      >(state) {
+                        if (templateId) {
+                          state =
+                              state.withJoin(
+                                    currentTable: table,
+                                    currentColumn: table.templateId,
+                                    referencedTable:
+                                        $$CardioGuidedPhasesTableReferences
+                                            ._templateIdTable(db),
+                                    referencedColumn:
+                                        $$CardioGuidedPhasesTableReferences
+                                            ._templateIdTable(db)
+                                            .id,
+                                  )
+                                  as T;
+                        }
 
-                    return state;
+                        return state;
+                      },
+                  getPrefetchedDataCallback: (items) async {
+                    return [
+                      if (audioCueReferencesRefs)
+                        await $_getPrefetchedData<
+                          CardioGuidedPhase,
+                          $CardioGuidedPhasesTable,
+                          AudioCueReference
+                        >(
+                          currentTable: table,
+                          referencedTable: $$CardioGuidedPhasesTableReferences
+                              ._audioCueReferencesRefsTable(db),
+                          managerFromTypedResult: (p0) =>
+                              $$CardioGuidedPhasesTableReferences(
+                                db,
+                                table,
+                                p0,
+                              ).audioCueReferencesRefs,
+                          referencedItemsForCurrentItem:
+                              (item, referencedItems) => referencedItems.where(
+                                (e) => e.guidedPhaseId == item.id,
+                              ),
+                          typedResults: items,
+                        ),
+                    ];
                   },
-              getPrefetchedDataCallback: (items) async {
-                return [];
+                );
               },
-            );
-          },
         ),
       );
 }
@@ -42092,7 +49287,7 @@ typedef $$CardioGuidedPhasesTableProcessedTableManager =
       $$CardioGuidedPhasesTableUpdateCompanionBuilder,
       (CardioGuidedPhase, $$CardioGuidedPhasesTableReferences),
       CardioGuidedPhase,
-      PrefetchHooks Function({bool templateId})
+      PrefetchHooks Function({bool templateId, bool audioCueReferencesRefs})
     >;
 typedef $$NutritionGoalsTableCreateCompanionBuilder =
     NutritionGoalsCompanion Function({
@@ -44787,6 +51982,6441 @@ typedef $$RecoveryRecordsTableProcessedTableManager =
       RecoveryRecord,
       PrefetchHooks Function({bool profileId})
     >;
+typedef $$MediaBlobsTableCreateCompanionBuilder =
+    MediaBlobsCompanion Function({
+      Value<String> id,
+      required String contentHash,
+      required String relativePath,
+      required String mimeType,
+      Value<String?> codec,
+      required int fileSizeBytes,
+      Value<int?> width,
+      Value<int?> height,
+      Value<int?> durationMs,
+      required String integrityStatus,
+      required int createdAt,
+      required int updatedAt,
+      Value<int?> deletedAt,
+      Value<int> rowid,
+    });
+typedef $$MediaBlobsTableUpdateCompanionBuilder =
+    MediaBlobsCompanion Function({
+      Value<String> id,
+      Value<String> contentHash,
+      Value<String> relativePath,
+      Value<String> mimeType,
+      Value<String?> codec,
+      Value<int> fileSizeBytes,
+      Value<int?> width,
+      Value<int?> height,
+      Value<int?> durationMs,
+      Value<String> integrityStatus,
+      Value<int> createdAt,
+      Value<int> updatedAt,
+      Value<int?> deletedAt,
+      Value<int> rowid,
+    });
+
+final class $$MediaBlobsTableReferences
+    extends BaseReferences<_$AppDatabase, $MediaBlobsTable, MediaBlob> {
+  $$MediaBlobsTableReferences(super.$_db, super.$_table, super.$_typedResult);
+
+  static MultiTypedResultKey<$MediaThumbnailsTable, List<MediaThumbnail>>
+  _mediaThumbnailsRefsTable(_$AppDatabase db) => MultiTypedResultKey.fromTable(
+    db.mediaThumbnails,
+    aliasName: $_aliasNameGenerator(
+      db.mediaBlobs.id,
+      db.mediaThumbnails.blobId,
+    ),
+  );
+
+  $$MediaThumbnailsTableProcessedTableManager get mediaThumbnailsRefs {
+    final manager = $$MediaThumbnailsTableTableManager(
+      $_db,
+      $_db.mediaThumbnails,
+    ).filter((f) => f.blobId.id.sqlEquals($_itemColumn<String>('id')!));
+
+    final cache = $_typedResult.readTableOrNull(
+      _mediaThumbnailsRefsTable($_db),
+    );
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: cache),
+    );
+  }
+}
+
+class $$MediaBlobsTableFilterComposer
+    extends Composer<_$AppDatabase, $MediaBlobsTable> {
+  $$MediaBlobsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get contentHash => $composableBuilder(
+    column: $table.contentHash,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get relativePath => $composableBuilder(
+    column: $table.relativePath,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get mimeType => $composableBuilder(
+    column: $table.mimeType,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get codec => $composableBuilder(
+    column: $table.codec,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get fileSizeBytes => $composableBuilder(
+    column: $table.fileSizeBytes,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get width => $composableBuilder(
+    column: $table.width,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get height => $composableBuilder(
+    column: $table.height,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get durationMs => $composableBuilder(
+    column: $table.durationMs,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get integrityStatus => $composableBuilder(
+    column: $table.integrityStatus,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get deletedAt => $composableBuilder(
+    column: $table.deletedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  Expression<bool> mediaThumbnailsRefs(
+    Expression<bool> Function($$MediaThumbnailsTableFilterComposer f) f,
+  ) {
+    final $$MediaThumbnailsTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.mediaThumbnails,
+      getReferencedColumn: (t) => t.blobId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$MediaThumbnailsTableFilterComposer(
+            $db: $db,
+            $table: $db.mediaThumbnails,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+}
+
+class $$MediaBlobsTableOrderingComposer
+    extends Composer<_$AppDatabase, $MediaBlobsTable> {
+  $$MediaBlobsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get contentHash => $composableBuilder(
+    column: $table.contentHash,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get relativePath => $composableBuilder(
+    column: $table.relativePath,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get mimeType => $composableBuilder(
+    column: $table.mimeType,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get codec => $composableBuilder(
+    column: $table.codec,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get fileSizeBytes => $composableBuilder(
+    column: $table.fileSizeBytes,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get width => $composableBuilder(
+    column: $table.width,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get height => $composableBuilder(
+    column: $table.height,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get durationMs => $composableBuilder(
+    column: $table.durationMs,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get integrityStatus => $composableBuilder(
+    column: $table.integrityStatus,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get deletedAt => $composableBuilder(
+    column: $table.deletedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$MediaBlobsTableAnnotationComposer
+    extends Composer<_$AppDatabase, $MediaBlobsTable> {
+  $$MediaBlobsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get contentHash => $composableBuilder(
+    column: $table.contentHash,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get relativePath => $composableBuilder(
+    column: $table.relativePath,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get mimeType =>
+      $composableBuilder(column: $table.mimeType, builder: (column) => column);
+
+  GeneratedColumn<String> get codec =>
+      $composableBuilder(column: $table.codec, builder: (column) => column);
+
+  GeneratedColumn<int> get fileSizeBytes => $composableBuilder(
+    column: $table.fileSizeBytes,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get width =>
+      $composableBuilder(column: $table.width, builder: (column) => column);
+
+  GeneratedColumn<int> get height =>
+      $composableBuilder(column: $table.height, builder: (column) => column);
+
+  GeneratedColumn<int> get durationMs => $composableBuilder(
+    column: $table.durationMs,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get integrityStatus => $composableBuilder(
+    column: $table.integrityStatus,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get createdAt =>
+      $composableBuilder(column: $table.createdAt, builder: (column) => column);
+
+  GeneratedColumn<int> get updatedAt =>
+      $composableBuilder(column: $table.updatedAt, builder: (column) => column);
+
+  GeneratedColumn<int> get deletedAt =>
+      $composableBuilder(column: $table.deletedAt, builder: (column) => column);
+
+  Expression<T> mediaThumbnailsRefs<T extends Object>(
+    Expression<T> Function($$MediaThumbnailsTableAnnotationComposer a) f,
+  ) {
+    final $$MediaThumbnailsTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.mediaThumbnails,
+      getReferencedColumn: (t) => t.blobId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$MediaThumbnailsTableAnnotationComposer(
+            $db: $db,
+            $table: $db.mediaThumbnails,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+}
+
+class $$MediaBlobsTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $MediaBlobsTable,
+          MediaBlob,
+          $$MediaBlobsTableFilterComposer,
+          $$MediaBlobsTableOrderingComposer,
+          $$MediaBlobsTableAnnotationComposer,
+          $$MediaBlobsTableCreateCompanionBuilder,
+          $$MediaBlobsTableUpdateCompanionBuilder,
+          (MediaBlob, $$MediaBlobsTableReferences),
+          MediaBlob,
+          PrefetchHooks Function({bool mediaThumbnailsRefs})
+        > {
+  $$MediaBlobsTableTableManager(_$AppDatabase db, $MediaBlobsTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$MediaBlobsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$MediaBlobsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$MediaBlobsTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                Value<String> contentHash = const Value.absent(),
+                Value<String> relativePath = const Value.absent(),
+                Value<String> mimeType = const Value.absent(),
+                Value<String?> codec = const Value.absent(),
+                Value<int> fileSizeBytes = const Value.absent(),
+                Value<int?> width = const Value.absent(),
+                Value<int?> height = const Value.absent(),
+                Value<int?> durationMs = const Value.absent(),
+                Value<String> integrityStatus = const Value.absent(),
+                Value<int> createdAt = const Value.absent(),
+                Value<int> updatedAt = const Value.absent(),
+                Value<int?> deletedAt = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => MediaBlobsCompanion(
+                id: id,
+                contentHash: contentHash,
+                relativePath: relativePath,
+                mimeType: mimeType,
+                codec: codec,
+                fileSizeBytes: fileSizeBytes,
+                width: width,
+                height: height,
+                durationMs: durationMs,
+                integrityStatus: integrityStatus,
+                createdAt: createdAt,
+                updatedAt: updatedAt,
+                deletedAt: deletedAt,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                required String contentHash,
+                required String relativePath,
+                required String mimeType,
+                Value<String?> codec = const Value.absent(),
+                required int fileSizeBytes,
+                Value<int?> width = const Value.absent(),
+                Value<int?> height = const Value.absent(),
+                Value<int?> durationMs = const Value.absent(),
+                required String integrityStatus,
+                required int createdAt,
+                required int updatedAt,
+                Value<int?> deletedAt = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => MediaBlobsCompanion.insert(
+                id: id,
+                contentHash: contentHash,
+                relativePath: relativePath,
+                mimeType: mimeType,
+                codec: codec,
+                fileSizeBytes: fileSizeBytes,
+                width: width,
+                height: height,
+                durationMs: durationMs,
+                integrityStatus: integrityStatus,
+                createdAt: createdAt,
+                updatedAt: updatedAt,
+                deletedAt: deletedAt,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable(table),
+                  $$MediaBlobsTableReferences(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: ({mediaThumbnailsRefs = false}) {
+            return PrefetchHooks(
+              db: db,
+              explicitlyWatchedTables: [
+                if (mediaThumbnailsRefs) db.mediaThumbnails,
+              ],
+              addJoins: null,
+              getPrefetchedDataCallback: (items) async {
+                return [
+                  if (mediaThumbnailsRefs)
+                    await $_getPrefetchedData<
+                      MediaBlob,
+                      $MediaBlobsTable,
+                      MediaThumbnail
+                    >(
+                      currentTable: table,
+                      referencedTable: $$MediaBlobsTableReferences
+                          ._mediaThumbnailsRefsTable(db),
+                      managerFromTypedResult: (p0) =>
+                          $$MediaBlobsTableReferences(
+                            db,
+                            table,
+                            p0,
+                          ).mediaThumbnailsRefs,
+                      referencedItemsForCurrentItem: (item, referencedItems) =>
+                          referencedItems.where((e) => e.blobId == item.id),
+                      typedResults: items,
+                    ),
+                ];
+              },
+            );
+          },
+        ),
+      );
+}
+
+typedef $$MediaBlobsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $MediaBlobsTable,
+      MediaBlob,
+      $$MediaBlobsTableFilterComposer,
+      $$MediaBlobsTableOrderingComposer,
+      $$MediaBlobsTableAnnotationComposer,
+      $$MediaBlobsTableCreateCompanionBuilder,
+      $$MediaBlobsTableUpdateCompanionBuilder,
+      (MediaBlob, $$MediaBlobsTableReferences),
+      MediaBlob,
+      PrefetchHooks Function({bool mediaThumbnailsRefs})
+    >;
+typedef $$MediaAssetsTableCreateCompanionBuilder =
+    MediaAssetsCompanion Function({
+      Value<String> id,
+      required String mediaKind,
+      required String originalBlobId,
+      Value<String?> compressedBlobId,
+      Value<int?> capturedAt,
+      required String compressionStatus,
+      Value<String?> compressionError,
+      required int createdAt,
+      required int updatedAt,
+      Value<int?> deletedAt,
+      Value<int> rowid,
+    });
+typedef $$MediaAssetsTableUpdateCompanionBuilder =
+    MediaAssetsCompanion Function({
+      Value<String> id,
+      Value<String> mediaKind,
+      Value<String> originalBlobId,
+      Value<String?> compressedBlobId,
+      Value<int?> capturedAt,
+      Value<String> compressionStatus,
+      Value<String?> compressionError,
+      Value<int> createdAt,
+      Value<int> updatedAt,
+      Value<int?> deletedAt,
+      Value<int> rowid,
+    });
+
+final class $$MediaAssetsTableReferences
+    extends BaseReferences<_$AppDatabase, $MediaAssetsTable, MediaAsset> {
+  $$MediaAssetsTableReferences(super.$_db, super.$_table, super.$_typedResult);
+
+  static $MediaBlobsTable _originalBlobIdTable(_$AppDatabase db) =>
+      db.mediaBlobs.createAlias(
+        $_aliasNameGenerator(db.mediaAssets.originalBlobId, db.mediaBlobs.id),
+      );
+
+  $$MediaBlobsTableProcessedTableManager get originalBlobId {
+    final $_column = $_itemColumn<String>('original_blob_id')!;
+
+    final manager = $$MediaBlobsTableTableManager(
+      $_db,
+      $_db.mediaBlobs,
+    ).filter((f) => f.id.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(_originalBlobIdTable($_db));
+    if (item == null) return manager;
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: [item]),
+    );
+  }
+
+  static $MediaBlobsTable _compressedBlobIdTable(_$AppDatabase db) =>
+      db.mediaBlobs.createAlias(
+        $_aliasNameGenerator(db.mediaAssets.compressedBlobId, db.mediaBlobs.id),
+      );
+
+  $$MediaBlobsTableProcessedTableManager? get compressedBlobId {
+    final $_column = $_itemColumn<String>('compressed_blob_id');
+    if ($_column == null) return null;
+    final manager = $$MediaBlobsTableTableManager(
+      $_db,
+      $_db.mediaBlobs,
+    ).filter((f) => f.id.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(_compressedBlobIdTable($_db));
+    if (item == null) return manager;
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: [item]),
+    );
+  }
+
+  static MultiTypedResultKey<$MediaThumbnailsTable, List<MediaThumbnail>>
+  _mediaThumbnailsRefsTable(_$AppDatabase db) => MultiTypedResultKey.fromTable(
+    db.mediaThumbnails,
+    aliasName: $_aliasNameGenerator(
+      db.mediaAssets.id,
+      db.mediaThumbnails.mediaAssetId,
+    ),
+  );
+
+  $$MediaThumbnailsTableProcessedTableManager get mediaThumbnailsRefs {
+    final manager = $$MediaThumbnailsTableTableManager(
+      $_db,
+      $_db.mediaThumbnails,
+    ).filter((f) => f.mediaAssetId.id.sqlEquals($_itemColumn<String>('id')!));
+
+    final cache = $_typedResult.readTableOrNull(
+      _mediaThumbnailsRefsTable($_db),
+    );
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: cache),
+    );
+  }
+
+  static MultiTypedResultKey<$ExerciseMediaTable, List<ExerciseMediaData>>
+  _exerciseMediaRefsTable(_$AppDatabase db) => MultiTypedResultKey.fromTable(
+    db.exerciseMedia,
+    aliasName: $_aliasNameGenerator(
+      db.mediaAssets.id,
+      db.exerciseMedia.mediaAssetId,
+    ),
+  );
+
+  $$ExerciseMediaTableProcessedTableManager get exerciseMediaRefs {
+    final manager = $$ExerciseMediaTableTableManager(
+      $_db,
+      $_db.exerciseMedia,
+    ).filter((f) => f.mediaAssetId.id.sqlEquals($_itemColumn<String>('id')!));
+
+    final cache = $_typedResult.readTableOrNull(_exerciseMediaRefsTable($_db));
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: cache),
+    );
+  }
+
+  static MultiTypedResultKey<$ProgressPhotosTable, List<ProgressPhoto>>
+  _progressPhotosRefsTable(_$AppDatabase db) => MultiTypedResultKey.fromTable(
+    db.progressPhotos,
+    aliasName: $_aliasNameGenerator(
+      db.mediaAssets.id,
+      db.progressPhotos.mediaAssetId,
+    ),
+  );
+
+  $$ProgressPhotosTableProcessedTableManager get progressPhotosRefs {
+    final manager = $$ProgressPhotosTableTableManager(
+      $_db,
+      $_db.progressPhotos,
+    ).filter((f) => f.mediaAssetId.id.sqlEquals($_itemColumn<String>('id')!));
+
+    final cache = $_typedResult.readTableOrNull(_progressPhotosRefsTable($_db));
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: cache),
+    );
+  }
+
+  static MultiTypedResultKey<$VirtualJourneysTable, List<VirtualJourney>>
+  _virtualJourneysRefsTable(_$AppDatabase db) => MultiTypedResultKey.fromTable(
+    db.virtualJourneys,
+    aliasName: $_aliasNameGenerator(
+      db.mediaAssets.id,
+      db.virtualJourneys.mediaAssetId,
+    ),
+  );
+
+  $$VirtualJourneysTableProcessedTableManager get virtualJourneysRefs {
+    final manager = $$VirtualJourneysTableTableManager(
+      $_db,
+      $_db.virtualJourneys,
+    ).filter((f) => f.mediaAssetId.id.sqlEquals($_itemColumn<String>('id')!));
+
+    final cache = $_typedResult.readTableOrNull(
+      _virtualJourneysRefsTable($_db),
+    );
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: cache),
+    );
+  }
+
+  static MultiTypedResultKey<$JourneyCheckpointsTable, List<JourneyCheckpoint>>
+  _journeyCheckpointsRefsTable(_$AppDatabase db) =>
+      MultiTypedResultKey.fromTable(
+        db.journeyCheckpoints,
+        aliasName: $_aliasNameGenerator(
+          db.mediaAssets.id,
+          db.journeyCheckpoints.mediaAssetId,
+        ),
+      );
+
+  $$JourneyCheckpointsTableProcessedTableManager get journeyCheckpointsRefs {
+    final manager = $$JourneyCheckpointsTableTableManager(
+      $_db,
+      $_db.journeyCheckpoints,
+    ).filter((f) => f.mediaAssetId.id.sqlEquals($_itemColumn<String>('id')!));
+
+    final cache = $_typedResult.readTableOrNull(
+      _journeyCheckpointsRefsTable($_db),
+    );
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: cache),
+    );
+  }
+
+  static MultiTypedResultKey<$AudioCueReferencesTable, List<AudioCueReference>>
+  _audioCueReferencesRefsTable(_$AppDatabase db) =>
+      MultiTypedResultKey.fromTable(
+        db.audioCueReferences,
+        aliasName: $_aliasNameGenerator(
+          db.mediaAssets.id,
+          db.audioCueReferences.mediaAssetId,
+        ),
+      );
+
+  $$AudioCueReferencesTableProcessedTableManager get audioCueReferencesRefs {
+    final manager = $$AudioCueReferencesTableTableManager(
+      $_db,
+      $_db.audioCueReferences,
+    ).filter((f) => f.mediaAssetId.id.sqlEquals($_itemColumn<String>('id')!));
+
+    final cache = $_typedResult.readTableOrNull(
+      _audioCueReferencesRefsTable($_db),
+    );
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: cache),
+    );
+  }
+}
+
+class $$MediaAssetsTableFilterComposer
+    extends Composer<_$AppDatabase, $MediaAssetsTable> {
+  $$MediaAssetsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get mediaKind => $composableBuilder(
+    column: $table.mediaKind,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get capturedAt => $composableBuilder(
+    column: $table.capturedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get compressionStatus => $composableBuilder(
+    column: $table.compressionStatus,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get compressionError => $composableBuilder(
+    column: $table.compressionError,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get deletedAt => $composableBuilder(
+    column: $table.deletedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  $$MediaBlobsTableFilterComposer get originalBlobId {
+    final $$MediaBlobsTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.originalBlobId,
+      referencedTable: $db.mediaBlobs,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$MediaBlobsTableFilterComposer(
+            $db: $db,
+            $table: $db.mediaBlobs,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+
+  $$MediaBlobsTableFilterComposer get compressedBlobId {
+    final $$MediaBlobsTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.compressedBlobId,
+      referencedTable: $db.mediaBlobs,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$MediaBlobsTableFilterComposer(
+            $db: $db,
+            $table: $db.mediaBlobs,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+
+  Expression<bool> mediaThumbnailsRefs(
+    Expression<bool> Function($$MediaThumbnailsTableFilterComposer f) f,
+  ) {
+    final $$MediaThumbnailsTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.mediaThumbnails,
+      getReferencedColumn: (t) => t.mediaAssetId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$MediaThumbnailsTableFilterComposer(
+            $db: $db,
+            $table: $db.mediaThumbnails,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+
+  Expression<bool> exerciseMediaRefs(
+    Expression<bool> Function($$ExerciseMediaTableFilterComposer f) f,
+  ) {
+    final $$ExerciseMediaTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.exerciseMedia,
+      getReferencedColumn: (t) => t.mediaAssetId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$ExerciseMediaTableFilterComposer(
+            $db: $db,
+            $table: $db.exerciseMedia,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+
+  Expression<bool> progressPhotosRefs(
+    Expression<bool> Function($$ProgressPhotosTableFilterComposer f) f,
+  ) {
+    final $$ProgressPhotosTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.progressPhotos,
+      getReferencedColumn: (t) => t.mediaAssetId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$ProgressPhotosTableFilterComposer(
+            $db: $db,
+            $table: $db.progressPhotos,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+
+  Expression<bool> virtualJourneysRefs(
+    Expression<bool> Function($$VirtualJourneysTableFilterComposer f) f,
+  ) {
+    final $$VirtualJourneysTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.virtualJourneys,
+      getReferencedColumn: (t) => t.mediaAssetId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$VirtualJourneysTableFilterComposer(
+            $db: $db,
+            $table: $db.virtualJourneys,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+
+  Expression<bool> journeyCheckpointsRefs(
+    Expression<bool> Function($$JourneyCheckpointsTableFilterComposer f) f,
+  ) {
+    final $$JourneyCheckpointsTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.journeyCheckpoints,
+      getReferencedColumn: (t) => t.mediaAssetId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$JourneyCheckpointsTableFilterComposer(
+            $db: $db,
+            $table: $db.journeyCheckpoints,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+
+  Expression<bool> audioCueReferencesRefs(
+    Expression<bool> Function($$AudioCueReferencesTableFilterComposer f) f,
+  ) {
+    final $$AudioCueReferencesTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.audioCueReferences,
+      getReferencedColumn: (t) => t.mediaAssetId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$AudioCueReferencesTableFilterComposer(
+            $db: $db,
+            $table: $db.audioCueReferences,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+}
+
+class $$MediaAssetsTableOrderingComposer
+    extends Composer<_$AppDatabase, $MediaAssetsTable> {
+  $$MediaAssetsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get mediaKind => $composableBuilder(
+    column: $table.mediaKind,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get capturedAt => $composableBuilder(
+    column: $table.capturedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get compressionStatus => $composableBuilder(
+    column: $table.compressionStatus,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get compressionError => $composableBuilder(
+    column: $table.compressionError,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get deletedAt => $composableBuilder(
+    column: $table.deletedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  $$MediaBlobsTableOrderingComposer get originalBlobId {
+    final $$MediaBlobsTableOrderingComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.originalBlobId,
+      referencedTable: $db.mediaBlobs,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$MediaBlobsTableOrderingComposer(
+            $db: $db,
+            $table: $db.mediaBlobs,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+
+  $$MediaBlobsTableOrderingComposer get compressedBlobId {
+    final $$MediaBlobsTableOrderingComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.compressedBlobId,
+      referencedTable: $db.mediaBlobs,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$MediaBlobsTableOrderingComposer(
+            $db: $db,
+            $table: $db.mediaBlobs,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$MediaAssetsTableAnnotationComposer
+    extends Composer<_$AppDatabase, $MediaAssetsTable> {
+  $$MediaAssetsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get mediaKind =>
+      $composableBuilder(column: $table.mediaKind, builder: (column) => column);
+
+  GeneratedColumn<int> get capturedAt => $composableBuilder(
+    column: $table.capturedAt,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get compressionStatus => $composableBuilder(
+    column: $table.compressionStatus,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get compressionError => $composableBuilder(
+    column: $table.compressionError,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get createdAt =>
+      $composableBuilder(column: $table.createdAt, builder: (column) => column);
+
+  GeneratedColumn<int> get updatedAt =>
+      $composableBuilder(column: $table.updatedAt, builder: (column) => column);
+
+  GeneratedColumn<int> get deletedAt =>
+      $composableBuilder(column: $table.deletedAt, builder: (column) => column);
+
+  $$MediaBlobsTableAnnotationComposer get originalBlobId {
+    final $$MediaBlobsTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.originalBlobId,
+      referencedTable: $db.mediaBlobs,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$MediaBlobsTableAnnotationComposer(
+            $db: $db,
+            $table: $db.mediaBlobs,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+
+  $$MediaBlobsTableAnnotationComposer get compressedBlobId {
+    final $$MediaBlobsTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.compressedBlobId,
+      referencedTable: $db.mediaBlobs,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$MediaBlobsTableAnnotationComposer(
+            $db: $db,
+            $table: $db.mediaBlobs,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+
+  Expression<T> mediaThumbnailsRefs<T extends Object>(
+    Expression<T> Function($$MediaThumbnailsTableAnnotationComposer a) f,
+  ) {
+    final $$MediaThumbnailsTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.mediaThumbnails,
+      getReferencedColumn: (t) => t.mediaAssetId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$MediaThumbnailsTableAnnotationComposer(
+            $db: $db,
+            $table: $db.mediaThumbnails,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+
+  Expression<T> exerciseMediaRefs<T extends Object>(
+    Expression<T> Function($$ExerciseMediaTableAnnotationComposer a) f,
+  ) {
+    final $$ExerciseMediaTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.exerciseMedia,
+      getReferencedColumn: (t) => t.mediaAssetId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$ExerciseMediaTableAnnotationComposer(
+            $db: $db,
+            $table: $db.exerciseMedia,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+
+  Expression<T> progressPhotosRefs<T extends Object>(
+    Expression<T> Function($$ProgressPhotosTableAnnotationComposer a) f,
+  ) {
+    final $$ProgressPhotosTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.progressPhotos,
+      getReferencedColumn: (t) => t.mediaAssetId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$ProgressPhotosTableAnnotationComposer(
+            $db: $db,
+            $table: $db.progressPhotos,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+
+  Expression<T> virtualJourneysRefs<T extends Object>(
+    Expression<T> Function($$VirtualJourneysTableAnnotationComposer a) f,
+  ) {
+    final $$VirtualJourneysTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.virtualJourneys,
+      getReferencedColumn: (t) => t.mediaAssetId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$VirtualJourneysTableAnnotationComposer(
+            $db: $db,
+            $table: $db.virtualJourneys,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+
+  Expression<T> journeyCheckpointsRefs<T extends Object>(
+    Expression<T> Function($$JourneyCheckpointsTableAnnotationComposer a) f,
+  ) {
+    final $$JourneyCheckpointsTableAnnotationComposer composer =
+        $composerBuilder(
+          composer: this,
+          getCurrentColumn: (t) => t.id,
+          referencedTable: $db.journeyCheckpoints,
+          getReferencedColumn: (t) => t.mediaAssetId,
+          builder:
+              (
+                joinBuilder, {
+                $addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer,
+              }) => $$JourneyCheckpointsTableAnnotationComposer(
+                $db: $db,
+                $table: $db.journeyCheckpoints,
+                $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+                joinBuilder: joinBuilder,
+                $removeJoinBuilderFromRootComposer:
+                    $removeJoinBuilderFromRootComposer,
+              ),
+        );
+    return f(composer);
+  }
+
+  Expression<T> audioCueReferencesRefs<T extends Object>(
+    Expression<T> Function($$AudioCueReferencesTableAnnotationComposer a) f,
+  ) {
+    final $$AudioCueReferencesTableAnnotationComposer composer =
+        $composerBuilder(
+          composer: this,
+          getCurrentColumn: (t) => t.id,
+          referencedTable: $db.audioCueReferences,
+          getReferencedColumn: (t) => t.mediaAssetId,
+          builder:
+              (
+                joinBuilder, {
+                $addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer,
+              }) => $$AudioCueReferencesTableAnnotationComposer(
+                $db: $db,
+                $table: $db.audioCueReferences,
+                $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+                joinBuilder: joinBuilder,
+                $removeJoinBuilderFromRootComposer:
+                    $removeJoinBuilderFromRootComposer,
+              ),
+        );
+    return f(composer);
+  }
+}
+
+class $$MediaAssetsTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $MediaAssetsTable,
+          MediaAsset,
+          $$MediaAssetsTableFilterComposer,
+          $$MediaAssetsTableOrderingComposer,
+          $$MediaAssetsTableAnnotationComposer,
+          $$MediaAssetsTableCreateCompanionBuilder,
+          $$MediaAssetsTableUpdateCompanionBuilder,
+          (MediaAsset, $$MediaAssetsTableReferences),
+          MediaAsset,
+          PrefetchHooks Function({
+            bool originalBlobId,
+            bool compressedBlobId,
+            bool mediaThumbnailsRefs,
+            bool exerciseMediaRefs,
+            bool progressPhotosRefs,
+            bool virtualJourneysRefs,
+            bool journeyCheckpointsRefs,
+            bool audioCueReferencesRefs,
+          })
+        > {
+  $$MediaAssetsTableTableManager(_$AppDatabase db, $MediaAssetsTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$MediaAssetsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$MediaAssetsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$MediaAssetsTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                Value<String> mediaKind = const Value.absent(),
+                Value<String> originalBlobId = const Value.absent(),
+                Value<String?> compressedBlobId = const Value.absent(),
+                Value<int?> capturedAt = const Value.absent(),
+                Value<String> compressionStatus = const Value.absent(),
+                Value<String?> compressionError = const Value.absent(),
+                Value<int> createdAt = const Value.absent(),
+                Value<int> updatedAt = const Value.absent(),
+                Value<int?> deletedAt = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => MediaAssetsCompanion(
+                id: id,
+                mediaKind: mediaKind,
+                originalBlobId: originalBlobId,
+                compressedBlobId: compressedBlobId,
+                capturedAt: capturedAt,
+                compressionStatus: compressionStatus,
+                compressionError: compressionError,
+                createdAt: createdAt,
+                updatedAt: updatedAt,
+                deletedAt: deletedAt,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                required String mediaKind,
+                required String originalBlobId,
+                Value<String?> compressedBlobId = const Value.absent(),
+                Value<int?> capturedAt = const Value.absent(),
+                required String compressionStatus,
+                Value<String?> compressionError = const Value.absent(),
+                required int createdAt,
+                required int updatedAt,
+                Value<int?> deletedAt = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => MediaAssetsCompanion.insert(
+                id: id,
+                mediaKind: mediaKind,
+                originalBlobId: originalBlobId,
+                compressedBlobId: compressedBlobId,
+                capturedAt: capturedAt,
+                compressionStatus: compressionStatus,
+                compressionError: compressionError,
+                createdAt: createdAt,
+                updatedAt: updatedAt,
+                deletedAt: deletedAt,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable(table),
+                  $$MediaAssetsTableReferences(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback:
+              ({
+                originalBlobId = false,
+                compressedBlobId = false,
+                mediaThumbnailsRefs = false,
+                exerciseMediaRefs = false,
+                progressPhotosRefs = false,
+                virtualJourneysRefs = false,
+                journeyCheckpointsRefs = false,
+                audioCueReferencesRefs = false,
+              }) {
+                return PrefetchHooks(
+                  db: db,
+                  explicitlyWatchedTables: [
+                    if (mediaThumbnailsRefs) db.mediaThumbnails,
+                    if (exerciseMediaRefs) db.exerciseMedia,
+                    if (progressPhotosRefs) db.progressPhotos,
+                    if (virtualJourneysRefs) db.virtualJourneys,
+                    if (journeyCheckpointsRefs) db.journeyCheckpoints,
+                    if (audioCueReferencesRefs) db.audioCueReferences,
+                  ],
+                  addJoins:
+                      <
+                        T extends TableManagerState<
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic
+                        >
+                      >(state) {
+                        if (originalBlobId) {
+                          state =
+                              state.withJoin(
+                                    currentTable: table,
+                                    currentColumn: table.originalBlobId,
+                                    referencedTable:
+                                        $$MediaAssetsTableReferences
+                                            ._originalBlobIdTable(db),
+                                    referencedColumn:
+                                        $$MediaAssetsTableReferences
+                                            ._originalBlobIdTable(db)
+                                            .id,
+                                  )
+                                  as T;
+                        }
+                        if (compressedBlobId) {
+                          state =
+                              state.withJoin(
+                                    currentTable: table,
+                                    currentColumn: table.compressedBlobId,
+                                    referencedTable:
+                                        $$MediaAssetsTableReferences
+                                            ._compressedBlobIdTable(db),
+                                    referencedColumn:
+                                        $$MediaAssetsTableReferences
+                                            ._compressedBlobIdTable(db)
+                                            .id,
+                                  )
+                                  as T;
+                        }
+
+                        return state;
+                      },
+                  getPrefetchedDataCallback: (items) async {
+                    return [
+                      if (mediaThumbnailsRefs)
+                        await $_getPrefetchedData<
+                          MediaAsset,
+                          $MediaAssetsTable,
+                          MediaThumbnail
+                        >(
+                          currentTable: table,
+                          referencedTable: $$MediaAssetsTableReferences
+                              ._mediaThumbnailsRefsTable(db),
+                          managerFromTypedResult: (p0) =>
+                              $$MediaAssetsTableReferences(
+                                db,
+                                table,
+                                p0,
+                              ).mediaThumbnailsRefs,
+                          referencedItemsForCurrentItem:
+                              (item, referencedItems) => referencedItems.where(
+                                (e) => e.mediaAssetId == item.id,
+                              ),
+                          typedResults: items,
+                        ),
+                      if (exerciseMediaRefs)
+                        await $_getPrefetchedData<
+                          MediaAsset,
+                          $MediaAssetsTable,
+                          ExerciseMediaData
+                        >(
+                          currentTable: table,
+                          referencedTable: $$MediaAssetsTableReferences
+                              ._exerciseMediaRefsTable(db),
+                          managerFromTypedResult: (p0) =>
+                              $$MediaAssetsTableReferences(
+                                db,
+                                table,
+                                p0,
+                              ).exerciseMediaRefs,
+                          referencedItemsForCurrentItem:
+                              (item, referencedItems) => referencedItems.where(
+                                (e) => e.mediaAssetId == item.id,
+                              ),
+                          typedResults: items,
+                        ),
+                      if (progressPhotosRefs)
+                        await $_getPrefetchedData<
+                          MediaAsset,
+                          $MediaAssetsTable,
+                          ProgressPhoto
+                        >(
+                          currentTable: table,
+                          referencedTable: $$MediaAssetsTableReferences
+                              ._progressPhotosRefsTable(db),
+                          managerFromTypedResult: (p0) =>
+                              $$MediaAssetsTableReferences(
+                                db,
+                                table,
+                                p0,
+                              ).progressPhotosRefs,
+                          referencedItemsForCurrentItem:
+                              (item, referencedItems) => referencedItems.where(
+                                (e) => e.mediaAssetId == item.id,
+                              ),
+                          typedResults: items,
+                        ),
+                      if (virtualJourneysRefs)
+                        await $_getPrefetchedData<
+                          MediaAsset,
+                          $MediaAssetsTable,
+                          VirtualJourney
+                        >(
+                          currentTable: table,
+                          referencedTable: $$MediaAssetsTableReferences
+                              ._virtualJourneysRefsTable(db),
+                          managerFromTypedResult: (p0) =>
+                              $$MediaAssetsTableReferences(
+                                db,
+                                table,
+                                p0,
+                              ).virtualJourneysRefs,
+                          referencedItemsForCurrentItem:
+                              (item, referencedItems) => referencedItems.where(
+                                (e) => e.mediaAssetId == item.id,
+                              ),
+                          typedResults: items,
+                        ),
+                      if (journeyCheckpointsRefs)
+                        await $_getPrefetchedData<
+                          MediaAsset,
+                          $MediaAssetsTable,
+                          JourneyCheckpoint
+                        >(
+                          currentTable: table,
+                          referencedTable: $$MediaAssetsTableReferences
+                              ._journeyCheckpointsRefsTable(db),
+                          managerFromTypedResult: (p0) =>
+                              $$MediaAssetsTableReferences(
+                                db,
+                                table,
+                                p0,
+                              ).journeyCheckpointsRefs,
+                          referencedItemsForCurrentItem:
+                              (item, referencedItems) => referencedItems.where(
+                                (e) => e.mediaAssetId == item.id,
+                              ),
+                          typedResults: items,
+                        ),
+                      if (audioCueReferencesRefs)
+                        await $_getPrefetchedData<
+                          MediaAsset,
+                          $MediaAssetsTable,
+                          AudioCueReference
+                        >(
+                          currentTable: table,
+                          referencedTable: $$MediaAssetsTableReferences
+                              ._audioCueReferencesRefsTable(db),
+                          managerFromTypedResult: (p0) =>
+                              $$MediaAssetsTableReferences(
+                                db,
+                                table,
+                                p0,
+                              ).audioCueReferencesRefs,
+                          referencedItemsForCurrentItem:
+                              (item, referencedItems) => referencedItems.where(
+                                (e) => e.mediaAssetId == item.id,
+                              ),
+                          typedResults: items,
+                        ),
+                    ];
+                  },
+                );
+              },
+        ),
+      );
+}
+
+typedef $$MediaAssetsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $MediaAssetsTable,
+      MediaAsset,
+      $$MediaAssetsTableFilterComposer,
+      $$MediaAssetsTableOrderingComposer,
+      $$MediaAssetsTableAnnotationComposer,
+      $$MediaAssetsTableCreateCompanionBuilder,
+      $$MediaAssetsTableUpdateCompanionBuilder,
+      (MediaAsset, $$MediaAssetsTableReferences),
+      MediaAsset,
+      PrefetchHooks Function({
+        bool originalBlobId,
+        bool compressedBlobId,
+        bool mediaThumbnailsRefs,
+        bool exerciseMediaRefs,
+        bool progressPhotosRefs,
+        bool virtualJourneysRefs,
+        bool journeyCheckpointsRefs,
+        bool audioCueReferencesRefs,
+      })
+    >;
+typedef $$MediaThumbnailsTableCreateCompanionBuilder =
+    MediaThumbnailsCompanion Function({
+      Value<String> id,
+      required String mediaAssetId,
+      required String blobId,
+      required int createdAt,
+      required int updatedAt,
+      Value<int?> deletedAt,
+      Value<int> rowid,
+    });
+typedef $$MediaThumbnailsTableUpdateCompanionBuilder =
+    MediaThumbnailsCompanion Function({
+      Value<String> id,
+      Value<String> mediaAssetId,
+      Value<String> blobId,
+      Value<int> createdAt,
+      Value<int> updatedAt,
+      Value<int?> deletedAt,
+      Value<int> rowid,
+    });
+
+final class $$MediaThumbnailsTableReferences
+    extends
+        BaseReferences<_$AppDatabase, $MediaThumbnailsTable, MediaThumbnail> {
+  $$MediaThumbnailsTableReferences(
+    super.$_db,
+    super.$_table,
+    super.$_typedResult,
+  );
+
+  static $MediaAssetsTable _mediaAssetIdTable(_$AppDatabase db) =>
+      db.mediaAssets.createAlias(
+        $_aliasNameGenerator(
+          db.mediaThumbnails.mediaAssetId,
+          db.mediaAssets.id,
+        ),
+      );
+
+  $$MediaAssetsTableProcessedTableManager get mediaAssetId {
+    final $_column = $_itemColumn<String>('media_asset_id')!;
+
+    final manager = $$MediaAssetsTableTableManager(
+      $_db,
+      $_db.mediaAssets,
+    ).filter((f) => f.id.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(_mediaAssetIdTable($_db));
+    if (item == null) return manager;
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: [item]),
+    );
+  }
+
+  static $MediaBlobsTable _blobIdTable(_$AppDatabase db) =>
+      db.mediaBlobs.createAlias(
+        $_aliasNameGenerator(db.mediaThumbnails.blobId, db.mediaBlobs.id),
+      );
+
+  $$MediaBlobsTableProcessedTableManager get blobId {
+    final $_column = $_itemColumn<String>('blob_id')!;
+
+    final manager = $$MediaBlobsTableTableManager(
+      $_db,
+      $_db.mediaBlobs,
+    ).filter((f) => f.id.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(_blobIdTable($_db));
+    if (item == null) return manager;
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: [item]),
+    );
+  }
+}
+
+class $$MediaThumbnailsTableFilterComposer
+    extends Composer<_$AppDatabase, $MediaThumbnailsTable> {
+  $$MediaThumbnailsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get deletedAt => $composableBuilder(
+    column: $table.deletedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  $$MediaAssetsTableFilterComposer get mediaAssetId {
+    final $$MediaAssetsTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.mediaAssetId,
+      referencedTable: $db.mediaAssets,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$MediaAssetsTableFilterComposer(
+            $db: $db,
+            $table: $db.mediaAssets,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+
+  $$MediaBlobsTableFilterComposer get blobId {
+    final $$MediaBlobsTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.blobId,
+      referencedTable: $db.mediaBlobs,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$MediaBlobsTableFilterComposer(
+            $db: $db,
+            $table: $db.mediaBlobs,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$MediaThumbnailsTableOrderingComposer
+    extends Composer<_$AppDatabase, $MediaThumbnailsTable> {
+  $$MediaThumbnailsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get deletedAt => $composableBuilder(
+    column: $table.deletedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  $$MediaAssetsTableOrderingComposer get mediaAssetId {
+    final $$MediaAssetsTableOrderingComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.mediaAssetId,
+      referencedTable: $db.mediaAssets,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$MediaAssetsTableOrderingComposer(
+            $db: $db,
+            $table: $db.mediaAssets,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+
+  $$MediaBlobsTableOrderingComposer get blobId {
+    final $$MediaBlobsTableOrderingComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.blobId,
+      referencedTable: $db.mediaBlobs,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$MediaBlobsTableOrderingComposer(
+            $db: $db,
+            $table: $db.mediaBlobs,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$MediaThumbnailsTableAnnotationComposer
+    extends Composer<_$AppDatabase, $MediaThumbnailsTable> {
+  $$MediaThumbnailsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<int> get createdAt =>
+      $composableBuilder(column: $table.createdAt, builder: (column) => column);
+
+  GeneratedColumn<int> get updatedAt =>
+      $composableBuilder(column: $table.updatedAt, builder: (column) => column);
+
+  GeneratedColumn<int> get deletedAt =>
+      $composableBuilder(column: $table.deletedAt, builder: (column) => column);
+
+  $$MediaAssetsTableAnnotationComposer get mediaAssetId {
+    final $$MediaAssetsTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.mediaAssetId,
+      referencedTable: $db.mediaAssets,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$MediaAssetsTableAnnotationComposer(
+            $db: $db,
+            $table: $db.mediaAssets,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+
+  $$MediaBlobsTableAnnotationComposer get blobId {
+    final $$MediaBlobsTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.blobId,
+      referencedTable: $db.mediaBlobs,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$MediaBlobsTableAnnotationComposer(
+            $db: $db,
+            $table: $db.mediaBlobs,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$MediaThumbnailsTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $MediaThumbnailsTable,
+          MediaThumbnail,
+          $$MediaThumbnailsTableFilterComposer,
+          $$MediaThumbnailsTableOrderingComposer,
+          $$MediaThumbnailsTableAnnotationComposer,
+          $$MediaThumbnailsTableCreateCompanionBuilder,
+          $$MediaThumbnailsTableUpdateCompanionBuilder,
+          (MediaThumbnail, $$MediaThumbnailsTableReferences),
+          MediaThumbnail,
+          PrefetchHooks Function({bool mediaAssetId, bool blobId})
+        > {
+  $$MediaThumbnailsTableTableManager(
+    _$AppDatabase db,
+    $MediaThumbnailsTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$MediaThumbnailsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$MediaThumbnailsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$MediaThumbnailsTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                Value<String> mediaAssetId = const Value.absent(),
+                Value<String> blobId = const Value.absent(),
+                Value<int> createdAt = const Value.absent(),
+                Value<int> updatedAt = const Value.absent(),
+                Value<int?> deletedAt = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => MediaThumbnailsCompanion(
+                id: id,
+                mediaAssetId: mediaAssetId,
+                blobId: blobId,
+                createdAt: createdAt,
+                updatedAt: updatedAt,
+                deletedAt: deletedAt,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                required String mediaAssetId,
+                required String blobId,
+                required int createdAt,
+                required int updatedAt,
+                Value<int?> deletedAt = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => MediaThumbnailsCompanion.insert(
+                id: id,
+                mediaAssetId: mediaAssetId,
+                blobId: blobId,
+                createdAt: createdAt,
+                updatedAt: updatedAt,
+                deletedAt: deletedAt,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable(table),
+                  $$MediaThumbnailsTableReferences(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: ({mediaAssetId = false, blobId = false}) {
+            return PrefetchHooks(
+              db: db,
+              explicitlyWatchedTables: [],
+              addJoins:
+                  <
+                    T extends TableManagerState<
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic
+                    >
+                  >(state) {
+                    if (mediaAssetId) {
+                      state =
+                          state.withJoin(
+                                currentTable: table,
+                                currentColumn: table.mediaAssetId,
+                                referencedTable:
+                                    $$MediaThumbnailsTableReferences
+                                        ._mediaAssetIdTable(db),
+                                referencedColumn:
+                                    $$MediaThumbnailsTableReferences
+                                        ._mediaAssetIdTable(db)
+                                        .id,
+                              )
+                              as T;
+                    }
+                    if (blobId) {
+                      state =
+                          state.withJoin(
+                                currentTable: table,
+                                currentColumn: table.blobId,
+                                referencedTable:
+                                    $$MediaThumbnailsTableReferences
+                                        ._blobIdTable(db),
+                                referencedColumn:
+                                    $$MediaThumbnailsTableReferences
+                                        ._blobIdTable(db)
+                                        .id,
+                              )
+                              as T;
+                    }
+
+                    return state;
+                  },
+              getPrefetchedDataCallback: (items) async {
+                return [];
+              },
+            );
+          },
+        ),
+      );
+}
+
+typedef $$MediaThumbnailsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $MediaThumbnailsTable,
+      MediaThumbnail,
+      $$MediaThumbnailsTableFilterComposer,
+      $$MediaThumbnailsTableOrderingComposer,
+      $$MediaThumbnailsTableAnnotationComposer,
+      $$MediaThumbnailsTableCreateCompanionBuilder,
+      $$MediaThumbnailsTableUpdateCompanionBuilder,
+      (MediaThumbnail, $$MediaThumbnailsTableReferences),
+      MediaThumbnail,
+      PrefetchHooks Function({bool mediaAssetId, bool blobId})
+    >;
+typedef $$ExerciseMediaTableCreateCompanionBuilder =
+    ExerciseMediaCompanion Function({
+      required String exerciseId,
+      required String mediaAssetId,
+      required int sortOrder,
+      required int createdAt,
+      Value<int> rowid,
+    });
+typedef $$ExerciseMediaTableUpdateCompanionBuilder =
+    ExerciseMediaCompanion Function({
+      Value<String> exerciseId,
+      Value<String> mediaAssetId,
+      Value<int> sortOrder,
+      Value<int> createdAt,
+      Value<int> rowid,
+    });
+
+final class $$ExerciseMediaTableReferences
+    extends
+        BaseReferences<_$AppDatabase, $ExerciseMediaTable, ExerciseMediaData> {
+  $$ExerciseMediaTableReferences(
+    super.$_db,
+    super.$_table,
+    super.$_typedResult,
+  );
+
+  static $ExercisesTable _exerciseIdTable(_$AppDatabase db) =>
+      db.exercises.createAlias(
+        $_aliasNameGenerator(db.exerciseMedia.exerciseId, db.exercises.id),
+      );
+
+  $$ExercisesTableProcessedTableManager get exerciseId {
+    final $_column = $_itemColumn<String>('exercise_id')!;
+
+    final manager = $$ExercisesTableTableManager(
+      $_db,
+      $_db.exercises,
+    ).filter((f) => f.id.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(_exerciseIdTable($_db));
+    if (item == null) return manager;
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: [item]),
+    );
+  }
+
+  static $MediaAssetsTable _mediaAssetIdTable(_$AppDatabase db) =>
+      db.mediaAssets.createAlias(
+        $_aliasNameGenerator(db.exerciseMedia.mediaAssetId, db.mediaAssets.id),
+      );
+
+  $$MediaAssetsTableProcessedTableManager get mediaAssetId {
+    final $_column = $_itemColumn<String>('media_asset_id')!;
+
+    final manager = $$MediaAssetsTableTableManager(
+      $_db,
+      $_db.mediaAssets,
+    ).filter((f) => f.id.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(_mediaAssetIdTable($_db));
+    if (item == null) return manager;
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: [item]),
+    );
+  }
+}
+
+class $$ExerciseMediaTableFilterComposer
+    extends Composer<_$AppDatabase, $ExerciseMediaTable> {
+  $$ExerciseMediaTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<int> get sortOrder => $composableBuilder(
+    column: $table.sortOrder,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  $$ExercisesTableFilterComposer get exerciseId {
+    final $$ExercisesTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.exerciseId,
+      referencedTable: $db.exercises,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$ExercisesTableFilterComposer(
+            $db: $db,
+            $table: $db.exercises,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+
+  $$MediaAssetsTableFilterComposer get mediaAssetId {
+    final $$MediaAssetsTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.mediaAssetId,
+      referencedTable: $db.mediaAssets,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$MediaAssetsTableFilterComposer(
+            $db: $db,
+            $table: $db.mediaAssets,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$ExerciseMediaTableOrderingComposer
+    extends Composer<_$AppDatabase, $ExerciseMediaTable> {
+  $$ExerciseMediaTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<int> get sortOrder => $composableBuilder(
+    column: $table.sortOrder,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  $$ExercisesTableOrderingComposer get exerciseId {
+    final $$ExercisesTableOrderingComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.exerciseId,
+      referencedTable: $db.exercises,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$ExercisesTableOrderingComposer(
+            $db: $db,
+            $table: $db.exercises,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+
+  $$MediaAssetsTableOrderingComposer get mediaAssetId {
+    final $$MediaAssetsTableOrderingComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.mediaAssetId,
+      referencedTable: $db.mediaAssets,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$MediaAssetsTableOrderingComposer(
+            $db: $db,
+            $table: $db.mediaAssets,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$ExerciseMediaTableAnnotationComposer
+    extends Composer<_$AppDatabase, $ExerciseMediaTable> {
+  $$ExerciseMediaTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<int> get sortOrder =>
+      $composableBuilder(column: $table.sortOrder, builder: (column) => column);
+
+  GeneratedColumn<int> get createdAt =>
+      $composableBuilder(column: $table.createdAt, builder: (column) => column);
+
+  $$ExercisesTableAnnotationComposer get exerciseId {
+    final $$ExercisesTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.exerciseId,
+      referencedTable: $db.exercises,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$ExercisesTableAnnotationComposer(
+            $db: $db,
+            $table: $db.exercises,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+
+  $$MediaAssetsTableAnnotationComposer get mediaAssetId {
+    final $$MediaAssetsTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.mediaAssetId,
+      referencedTable: $db.mediaAssets,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$MediaAssetsTableAnnotationComposer(
+            $db: $db,
+            $table: $db.mediaAssets,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$ExerciseMediaTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $ExerciseMediaTable,
+          ExerciseMediaData,
+          $$ExerciseMediaTableFilterComposer,
+          $$ExerciseMediaTableOrderingComposer,
+          $$ExerciseMediaTableAnnotationComposer,
+          $$ExerciseMediaTableCreateCompanionBuilder,
+          $$ExerciseMediaTableUpdateCompanionBuilder,
+          (ExerciseMediaData, $$ExerciseMediaTableReferences),
+          ExerciseMediaData,
+          PrefetchHooks Function({bool exerciseId, bool mediaAssetId})
+        > {
+  $$ExerciseMediaTableTableManager(_$AppDatabase db, $ExerciseMediaTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$ExerciseMediaTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$ExerciseMediaTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$ExerciseMediaTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> exerciseId = const Value.absent(),
+                Value<String> mediaAssetId = const Value.absent(),
+                Value<int> sortOrder = const Value.absent(),
+                Value<int> createdAt = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => ExerciseMediaCompanion(
+                exerciseId: exerciseId,
+                mediaAssetId: mediaAssetId,
+                sortOrder: sortOrder,
+                createdAt: createdAt,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String exerciseId,
+                required String mediaAssetId,
+                required int sortOrder,
+                required int createdAt,
+                Value<int> rowid = const Value.absent(),
+              }) => ExerciseMediaCompanion.insert(
+                exerciseId: exerciseId,
+                mediaAssetId: mediaAssetId,
+                sortOrder: sortOrder,
+                createdAt: createdAt,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable(table),
+                  $$ExerciseMediaTableReferences(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: ({exerciseId = false, mediaAssetId = false}) {
+            return PrefetchHooks(
+              db: db,
+              explicitlyWatchedTables: [],
+              addJoins:
+                  <
+                    T extends TableManagerState<
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic
+                    >
+                  >(state) {
+                    if (exerciseId) {
+                      state =
+                          state.withJoin(
+                                currentTable: table,
+                                currentColumn: table.exerciseId,
+                                referencedTable: $$ExerciseMediaTableReferences
+                                    ._exerciseIdTable(db),
+                                referencedColumn: $$ExerciseMediaTableReferences
+                                    ._exerciseIdTable(db)
+                                    .id,
+                              )
+                              as T;
+                    }
+                    if (mediaAssetId) {
+                      state =
+                          state.withJoin(
+                                currentTable: table,
+                                currentColumn: table.mediaAssetId,
+                                referencedTable: $$ExerciseMediaTableReferences
+                                    ._mediaAssetIdTable(db),
+                                referencedColumn: $$ExerciseMediaTableReferences
+                                    ._mediaAssetIdTable(db)
+                                    .id,
+                              )
+                              as T;
+                    }
+
+                    return state;
+                  },
+              getPrefetchedDataCallback: (items) async {
+                return [];
+              },
+            );
+          },
+        ),
+      );
+}
+
+typedef $$ExerciseMediaTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $ExerciseMediaTable,
+      ExerciseMediaData,
+      $$ExerciseMediaTableFilterComposer,
+      $$ExerciseMediaTableOrderingComposer,
+      $$ExerciseMediaTableAnnotationComposer,
+      $$ExerciseMediaTableCreateCompanionBuilder,
+      $$ExerciseMediaTableUpdateCompanionBuilder,
+      (ExerciseMediaData, $$ExerciseMediaTableReferences),
+      ExerciseMediaData,
+      PrefetchHooks Function({bool exerciseId, bool mediaAssetId})
+    >;
+typedef $$ProgressPhotosTableCreateCompanionBuilder =
+    ProgressPhotosCompanion Function({
+      Value<String> id,
+      required String profileId,
+      Value<String?> measurementId,
+      required String mediaAssetId,
+      required int capturedAt,
+      Value<String?> pose,
+      required int createdAt,
+      required int updatedAt,
+      Value<int?> deletedAt,
+      Value<int> rowid,
+    });
+typedef $$ProgressPhotosTableUpdateCompanionBuilder =
+    ProgressPhotosCompanion Function({
+      Value<String> id,
+      Value<String> profileId,
+      Value<String?> measurementId,
+      Value<String> mediaAssetId,
+      Value<int> capturedAt,
+      Value<String?> pose,
+      Value<int> createdAt,
+      Value<int> updatedAt,
+      Value<int?> deletedAt,
+      Value<int> rowid,
+    });
+
+final class $$ProgressPhotosTableReferences
+    extends BaseReferences<_$AppDatabase, $ProgressPhotosTable, ProgressPhoto> {
+  $$ProgressPhotosTableReferences(
+    super.$_db,
+    super.$_table,
+    super.$_typedResult,
+  );
+
+  static $AppProfilesTable _profileIdTable(_$AppDatabase db) =>
+      db.appProfiles.createAlias(
+        $_aliasNameGenerator(db.progressPhotos.profileId, db.appProfiles.id),
+      );
+
+  $$AppProfilesTableProcessedTableManager get profileId {
+    final $_column = $_itemColumn<String>('profile_id')!;
+
+    final manager = $$AppProfilesTableTableManager(
+      $_db,
+      $_db.appProfiles,
+    ).filter((f) => f.id.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(_profileIdTable($_db));
+    if (item == null) return manager;
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: [item]),
+    );
+  }
+
+  static $BodyMeasurementsTable _measurementIdTable(_$AppDatabase db) =>
+      db.bodyMeasurements.createAlias(
+        $_aliasNameGenerator(
+          db.progressPhotos.measurementId,
+          db.bodyMeasurements.id,
+        ),
+      );
+
+  $$BodyMeasurementsTableProcessedTableManager? get measurementId {
+    final $_column = $_itemColumn<String>('measurement_id');
+    if ($_column == null) return null;
+    final manager = $$BodyMeasurementsTableTableManager(
+      $_db,
+      $_db.bodyMeasurements,
+    ).filter((f) => f.id.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(_measurementIdTable($_db));
+    if (item == null) return manager;
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: [item]),
+    );
+  }
+
+  static $MediaAssetsTable _mediaAssetIdTable(_$AppDatabase db) =>
+      db.mediaAssets.createAlias(
+        $_aliasNameGenerator(db.progressPhotos.mediaAssetId, db.mediaAssets.id),
+      );
+
+  $$MediaAssetsTableProcessedTableManager get mediaAssetId {
+    final $_column = $_itemColumn<String>('media_asset_id')!;
+
+    final manager = $$MediaAssetsTableTableManager(
+      $_db,
+      $_db.mediaAssets,
+    ).filter((f) => f.id.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(_mediaAssetIdTable($_db));
+    if (item == null) return manager;
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: [item]),
+    );
+  }
+}
+
+class $$ProgressPhotosTableFilterComposer
+    extends Composer<_$AppDatabase, $ProgressPhotosTable> {
+  $$ProgressPhotosTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get capturedAt => $composableBuilder(
+    column: $table.capturedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get pose => $composableBuilder(
+    column: $table.pose,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get deletedAt => $composableBuilder(
+    column: $table.deletedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  $$AppProfilesTableFilterComposer get profileId {
+    final $$AppProfilesTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.profileId,
+      referencedTable: $db.appProfiles,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$AppProfilesTableFilterComposer(
+            $db: $db,
+            $table: $db.appProfiles,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+
+  $$BodyMeasurementsTableFilterComposer get measurementId {
+    final $$BodyMeasurementsTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.measurementId,
+      referencedTable: $db.bodyMeasurements,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$BodyMeasurementsTableFilterComposer(
+            $db: $db,
+            $table: $db.bodyMeasurements,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+
+  $$MediaAssetsTableFilterComposer get mediaAssetId {
+    final $$MediaAssetsTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.mediaAssetId,
+      referencedTable: $db.mediaAssets,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$MediaAssetsTableFilterComposer(
+            $db: $db,
+            $table: $db.mediaAssets,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$ProgressPhotosTableOrderingComposer
+    extends Composer<_$AppDatabase, $ProgressPhotosTable> {
+  $$ProgressPhotosTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get capturedAt => $composableBuilder(
+    column: $table.capturedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get pose => $composableBuilder(
+    column: $table.pose,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get deletedAt => $composableBuilder(
+    column: $table.deletedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  $$AppProfilesTableOrderingComposer get profileId {
+    final $$AppProfilesTableOrderingComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.profileId,
+      referencedTable: $db.appProfiles,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$AppProfilesTableOrderingComposer(
+            $db: $db,
+            $table: $db.appProfiles,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+
+  $$BodyMeasurementsTableOrderingComposer get measurementId {
+    final $$BodyMeasurementsTableOrderingComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.measurementId,
+      referencedTable: $db.bodyMeasurements,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$BodyMeasurementsTableOrderingComposer(
+            $db: $db,
+            $table: $db.bodyMeasurements,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+
+  $$MediaAssetsTableOrderingComposer get mediaAssetId {
+    final $$MediaAssetsTableOrderingComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.mediaAssetId,
+      referencedTable: $db.mediaAssets,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$MediaAssetsTableOrderingComposer(
+            $db: $db,
+            $table: $db.mediaAssets,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$ProgressPhotosTableAnnotationComposer
+    extends Composer<_$AppDatabase, $ProgressPhotosTable> {
+  $$ProgressPhotosTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<int> get capturedAt => $composableBuilder(
+    column: $table.capturedAt,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get pose =>
+      $composableBuilder(column: $table.pose, builder: (column) => column);
+
+  GeneratedColumn<int> get createdAt =>
+      $composableBuilder(column: $table.createdAt, builder: (column) => column);
+
+  GeneratedColumn<int> get updatedAt =>
+      $composableBuilder(column: $table.updatedAt, builder: (column) => column);
+
+  GeneratedColumn<int> get deletedAt =>
+      $composableBuilder(column: $table.deletedAt, builder: (column) => column);
+
+  $$AppProfilesTableAnnotationComposer get profileId {
+    final $$AppProfilesTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.profileId,
+      referencedTable: $db.appProfiles,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$AppProfilesTableAnnotationComposer(
+            $db: $db,
+            $table: $db.appProfiles,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+
+  $$BodyMeasurementsTableAnnotationComposer get measurementId {
+    final $$BodyMeasurementsTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.measurementId,
+      referencedTable: $db.bodyMeasurements,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$BodyMeasurementsTableAnnotationComposer(
+            $db: $db,
+            $table: $db.bodyMeasurements,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+
+  $$MediaAssetsTableAnnotationComposer get mediaAssetId {
+    final $$MediaAssetsTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.mediaAssetId,
+      referencedTable: $db.mediaAssets,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$MediaAssetsTableAnnotationComposer(
+            $db: $db,
+            $table: $db.mediaAssets,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$ProgressPhotosTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $ProgressPhotosTable,
+          ProgressPhoto,
+          $$ProgressPhotosTableFilterComposer,
+          $$ProgressPhotosTableOrderingComposer,
+          $$ProgressPhotosTableAnnotationComposer,
+          $$ProgressPhotosTableCreateCompanionBuilder,
+          $$ProgressPhotosTableUpdateCompanionBuilder,
+          (ProgressPhoto, $$ProgressPhotosTableReferences),
+          ProgressPhoto,
+          PrefetchHooks Function({
+            bool profileId,
+            bool measurementId,
+            bool mediaAssetId,
+          })
+        > {
+  $$ProgressPhotosTableTableManager(
+    _$AppDatabase db,
+    $ProgressPhotosTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$ProgressPhotosTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$ProgressPhotosTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$ProgressPhotosTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                Value<String> profileId = const Value.absent(),
+                Value<String?> measurementId = const Value.absent(),
+                Value<String> mediaAssetId = const Value.absent(),
+                Value<int> capturedAt = const Value.absent(),
+                Value<String?> pose = const Value.absent(),
+                Value<int> createdAt = const Value.absent(),
+                Value<int> updatedAt = const Value.absent(),
+                Value<int?> deletedAt = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => ProgressPhotosCompanion(
+                id: id,
+                profileId: profileId,
+                measurementId: measurementId,
+                mediaAssetId: mediaAssetId,
+                capturedAt: capturedAt,
+                pose: pose,
+                createdAt: createdAt,
+                updatedAt: updatedAt,
+                deletedAt: deletedAt,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                required String profileId,
+                Value<String?> measurementId = const Value.absent(),
+                required String mediaAssetId,
+                required int capturedAt,
+                Value<String?> pose = const Value.absent(),
+                required int createdAt,
+                required int updatedAt,
+                Value<int?> deletedAt = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => ProgressPhotosCompanion.insert(
+                id: id,
+                profileId: profileId,
+                measurementId: measurementId,
+                mediaAssetId: mediaAssetId,
+                capturedAt: capturedAt,
+                pose: pose,
+                createdAt: createdAt,
+                updatedAt: updatedAt,
+                deletedAt: deletedAt,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable(table),
+                  $$ProgressPhotosTableReferences(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback:
+              ({
+                profileId = false,
+                measurementId = false,
+                mediaAssetId = false,
+              }) {
+                return PrefetchHooks(
+                  db: db,
+                  explicitlyWatchedTables: [],
+                  addJoins:
+                      <
+                        T extends TableManagerState<
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic
+                        >
+                      >(state) {
+                        if (profileId) {
+                          state =
+                              state.withJoin(
+                                    currentTable: table,
+                                    currentColumn: table.profileId,
+                                    referencedTable:
+                                        $$ProgressPhotosTableReferences
+                                            ._profileIdTable(db),
+                                    referencedColumn:
+                                        $$ProgressPhotosTableReferences
+                                            ._profileIdTable(db)
+                                            .id,
+                                  )
+                                  as T;
+                        }
+                        if (measurementId) {
+                          state =
+                              state.withJoin(
+                                    currentTable: table,
+                                    currentColumn: table.measurementId,
+                                    referencedTable:
+                                        $$ProgressPhotosTableReferences
+                                            ._measurementIdTable(db),
+                                    referencedColumn:
+                                        $$ProgressPhotosTableReferences
+                                            ._measurementIdTable(db)
+                                            .id,
+                                  )
+                                  as T;
+                        }
+                        if (mediaAssetId) {
+                          state =
+                              state.withJoin(
+                                    currentTable: table,
+                                    currentColumn: table.mediaAssetId,
+                                    referencedTable:
+                                        $$ProgressPhotosTableReferences
+                                            ._mediaAssetIdTable(db),
+                                    referencedColumn:
+                                        $$ProgressPhotosTableReferences
+                                            ._mediaAssetIdTable(db)
+                                            .id,
+                                  )
+                                  as T;
+                        }
+
+                        return state;
+                      },
+                  getPrefetchedDataCallback: (items) async {
+                    return [];
+                  },
+                );
+              },
+        ),
+      );
+}
+
+typedef $$ProgressPhotosTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $ProgressPhotosTable,
+      ProgressPhoto,
+      $$ProgressPhotosTableFilterComposer,
+      $$ProgressPhotosTableOrderingComposer,
+      $$ProgressPhotosTableAnnotationComposer,
+      $$ProgressPhotosTableCreateCompanionBuilder,
+      $$ProgressPhotosTableUpdateCompanionBuilder,
+      (ProgressPhoto, $$ProgressPhotosTableReferences),
+      ProgressPhoto,
+      PrefetchHooks Function({
+        bool profileId,
+        bool measurementId,
+        bool mediaAssetId,
+      })
+    >;
+typedef $$VirtualJourneysTableCreateCompanionBuilder =
+    VirtualJourneysCompanion Function({
+      Value<String> id,
+      required String profileId,
+      required String name,
+      Value<String?> description,
+      required double totalDistanceM,
+      Value<String?> mediaAssetId,
+      required int createdAt,
+      required int updatedAt,
+      Value<int?> deletedAt,
+      Value<int> rowid,
+    });
+typedef $$VirtualJourneysTableUpdateCompanionBuilder =
+    VirtualJourneysCompanion Function({
+      Value<String> id,
+      Value<String> profileId,
+      Value<String> name,
+      Value<String?> description,
+      Value<double> totalDistanceM,
+      Value<String?> mediaAssetId,
+      Value<int> createdAt,
+      Value<int> updatedAt,
+      Value<int?> deletedAt,
+      Value<int> rowid,
+    });
+
+final class $$VirtualJourneysTableReferences
+    extends
+        BaseReferences<_$AppDatabase, $VirtualJourneysTable, VirtualJourney> {
+  $$VirtualJourneysTableReferences(
+    super.$_db,
+    super.$_table,
+    super.$_typedResult,
+  );
+
+  static $AppProfilesTable _profileIdTable(_$AppDatabase db) =>
+      db.appProfiles.createAlias(
+        $_aliasNameGenerator(db.virtualJourneys.profileId, db.appProfiles.id),
+      );
+
+  $$AppProfilesTableProcessedTableManager get profileId {
+    final $_column = $_itemColumn<String>('profile_id')!;
+
+    final manager = $$AppProfilesTableTableManager(
+      $_db,
+      $_db.appProfiles,
+    ).filter((f) => f.id.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(_profileIdTable($_db));
+    if (item == null) return manager;
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: [item]),
+    );
+  }
+
+  static $MediaAssetsTable _mediaAssetIdTable(_$AppDatabase db) =>
+      db.mediaAssets.createAlias(
+        $_aliasNameGenerator(
+          db.virtualJourneys.mediaAssetId,
+          db.mediaAssets.id,
+        ),
+      );
+
+  $$MediaAssetsTableProcessedTableManager? get mediaAssetId {
+    final $_column = $_itemColumn<String>('media_asset_id');
+    if ($_column == null) return null;
+    final manager = $$MediaAssetsTableTableManager(
+      $_db,
+      $_db.mediaAssets,
+    ).filter((f) => f.id.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(_mediaAssetIdTable($_db));
+    if (item == null) return manager;
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: [item]),
+    );
+  }
+
+  static MultiTypedResultKey<$CardioSessionsTable, List<CardioSession>>
+  _cardioSessionsRefsTable(_$AppDatabase db) => MultiTypedResultKey.fromTable(
+    db.cardioSessions,
+    aliasName: $_aliasNameGenerator(
+      db.virtualJourneys.id,
+      db.cardioSessions.journeyId,
+    ),
+  );
+
+  $$CardioSessionsTableProcessedTableManager get cardioSessionsRefs {
+    final manager = $$CardioSessionsTableTableManager(
+      $_db,
+      $_db.cardioSessions,
+    ).filter((f) => f.journeyId.id.sqlEquals($_itemColumn<String>('id')!));
+
+    final cache = $_typedResult.readTableOrNull(_cardioSessionsRefsTable($_db));
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: cache),
+    );
+  }
+
+  static MultiTypedResultKey<$JourneyCheckpointsTable, List<JourneyCheckpoint>>
+  _journeyCheckpointsRefsTable(_$AppDatabase db) =>
+      MultiTypedResultKey.fromTable(
+        db.journeyCheckpoints,
+        aliasName: $_aliasNameGenerator(
+          db.virtualJourneys.id,
+          db.journeyCheckpoints.journeyId,
+        ),
+      );
+
+  $$JourneyCheckpointsTableProcessedTableManager get journeyCheckpointsRefs {
+    final manager = $$JourneyCheckpointsTableTableManager(
+      $_db,
+      $_db.journeyCheckpoints,
+    ).filter((f) => f.journeyId.id.sqlEquals($_itemColumn<String>('id')!));
+
+    final cache = $_typedResult.readTableOrNull(
+      _journeyCheckpointsRefsTable($_db),
+    );
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: cache),
+    );
+  }
+}
+
+class $$VirtualJourneysTableFilterComposer
+    extends Composer<_$AppDatabase, $VirtualJourneysTable> {
+  $$VirtualJourneysTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get name => $composableBuilder(
+    column: $table.name,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get description => $composableBuilder(
+    column: $table.description,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<double> get totalDistanceM => $composableBuilder(
+    column: $table.totalDistanceM,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get deletedAt => $composableBuilder(
+    column: $table.deletedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  $$AppProfilesTableFilterComposer get profileId {
+    final $$AppProfilesTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.profileId,
+      referencedTable: $db.appProfiles,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$AppProfilesTableFilterComposer(
+            $db: $db,
+            $table: $db.appProfiles,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+
+  $$MediaAssetsTableFilterComposer get mediaAssetId {
+    final $$MediaAssetsTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.mediaAssetId,
+      referencedTable: $db.mediaAssets,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$MediaAssetsTableFilterComposer(
+            $db: $db,
+            $table: $db.mediaAssets,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+
+  Expression<bool> cardioSessionsRefs(
+    Expression<bool> Function($$CardioSessionsTableFilterComposer f) f,
+  ) {
+    final $$CardioSessionsTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.cardioSessions,
+      getReferencedColumn: (t) => t.journeyId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$CardioSessionsTableFilterComposer(
+            $db: $db,
+            $table: $db.cardioSessions,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+
+  Expression<bool> journeyCheckpointsRefs(
+    Expression<bool> Function($$JourneyCheckpointsTableFilterComposer f) f,
+  ) {
+    final $$JourneyCheckpointsTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.journeyCheckpoints,
+      getReferencedColumn: (t) => t.journeyId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$JourneyCheckpointsTableFilterComposer(
+            $db: $db,
+            $table: $db.journeyCheckpoints,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+}
+
+class $$VirtualJourneysTableOrderingComposer
+    extends Composer<_$AppDatabase, $VirtualJourneysTable> {
+  $$VirtualJourneysTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get name => $composableBuilder(
+    column: $table.name,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get description => $composableBuilder(
+    column: $table.description,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<double> get totalDistanceM => $composableBuilder(
+    column: $table.totalDistanceM,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get deletedAt => $composableBuilder(
+    column: $table.deletedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  $$AppProfilesTableOrderingComposer get profileId {
+    final $$AppProfilesTableOrderingComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.profileId,
+      referencedTable: $db.appProfiles,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$AppProfilesTableOrderingComposer(
+            $db: $db,
+            $table: $db.appProfiles,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+
+  $$MediaAssetsTableOrderingComposer get mediaAssetId {
+    final $$MediaAssetsTableOrderingComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.mediaAssetId,
+      referencedTable: $db.mediaAssets,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$MediaAssetsTableOrderingComposer(
+            $db: $db,
+            $table: $db.mediaAssets,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$VirtualJourneysTableAnnotationComposer
+    extends Composer<_$AppDatabase, $VirtualJourneysTable> {
+  $$VirtualJourneysTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get name =>
+      $composableBuilder(column: $table.name, builder: (column) => column);
+
+  GeneratedColumn<String> get description => $composableBuilder(
+    column: $table.description,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<double> get totalDistanceM => $composableBuilder(
+    column: $table.totalDistanceM,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get createdAt =>
+      $composableBuilder(column: $table.createdAt, builder: (column) => column);
+
+  GeneratedColumn<int> get updatedAt =>
+      $composableBuilder(column: $table.updatedAt, builder: (column) => column);
+
+  GeneratedColumn<int> get deletedAt =>
+      $composableBuilder(column: $table.deletedAt, builder: (column) => column);
+
+  $$AppProfilesTableAnnotationComposer get profileId {
+    final $$AppProfilesTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.profileId,
+      referencedTable: $db.appProfiles,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$AppProfilesTableAnnotationComposer(
+            $db: $db,
+            $table: $db.appProfiles,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+
+  $$MediaAssetsTableAnnotationComposer get mediaAssetId {
+    final $$MediaAssetsTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.mediaAssetId,
+      referencedTable: $db.mediaAssets,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$MediaAssetsTableAnnotationComposer(
+            $db: $db,
+            $table: $db.mediaAssets,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+
+  Expression<T> cardioSessionsRefs<T extends Object>(
+    Expression<T> Function($$CardioSessionsTableAnnotationComposer a) f,
+  ) {
+    final $$CardioSessionsTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.cardioSessions,
+      getReferencedColumn: (t) => t.journeyId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$CardioSessionsTableAnnotationComposer(
+            $db: $db,
+            $table: $db.cardioSessions,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+
+  Expression<T> journeyCheckpointsRefs<T extends Object>(
+    Expression<T> Function($$JourneyCheckpointsTableAnnotationComposer a) f,
+  ) {
+    final $$JourneyCheckpointsTableAnnotationComposer composer =
+        $composerBuilder(
+          composer: this,
+          getCurrentColumn: (t) => t.id,
+          referencedTable: $db.journeyCheckpoints,
+          getReferencedColumn: (t) => t.journeyId,
+          builder:
+              (
+                joinBuilder, {
+                $addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer,
+              }) => $$JourneyCheckpointsTableAnnotationComposer(
+                $db: $db,
+                $table: $db.journeyCheckpoints,
+                $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+                joinBuilder: joinBuilder,
+                $removeJoinBuilderFromRootComposer:
+                    $removeJoinBuilderFromRootComposer,
+              ),
+        );
+    return f(composer);
+  }
+}
+
+class $$VirtualJourneysTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $VirtualJourneysTable,
+          VirtualJourney,
+          $$VirtualJourneysTableFilterComposer,
+          $$VirtualJourneysTableOrderingComposer,
+          $$VirtualJourneysTableAnnotationComposer,
+          $$VirtualJourneysTableCreateCompanionBuilder,
+          $$VirtualJourneysTableUpdateCompanionBuilder,
+          (VirtualJourney, $$VirtualJourneysTableReferences),
+          VirtualJourney,
+          PrefetchHooks Function({
+            bool profileId,
+            bool mediaAssetId,
+            bool cardioSessionsRefs,
+            bool journeyCheckpointsRefs,
+          })
+        > {
+  $$VirtualJourneysTableTableManager(
+    _$AppDatabase db,
+    $VirtualJourneysTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$VirtualJourneysTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$VirtualJourneysTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$VirtualJourneysTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                Value<String> profileId = const Value.absent(),
+                Value<String> name = const Value.absent(),
+                Value<String?> description = const Value.absent(),
+                Value<double> totalDistanceM = const Value.absent(),
+                Value<String?> mediaAssetId = const Value.absent(),
+                Value<int> createdAt = const Value.absent(),
+                Value<int> updatedAt = const Value.absent(),
+                Value<int?> deletedAt = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => VirtualJourneysCompanion(
+                id: id,
+                profileId: profileId,
+                name: name,
+                description: description,
+                totalDistanceM: totalDistanceM,
+                mediaAssetId: mediaAssetId,
+                createdAt: createdAt,
+                updatedAt: updatedAt,
+                deletedAt: deletedAt,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                required String profileId,
+                required String name,
+                Value<String?> description = const Value.absent(),
+                required double totalDistanceM,
+                Value<String?> mediaAssetId = const Value.absent(),
+                required int createdAt,
+                required int updatedAt,
+                Value<int?> deletedAt = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => VirtualJourneysCompanion.insert(
+                id: id,
+                profileId: profileId,
+                name: name,
+                description: description,
+                totalDistanceM: totalDistanceM,
+                mediaAssetId: mediaAssetId,
+                createdAt: createdAt,
+                updatedAt: updatedAt,
+                deletedAt: deletedAt,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable(table),
+                  $$VirtualJourneysTableReferences(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback:
+              ({
+                profileId = false,
+                mediaAssetId = false,
+                cardioSessionsRefs = false,
+                journeyCheckpointsRefs = false,
+              }) {
+                return PrefetchHooks(
+                  db: db,
+                  explicitlyWatchedTables: [
+                    if (cardioSessionsRefs) db.cardioSessions,
+                    if (journeyCheckpointsRefs) db.journeyCheckpoints,
+                  ],
+                  addJoins:
+                      <
+                        T extends TableManagerState<
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic
+                        >
+                      >(state) {
+                        if (profileId) {
+                          state =
+                              state.withJoin(
+                                    currentTable: table,
+                                    currentColumn: table.profileId,
+                                    referencedTable:
+                                        $$VirtualJourneysTableReferences
+                                            ._profileIdTable(db),
+                                    referencedColumn:
+                                        $$VirtualJourneysTableReferences
+                                            ._profileIdTable(db)
+                                            .id,
+                                  )
+                                  as T;
+                        }
+                        if (mediaAssetId) {
+                          state =
+                              state.withJoin(
+                                    currentTable: table,
+                                    currentColumn: table.mediaAssetId,
+                                    referencedTable:
+                                        $$VirtualJourneysTableReferences
+                                            ._mediaAssetIdTable(db),
+                                    referencedColumn:
+                                        $$VirtualJourneysTableReferences
+                                            ._mediaAssetIdTable(db)
+                                            .id,
+                                  )
+                                  as T;
+                        }
+
+                        return state;
+                      },
+                  getPrefetchedDataCallback: (items) async {
+                    return [
+                      if (cardioSessionsRefs)
+                        await $_getPrefetchedData<
+                          VirtualJourney,
+                          $VirtualJourneysTable,
+                          CardioSession
+                        >(
+                          currentTable: table,
+                          referencedTable: $$VirtualJourneysTableReferences
+                              ._cardioSessionsRefsTable(db),
+                          managerFromTypedResult: (p0) =>
+                              $$VirtualJourneysTableReferences(
+                                db,
+                                table,
+                                p0,
+                              ).cardioSessionsRefs,
+                          referencedItemsForCurrentItem:
+                              (item, referencedItems) => referencedItems.where(
+                                (e) => e.journeyId == item.id,
+                              ),
+                          typedResults: items,
+                        ),
+                      if (journeyCheckpointsRefs)
+                        await $_getPrefetchedData<
+                          VirtualJourney,
+                          $VirtualJourneysTable,
+                          JourneyCheckpoint
+                        >(
+                          currentTable: table,
+                          referencedTable: $$VirtualJourneysTableReferences
+                              ._journeyCheckpointsRefsTable(db),
+                          managerFromTypedResult: (p0) =>
+                              $$VirtualJourneysTableReferences(
+                                db,
+                                table,
+                                p0,
+                              ).journeyCheckpointsRefs,
+                          referencedItemsForCurrentItem:
+                              (item, referencedItems) => referencedItems.where(
+                                (e) => e.journeyId == item.id,
+                              ),
+                          typedResults: items,
+                        ),
+                    ];
+                  },
+                );
+              },
+        ),
+      );
+}
+
+typedef $$VirtualJourneysTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $VirtualJourneysTable,
+      VirtualJourney,
+      $$VirtualJourneysTableFilterComposer,
+      $$VirtualJourneysTableOrderingComposer,
+      $$VirtualJourneysTableAnnotationComposer,
+      $$VirtualJourneysTableCreateCompanionBuilder,
+      $$VirtualJourneysTableUpdateCompanionBuilder,
+      (VirtualJourney, $$VirtualJourneysTableReferences),
+      VirtualJourney,
+      PrefetchHooks Function({
+        bool profileId,
+        bool mediaAssetId,
+        bool cardioSessionsRefs,
+        bool journeyCheckpointsRefs,
+      })
+    >;
+typedef $$CardioSessionsTableCreateCompanionBuilder =
+    CardioSessionsCompanion Function({
+      Value<String> id,
+      required String profileId,
+      Value<String?> workoutSessionId,
+      Value<String?> guidedTemplateId,
+      Value<String?> journeyId,
+      required String activityType,
+      required String status,
+      required int startedAt,
+      Value<int?> finishedAt,
+      Value<int?> durationMs,
+      Value<double?> distanceM,
+      Value<double?> caloriesKcal,
+      Value<String?> notes,
+      required int createdAt,
+      required int updatedAt,
+      Value<int?> deletedAt,
+      Value<int> rowid,
+    });
+typedef $$CardioSessionsTableUpdateCompanionBuilder =
+    CardioSessionsCompanion Function({
+      Value<String> id,
+      Value<String> profileId,
+      Value<String?> workoutSessionId,
+      Value<String?> guidedTemplateId,
+      Value<String?> journeyId,
+      Value<String> activityType,
+      Value<String> status,
+      Value<int> startedAt,
+      Value<int?> finishedAt,
+      Value<int?> durationMs,
+      Value<double?> distanceM,
+      Value<double?> caloriesKcal,
+      Value<String?> notes,
+      Value<int> createdAt,
+      Value<int> updatedAt,
+      Value<int?> deletedAt,
+      Value<int> rowid,
+    });
+
+final class $$CardioSessionsTableReferences
+    extends BaseReferences<_$AppDatabase, $CardioSessionsTable, CardioSession> {
+  $$CardioSessionsTableReferences(
+    super.$_db,
+    super.$_table,
+    super.$_typedResult,
+  );
+
+  static $AppProfilesTable _profileIdTable(_$AppDatabase db) =>
+      db.appProfiles.createAlias(
+        $_aliasNameGenerator(db.cardioSessions.profileId, db.appProfiles.id),
+      );
+
+  $$AppProfilesTableProcessedTableManager get profileId {
+    final $_column = $_itemColumn<String>('profile_id')!;
+
+    final manager = $$AppProfilesTableTableManager(
+      $_db,
+      $_db.appProfiles,
+    ).filter((f) => f.id.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(_profileIdTable($_db));
+    if (item == null) return manager;
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: [item]),
+    );
+  }
+
+  static $WorkoutSessionsTable _workoutSessionIdTable(_$AppDatabase db) =>
+      db.workoutSessions.createAlias(
+        $_aliasNameGenerator(
+          db.cardioSessions.workoutSessionId,
+          db.workoutSessions.id,
+        ),
+      );
+
+  $$WorkoutSessionsTableProcessedTableManager? get workoutSessionId {
+    final $_column = $_itemColumn<String>('workout_session_id');
+    if ($_column == null) return null;
+    final manager = $$WorkoutSessionsTableTableManager(
+      $_db,
+      $_db.workoutSessions,
+    ).filter((f) => f.id.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(_workoutSessionIdTable($_db));
+    if (item == null) return manager;
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: [item]),
+    );
+  }
+
+  static $CardioGuidedTemplatesTable _guidedTemplateIdTable(_$AppDatabase db) =>
+      db.cardioGuidedTemplates.createAlias(
+        $_aliasNameGenerator(
+          db.cardioSessions.guidedTemplateId,
+          db.cardioGuidedTemplates.id,
+        ),
+      );
+
+  $$CardioGuidedTemplatesTableProcessedTableManager? get guidedTemplateId {
+    final $_column = $_itemColumn<String>('guided_template_id');
+    if ($_column == null) return null;
+    final manager = $$CardioGuidedTemplatesTableTableManager(
+      $_db,
+      $_db.cardioGuidedTemplates,
+    ).filter((f) => f.id.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(_guidedTemplateIdTable($_db));
+    if (item == null) return manager;
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: [item]),
+    );
+  }
+
+  static $VirtualJourneysTable _journeyIdTable(_$AppDatabase db) =>
+      db.virtualJourneys.createAlias(
+        $_aliasNameGenerator(
+          db.cardioSessions.journeyId,
+          db.virtualJourneys.id,
+        ),
+      );
+
+  $$VirtualJourneysTableProcessedTableManager? get journeyId {
+    final $_column = $_itemColumn<String>('journey_id');
+    if ($_column == null) return null;
+    final manager = $$VirtualJourneysTableTableManager(
+      $_db,
+      $_db.virtualJourneys,
+    ).filter((f) => f.id.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(_journeyIdTable($_db));
+    if (item == null) return manager;
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: [item]),
+    );
+  }
+
+  static MultiTypedResultKey<$TreadmillSegmentsTable, List<TreadmillSegment>>
+  _treadmillSegmentsRefsTable(_$AppDatabase db) =>
+      MultiTypedResultKey.fromTable(
+        db.treadmillSegments,
+        aliasName: $_aliasNameGenerator(
+          db.cardioSessions.id,
+          db.treadmillSegments.cardioSessionId,
+        ),
+      );
+
+  $$TreadmillSegmentsTableProcessedTableManager get treadmillSegmentsRefs {
+    final manager =
+        $$TreadmillSegmentsTableTableManager(
+          $_db,
+          $_db.treadmillSegments,
+        ).filter(
+          (f) => f.cardioSessionId.id.sqlEquals($_itemColumn<String>('id')!),
+        );
+
+    final cache = $_typedResult.readTableOrNull(
+      _treadmillSegmentsRefsTable($_db),
+    );
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: cache),
+    );
+  }
+}
+
+class $$CardioSessionsTableFilterComposer
+    extends Composer<_$AppDatabase, $CardioSessionsTable> {
+  $$CardioSessionsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get activityType => $composableBuilder(
+    column: $table.activityType,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get status => $composableBuilder(
+    column: $table.status,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get startedAt => $composableBuilder(
+    column: $table.startedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get finishedAt => $composableBuilder(
+    column: $table.finishedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get durationMs => $composableBuilder(
+    column: $table.durationMs,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<double> get distanceM => $composableBuilder(
+    column: $table.distanceM,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<double> get caloriesKcal => $composableBuilder(
+    column: $table.caloriesKcal,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get notes => $composableBuilder(
+    column: $table.notes,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get deletedAt => $composableBuilder(
+    column: $table.deletedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  $$AppProfilesTableFilterComposer get profileId {
+    final $$AppProfilesTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.profileId,
+      referencedTable: $db.appProfiles,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$AppProfilesTableFilterComposer(
+            $db: $db,
+            $table: $db.appProfiles,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+
+  $$WorkoutSessionsTableFilterComposer get workoutSessionId {
+    final $$WorkoutSessionsTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.workoutSessionId,
+      referencedTable: $db.workoutSessions,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$WorkoutSessionsTableFilterComposer(
+            $db: $db,
+            $table: $db.workoutSessions,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+
+  $$CardioGuidedTemplatesTableFilterComposer get guidedTemplateId {
+    final $$CardioGuidedTemplatesTableFilterComposer composer =
+        $composerBuilder(
+          composer: this,
+          getCurrentColumn: (t) => t.guidedTemplateId,
+          referencedTable: $db.cardioGuidedTemplates,
+          getReferencedColumn: (t) => t.id,
+          builder:
+              (
+                joinBuilder, {
+                $addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer,
+              }) => $$CardioGuidedTemplatesTableFilterComposer(
+                $db: $db,
+                $table: $db.cardioGuidedTemplates,
+                $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+                joinBuilder: joinBuilder,
+                $removeJoinBuilderFromRootComposer:
+                    $removeJoinBuilderFromRootComposer,
+              ),
+        );
+    return composer;
+  }
+
+  $$VirtualJourneysTableFilterComposer get journeyId {
+    final $$VirtualJourneysTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.journeyId,
+      referencedTable: $db.virtualJourneys,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$VirtualJourneysTableFilterComposer(
+            $db: $db,
+            $table: $db.virtualJourneys,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+
+  Expression<bool> treadmillSegmentsRefs(
+    Expression<bool> Function($$TreadmillSegmentsTableFilterComposer f) f,
+  ) {
+    final $$TreadmillSegmentsTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.treadmillSegments,
+      getReferencedColumn: (t) => t.cardioSessionId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$TreadmillSegmentsTableFilterComposer(
+            $db: $db,
+            $table: $db.treadmillSegments,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+}
+
+class $$CardioSessionsTableOrderingComposer
+    extends Composer<_$AppDatabase, $CardioSessionsTable> {
+  $$CardioSessionsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get activityType => $composableBuilder(
+    column: $table.activityType,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get status => $composableBuilder(
+    column: $table.status,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get startedAt => $composableBuilder(
+    column: $table.startedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get finishedAt => $composableBuilder(
+    column: $table.finishedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get durationMs => $composableBuilder(
+    column: $table.durationMs,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<double> get distanceM => $composableBuilder(
+    column: $table.distanceM,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<double> get caloriesKcal => $composableBuilder(
+    column: $table.caloriesKcal,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get notes => $composableBuilder(
+    column: $table.notes,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get deletedAt => $composableBuilder(
+    column: $table.deletedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  $$AppProfilesTableOrderingComposer get profileId {
+    final $$AppProfilesTableOrderingComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.profileId,
+      referencedTable: $db.appProfiles,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$AppProfilesTableOrderingComposer(
+            $db: $db,
+            $table: $db.appProfiles,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+
+  $$WorkoutSessionsTableOrderingComposer get workoutSessionId {
+    final $$WorkoutSessionsTableOrderingComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.workoutSessionId,
+      referencedTable: $db.workoutSessions,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$WorkoutSessionsTableOrderingComposer(
+            $db: $db,
+            $table: $db.workoutSessions,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+
+  $$CardioGuidedTemplatesTableOrderingComposer get guidedTemplateId {
+    final $$CardioGuidedTemplatesTableOrderingComposer composer =
+        $composerBuilder(
+          composer: this,
+          getCurrentColumn: (t) => t.guidedTemplateId,
+          referencedTable: $db.cardioGuidedTemplates,
+          getReferencedColumn: (t) => t.id,
+          builder:
+              (
+                joinBuilder, {
+                $addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer,
+              }) => $$CardioGuidedTemplatesTableOrderingComposer(
+                $db: $db,
+                $table: $db.cardioGuidedTemplates,
+                $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+                joinBuilder: joinBuilder,
+                $removeJoinBuilderFromRootComposer:
+                    $removeJoinBuilderFromRootComposer,
+              ),
+        );
+    return composer;
+  }
+
+  $$VirtualJourneysTableOrderingComposer get journeyId {
+    final $$VirtualJourneysTableOrderingComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.journeyId,
+      referencedTable: $db.virtualJourneys,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$VirtualJourneysTableOrderingComposer(
+            $db: $db,
+            $table: $db.virtualJourneys,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$CardioSessionsTableAnnotationComposer
+    extends Composer<_$AppDatabase, $CardioSessionsTable> {
+  $$CardioSessionsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get activityType => $composableBuilder(
+    column: $table.activityType,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get status =>
+      $composableBuilder(column: $table.status, builder: (column) => column);
+
+  GeneratedColumn<int> get startedAt =>
+      $composableBuilder(column: $table.startedAt, builder: (column) => column);
+
+  GeneratedColumn<int> get finishedAt => $composableBuilder(
+    column: $table.finishedAt,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get durationMs => $composableBuilder(
+    column: $table.durationMs,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<double> get distanceM =>
+      $composableBuilder(column: $table.distanceM, builder: (column) => column);
+
+  GeneratedColumn<double> get caloriesKcal => $composableBuilder(
+    column: $table.caloriesKcal,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get notes =>
+      $composableBuilder(column: $table.notes, builder: (column) => column);
+
+  GeneratedColumn<int> get createdAt =>
+      $composableBuilder(column: $table.createdAt, builder: (column) => column);
+
+  GeneratedColumn<int> get updatedAt =>
+      $composableBuilder(column: $table.updatedAt, builder: (column) => column);
+
+  GeneratedColumn<int> get deletedAt =>
+      $composableBuilder(column: $table.deletedAt, builder: (column) => column);
+
+  $$AppProfilesTableAnnotationComposer get profileId {
+    final $$AppProfilesTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.profileId,
+      referencedTable: $db.appProfiles,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$AppProfilesTableAnnotationComposer(
+            $db: $db,
+            $table: $db.appProfiles,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+
+  $$WorkoutSessionsTableAnnotationComposer get workoutSessionId {
+    final $$WorkoutSessionsTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.workoutSessionId,
+      referencedTable: $db.workoutSessions,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$WorkoutSessionsTableAnnotationComposer(
+            $db: $db,
+            $table: $db.workoutSessions,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+
+  $$CardioGuidedTemplatesTableAnnotationComposer get guidedTemplateId {
+    final $$CardioGuidedTemplatesTableAnnotationComposer composer =
+        $composerBuilder(
+          composer: this,
+          getCurrentColumn: (t) => t.guidedTemplateId,
+          referencedTable: $db.cardioGuidedTemplates,
+          getReferencedColumn: (t) => t.id,
+          builder:
+              (
+                joinBuilder, {
+                $addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer,
+              }) => $$CardioGuidedTemplatesTableAnnotationComposer(
+                $db: $db,
+                $table: $db.cardioGuidedTemplates,
+                $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+                joinBuilder: joinBuilder,
+                $removeJoinBuilderFromRootComposer:
+                    $removeJoinBuilderFromRootComposer,
+              ),
+        );
+    return composer;
+  }
+
+  $$VirtualJourneysTableAnnotationComposer get journeyId {
+    final $$VirtualJourneysTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.journeyId,
+      referencedTable: $db.virtualJourneys,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$VirtualJourneysTableAnnotationComposer(
+            $db: $db,
+            $table: $db.virtualJourneys,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+
+  Expression<T> treadmillSegmentsRefs<T extends Object>(
+    Expression<T> Function($$TreadmillSegmentsTableAnnotationComposer a) f,
+  ) {
+    final $$TreadmillSegmentsTableAnnotationComposer composer =
+        $composerBuilder(
+          composer: this,
+          getCurrentColumn: (t) => t.id,
+          referencedTable: $db.treadmillSegments,
+          getReferencedColumn: (t) => t.cardioSessionId,
+          builder:
+              (
+                joinBuilder, {
+                $addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer,
+              }) => $$TreadmillSegmentsTableAnnotationComposer(
+                $db: $db,
+                $table: $db.treadmillSegments,
+                $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+                joinBuilder: joinBuilder,
+                $removeJoinBuilderFromRootComposer:
+                    $removeJoinBuilderFromRootComposer,
+              ),
+        );
+    return f(composer);
+  }
+}
+
+class $$CardioSessionsTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $CardioSessionsTable,
+          CardioSession,
+          $$CardioSessionsTableFilterComposer,
+          $$CardioSessionsTableOrderingComposer,
+          $$CardioSessionsTableAnnotationComposer,
+          $$CardioSessionsTableCreateCompanionBuilder,
+          $$CardioSessionsTableUpdateCompanionBuilder,
+          (CardioSession, $$CardioSessionsTableReferences),
+          CardioSession,
+          PrefetchHooks Function({
+            bool profileId,
+            bool workoutSessionId,
+            bool guidedTemplateId,
+            bool journeyId,
+            bool treadmillSegmentsRefs,
+          })
+        > {
+  $$CardioSessionsTableTableManager(
+    _$AppDatabase db,
+    $CardioSessionsTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$CardioSessionsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$CardioSessionsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$CardioSessionsTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                Value<String> profileId = const Value.absent(),
+                Value<String?> workoutSessionId = const Value.absent(),
+                Value<String?> guidedTemplateId = const Value.absent(),
+                Value<String?> journeyId = const Value.absent(),
+                Value<String> activityType = const Value.absent(),
+                Value<String> status = const Value.absent(),
+                Value<int> startedAt = const Value.absent(),
+                Value<int?> finishedAt = const Value.absent(),
+                Value<int?> durationMs = const Value.absent(),
+                Value<double?> distanceM = const Value.absent(),
+                Value<double?> caloriesKcal = const Value.absent(),
+                Value<String?> notes = const Value.absent(),
+                Value<int> createdAt = const Value.absent(),
+                Value<int> updatedAt = const Value.absent(),
+                Value<int?> deletedAt = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => CardioSessionsCompanion(
+                id: id,
+                profileId: profileId,
+                workoutSessionId: workoutSessionId,
+                guidedTemplateId: guidedTemplateId,
+                journeyId: journeyId,
+                activityType: activityType,
+                status: status,
+                startedAt: startedAt,
+                finishedAt: finishedAt,
+                durationMs: durationMs,
+                distanceM: distanceM,
+                caloriesKcal: caloriesKcal,
+                notes: notes,
+                createdAt: createdAt,
+                updatedAt: updatedAt,
+                deletedAt: deletedAt,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                required String profileId,
+                Value<String?> workoutSessionId = const Value.absent(),
+                Value<String?> guidedTemplateId = const Value.absent(),
+                Value<String?> journeyId = const Value.absent(),
+                required String activityType,
+                required String status,
+                required int startedAt,
+                Value<int?> finishedAt = const Value.absent(),
+                Value<int?> durationMs = const Value.absent(),
+                Value<double?> distanceM = const Value.absent(),
+                Value<double?> caloriesKcal = const Value.absent(),
+                Value<String?> notes = const Value.absent(),
+                required int createdAt,
+                required int updatedAt,
+                Value<int?> deletedAt = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => CardioSessionsCompanion.insert(
+                id: id,
+                profileId: profileId,
+                workoutSessionId: workoutSessionId,
+                guidedTemplateId: guidedTemplateId,
+                journeyId: journeyId,
+                activityType: activityType,
+                status: status,
+                startedAt: startedAt,
+                finishedAt: finishedAt,
+                durationMs: durationMs,
+                distanceM: distanceM,
+                caloriesKcal: caloriesKcal,
+                notes: notes,
+                createdAt: createdAt,
+                updatedAt: updatedAt,
+                deletedAt: deletedAt,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable(table),
+                  $$CardioSessionsTableReferences(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback:
+              ({
+                profileId = false,
+                workoutSessionId = false,
+                guidedTemplateId = false,
+                journeyId = false,
+                treadmillSegmentsRefs = false,
+              }) {
+                return PrefetchHooks(
+                  db: db,
+                  explicitlyWatchedTables: [
+                    if (treadmillSegmentsRefs) db.treadmillSegments,
+                  ],
+                  addJoins:
+                      <
+                        T extends TableManagerState<
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic
+                        >
+                      >(state) {
+                        if (profileId) {
+                          state =
+                              state.withJoin(
+                                    currentTable: table,
+                                    currentColumn: table.profileId,
+                                    referencedTable:
+                                        $$CardioSessionsTableReferences
+                                            ._profileIdTable(db),
+                                    referencedColumn:
+                                        $$CardioSessionsTableReferences
+                                            ._profileIdTable(db)
+                                            .id,
+                                  )
+                                  as T;
+                        }
+                        if (workoutSessionId) {
+                          state =
+                              state.withJoin(
+                                    currentTable: table,
+                                    currentColumn: table.workoutSessionId,
+                                    referencedTable:
+                                        $$CardioSessionsTableReferences
+                                            ._workoutSessionIdTable(db),
+                                    referencedColumn:
+                                        $$CardioSessionsTableReferences
+                                            ._workoutSessionIdTable(db)
+                                            .id,
+                                  )
+                                  as T;
+                        }
+                        if (guidedTemplateId) {
+                          state =
+                              state.withJoin(
+                                    currentTable: table,
+                                    currentColumn: table.guidedTemplateId,
+                                    referencedTable:
+                                        $$CardioSessionsTableReferences
+                                            ._guidedTemplateIdTable(db),
+                                    referencedColumn:
+                                        $$CardioSessionsTableReferences
+                                            ._guidedTemplateIdTable(db)
+                                            .id,
+                                  )
+                                  as T;
+                        }
+                        if (journeyId) {
+                          state =
+                              state.withJoin(
+                                    currentTable: table,
+                                    currentColumn: table.journeyId,
+                                    referencedTable:
+                                        $$CardioSessionsTableReferences
+                                            ._journeyIdTable(db),
+                                    referencedColumn:
+                                        $$CardioSessionsTableReferences
+                                            ._journeyIdTable(db)
+                                            .id,
+                                  )
+                                  as T;
+                        }
+
+                        return state;
+                      },
+                  getPrefetchedDataCallback: (items) async {
+                    return [
+                      if (treadmillSegmentsRefs)
+                        await $_getPrefetchedData<
+                          CardioSession,
+                          $CardioSessionsTable,
+                          TreadmillSegment
+                        >(
+                          currentTable: table,
+                          referencedTable: $$CardioSessionsTableReferences
+                              ._treadmillSegmentsRefsTable(db),
+                          managerFromTypedResult: (p0) =>
+                              $$CardioSessionsTableReferences(
+                                db,
+                                table,
+                                p0,
+                              ).treadmillSegmentsRefs,
+                          referencedItemsForCurrentItem:
+                              (item, referencedItems) => referencedItems.where(
+                                (e) => e.cardioSessionId == item.id,
+                              ),
+                          typedResults: items,
+                        ),
+                    ];
+                  },
+                );
+              },
+        ),
+      );
+}
+
+typedef $$CardioSessionsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $CardioSessionsTable,
+      CardioSession,
+      $$CardioSessionsTableFilterComposer,
+      $$CardioSessionsTableOrderingComposer,
+      $$CardioSessionsTableAnnotationComposer,
+      $$CardioSessionsTableCreateCompanionBuilder,
+      $$CardioSessionsTableUpdateCompanionBuilder,
+      (CardioSession, $$CardioSessionsTableReferences),
+      CardioSession,
+      PrefetchHooks Function({
+        bool profileId,
+        bool workoutSessionId,
+        bool guidedTemplateId,
+        bool journeyId,
+        bool treadmillSegmentsRefs,
+      })
+    >;
+typedef $$TreadmillSegmentsTableCreateCompanionBuilder =
+    TreadmillSegmentsCompanion Function({
+      Value<String> id,
+      required String cardioSessionId,
+      required int segmentNumber,
+      required int startedAt,
+      required int durationMs,
+      Value<double?> distanceM,
+      Value<double?> speedKph,
+      Value<double?> inclinePercent,
+      Value<int?> heartRateBpm,
+      required int createdAt,
+      required int updatedAt,
+      Value<int?> deletedAt,
+      Value<int> rowid,
+    });
+typedef $$TreadmillSegmentsTableUpdateCompanionBuilder =
+    TreadmillSegmentsCompanion Function({
+      Value<String> id,
+      Value<String> cardioSessionId,
+      Value<int> segmentNumber,
+      Value<int> startedAt,
+      Value<int> durationMs,
+      Value<double?> distanceM,
+      Value<double?> speedKph,
+      Value<double?> inclinePercent,
+      Value<int?> heartRateBpm,
+      Value<int> createdAt,
+      Value<int> updatedAt,
+      Value<int?> deletedAt,
+      Value<int> rowid,
+    });
+
+final class $$TreadmillSegmentsTableReferences
+    extends
+        BaseReferences<
+          _$AppDatabase,
+          $TreadmillSegmentsTable,
+          TreadmillSegment
+        > {
+  $$TreadmillSegmentsTableReferences(
+    super.$_db,
+    super.$_table,
+    super.$_typedResult,
+  );
+
+  static $CardioSessionsTable _cardioSessionIdTable(_$AppDatabase db) =>
+      db.cardioSessions.createAlias(
+        $_aliasNameGenerator(
+          db.treadmillSegments.cardioSessionId,
+          db.cardioSessions.id,
+        ),
+      );
+
+  $$CardioSessionsTableProcessedTableManager get cardioSessionId {
+    final $_column = $_itemColumn<String>('cardio_session_id')!;
+
+    final manager = $$CardioSessionsTableTableManager(
+      $_db,
+      $_db.cardioSessions,
+    ).filter((f) => f.id.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(_cardioSessionIdTable($_db));
+    if (item == null) return manager;
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: [item]),
+    );
+  }
+}
+
+class $$TreadmillSegmentsTableFilterComposer
+    extends Composer<_$AppDatabase, $TreadmillSegmentsTable> {
+  $$TreadmillSegmentsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get segmentNumber => $composableBuilder(
+    column: $table.segmentNumber,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get startedAt => $composableBuilder(
+    column: $table.startedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get durationMs => $composableBuilder(
+    column: $table.durationMs,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<double> get distanceM => $composableBuilder(
+    column: $table.distanceM,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<double> get speedKph => $composableBuilder(
+    column: $table.speedKph,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<double> get inclinePercent => $composableBuilder(
+    column: $table.inclinePercent,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get heartRateBpm => $composableBuilder(
+    column: $table.heartRateBpm,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get deletedAt => $composableBuilder(
+    column: $table.deletedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  $$CardioSessionsTableFilterComposer get cardioSessionId {
+    final $$CardioSessionsTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.cardioSessionId,
+      referencedTable: $db.cardioSessions,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$CardioSessionsTableFilterComposer(
+            $db: $db,
+            $table: $db.cardioSessions,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$TreadmillSegmentsTableOrderingComposer
+    extends Composer<_$AppDatabase, $TreadmillSegmentsTable> {
+  $$TreadmillSegmentsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get segmentNumber => $composableBuilder(
+    column: $table.segmentNumber,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get startedAt => $composableBuilder(
+    column: $table.startedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get durationMs => $composableBuilder(
+    column: $table.durationMs,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<double> get distanceM => $composableBuilder(
+    column: $table.distanceM,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<double> get speedKph => $composableBuilder(
+    column: $table.speedKph,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<double> get inclinePercent => $composableBuilder(
+    column: $table.inclinePercent,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get heartRateBpm => $composableBuilder(
+    column: $table.heartRateBpm,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get deletedAt => $composableBuilder(
+    column: $table.deletedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  $$CardioSessionsTableOrderingComposer get cardioSessionId {
+    final $$CardioSessionsTableOrderingComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.cardioSessionId,
+      referencedTable: $db.cardioSessions,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$CardioSessionsTableOrderingComposer(
+            $db: $db,
+            $table: $db.cardioSessions,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$TreadmillSegmentsTableAnnotationComposer
+    extends Composer<_$AppDatabase, $TreadmillSegmentsTable> {
+  $$TreadmillSegmentsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<int> get segmentNumber => $composableBuilder(
+    column: $table.segmentNumber,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get startedAt =>
+      $composableBuilder(column: $table.startedAt, builder: (column) => column);
+
+  GeneratedColumn<int> get durationMs => $composableBuilder(
+    column: $table.durationMs,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<double> get distanceM =>
+      $composableBuilder(column: $table.distanceM, builder: (column) => column);
+
+  GeneratedColumn<double> get speedKph =>
+      $composableBuilder(column: $table.speedKph, builder: (column) => column);
+
+  GeneratedColumn<double> get inclinePercent => $composableBuilder(
+    column: $table.inclinePercent,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get heartRateBpm => $composableBuilder(
+    column: $table.heartRateBpm,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get createdAt =>
+      $composableBuilder(column: $table.createdAt, builder: (column) => column);
+
+  GeneratedColumn<int> get updatedAt =>
+      $composableBuilder(column: $table.updatedAt, builder: (column) => column);
+
+  GeneratedColumn<int> get deletedAt =>
+      $composableBuilder(column: $table.deletedAt, builder: (column) => column);
+
+  $$CardioSessionsTableAnnotationComposer get cardioSessionId {
+    final $$CardioSessionsTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.cardioSessionId,
+      referencedTable: $db.cardioSessions,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$CardioSessionsTableAnnotationComposer(
+            $db: $db,
+            $table: $db.cardioSessions,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$TreadmillSegmentsTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $TreadmillSegmentsTable,
+          TreadmillSegment,
+          $$TreadmillSegmentsTableFilterComposer,
+          $$TreadmillSegmentsTableOrderingComposer,
+          $$TreadmillSegmentsTableAnnotationComposer,
+          $$TreadmillSegmentsTableCreateCompanionBuilder,
+          $$TreadmillSegmentsTableUpdateCompanionBuilder,
+          (TreadmillSegment, $$TreadmillSegmentsTableReferences),
+          TreadmillSegment,
+          PrefetchHooks Function({bool cardioSessionId})
+        > {
+  $$TreadmillSegmentsTableTableManager(
+    _$AppDatabase db,
+    $TreadmillSegmentsTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$TreadmillSegmentsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$TreadmillSegmentsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$TreadmillSegmentsTableAnnotationComposer(
+                $db: db,
+                $table: table,
+              ),
+          updateCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                Value<String> cardioSessionId = const Value.absent(),
+                Value<int> segmentNumber = const Value.absent(),
+                Value<int> startedAt = const Value.absent(),
+                Value<int> durationMs = const Value.absent(),
+                Value<double?> distanceM = const Value.absent(),
+                Value<double?> speedKph = const Value.absent(),
+                Value<double?> inclinePercent = const Value.absent(),
+                Value<int?> heartRateBpm = const Value.absent(),
+                Value<int> createdAt = const Value.absent(),
+                Value<int> updatedAt = const Value.absent(),
+                Value<int?> deletedAt = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => TreadmillSegmentsCompanion(
+                id: id,
+                cardioSessionId: cardioSessionId,
+                segmentNumber: segmentNumber,
+                startedAt: startedAt,
+                durationMs: durationMs,
+                distanceM: distanceM,
+                speedKph: speedKph,
+                inclinePercent: inclinePercent,
+                heartRateBpm: heartRateBpm,
+                createdAt: createdAt,
+                updatedAt: updatedAt,
+                deletedAt: deletedAt,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                required String cardioSessionId,
+                required int segmentNumber,
+                required int startedAt,
+                required int durationMs,
+                Value<double?> distanceM = const Value.absent(),
+                Value<double?> speedKph = const Value.absent(),
+                Value<double?> inclinePercent = const Value.absent(),
+                Value<int?> heartRateBpm = const Value.absent(),
+                required int createdAt,
+                required int updatedAt,
+                Value<int?> deletedAt = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => TreadmillSegmentsCompanion.insert(
+                id: id,
+                cardioSessionId: cardioSessionId,
+                segmentNumber: segmentNumber,
+                startedAt: startedAt,
+                durationMs: durationMs,
+                distanceM: distanceM,
+                speedKph: speedKph,
+                inclinePercent: inclinePercent,
+                heartRateBpm: heartRateBpm,
+                createdAt: createdAt,
+                updatedAt: updatedAt,
+                deletedAt: deletedAt,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable(table),
+                  $$TreadmillSegmentsTableReferences(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: ({cardioSessionId = false}) {
+            return PrefetchHooks(
+              db: db,
+              explicitlyWatchedTables: [],
+              addJoins:
+                  <
+                    T extends TableManagerState<
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic
+                    >
+                  >(state) {
+                    if (cardioSessionId) {
+                      state =
+                          state.withJoin(
+                                currentTable: table,
+                                currentColumn: table.cardioSessionId,
+                                referencedTable:
+                                    $$TreadmillSegmentsTableReferences
+                                        ._cardioSessionIdTable(db),
+                                referencedColumn:
+                                    $$TreadmillSegmentsTableReferences
+                                        ._cardioSessionIdTable(db)
+                                        .id,
+                              )
+                              as T;
+                    }
+
+                    return state;
+                  },
+              getPrefetchedDataCallback: (items) async {
+                return [];
+              },
+            );
+          },
+        ),
+      );
+}
+
+typedef $$TreadmillSegmentsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $TreadmillSegmentsTable,
+      TreadmillSegment,
+      $$TreadmillSegmentsTableFilterComposer,
+      $$TreadmillSegmentsTableOrderingComposer,
+      $$TreadmillSegmentsTableAnnotationComposer,
+      $$TreadmillSegmentsTableCreateCompanionBuilder,
+      $$TreadmillSegmentsTableUpdateCompanionBuilder,
+      (TreadmillSegment, $$TreadmillSegmentsTableReferences),
+      TreadmillSegment,
+      PrefetchHooks Function({bool cardioSessionId})
+    >;
+typedef $$JourneyCheckpointsTableCreateCompanionBuilder =
+    JourneyCheckpointsCompanion Function({
+      Value<String> id,
+      required String journeyId,
+      required int checkpointNumber,
+      required double distanceM,
+      Value<String?> name,
+      Value<String?> description,
+      Value<String?> mediaAssetId,
+      required int createdAt,
+      required int updatedAt,
+      Value<int?> deletedAt,
+      Value<int> rowid,
+    });
+typedef $$JourneyCheckpointsTableUpdateCompanionBuilder =
+    JourneyCheckpointsCompanion Function({
+      Value<String> id,
+      Value<String> journeyId,
+      Value<int> checkpointNumber,
+      Value<double> distanceM,
+      Value<String?> name,
+      Value<String?> description,
+      Value<String?> mediaAssetId,
+      Value<int> createdAt,
+      Value<int> updatedAt,
+      Value<int?> deletedAt,
+      Value<int> rowid,
+    });
+
+final class $$JourneyCheckpointsTableReferences
+    extends
+        BaseReferences<
+          _$AppDatabase,
+          $JourneyCheckpointsTable,
+          JourneyCheckpoint
+        > {
+  $$JourneyCheckpointsTableReferences(
+    super.$_db,
+    super.$_table,
+    super.$_typedResult,
+  );
+
+  static $VirtualJourneysTable _journeyIdTable(_$AppDatabase db) =>
+      db.virtualJourneys.createAlias(
+        $_aliasNameGenerator(
+          db.journeyCheckpoints.journeyId,
+          db.virtualJourneys.id,
+        ),
+      );
+
+  $$VirtualJourneysTableProcessedTableManager get journeyId {
+    final $_column = $_itemColumn<String>('journey_id')!;
+
+    final manager = $$VirtualJourneysTableTableManager(
+      $_db,
+      $_db.virtualJourneys,
+    ).filter((f) => f.id.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(_journeyIdTable($_db));
+    if (item == null) return manager;
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: [item]),
+    );
+  }
+
+  static $MediaAssetsTable _mediaAssetIdTable(_$AppDatabase db) =>
+      db.mediaAssets.createAlias(
+        $_aliasNameGenerator(
+          db.journeyCheckpoints.mediaAssetId,
+          db.mediaAssets.id,
+        ),
+      );
+
+  $$MediaAssetsTableProcessedTableManager? get mediaAssetId {
+    final $_column = $_itemColumn<String>('media_asset_id');
+    if ($_column == null) return null;
+    final manager = $$MediaAssetsTableTableManager(
+      $_db,
+      $_db.mediaAssets,
+    ).filter((f) => f.id.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(_mediaAssetIdTable($_db));
+    if (item == null) return manager;
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: [item]),
+    );
+  }
+
+  static MultiTypedResultKey<$AudioCueReferencesTable, List<AudioCueReference>>
+  _audioCueReferencesRefsTable(_$AppDatabase db) =>
+      MultiTypedResultKey.fromTable(
+        db.audioCueReferences,
+        aliasName: $_aliasNameGenerator(
+          db.journeyCheckpoints.id,
+          db.audioCueReferences.journeyCheckpointId,
+        ),
+      );
+
+  $$AudioCueReferencesTableProcessedTableManager get audioCueReferencesRefs {
+    final manager =
+        $$AudioCueReferencesTableTableManager(
+          $_db,
+          $_db.audioCueReferences,
+        ).filter(
+          (f) =>
+              f.journeyCheckpointId.id.sqlEquals($_itemColumn<String>('id')!),
+        );
+
+    final cache = $_typedResult.readTableOrNull(
+      _audioCueReferencesRefsTable($_db),
+    );
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: cache),
+    );
+  }
+}
+
+class $$JourneyCheckpointsTableFilterComposer
+    extends Composer<_$AppDatabase, $JourneyCheckpointsTable> {
+  $$JourneyCheckpointsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get checkpointNumber => $composableBuilder(
+    column: $table.checkpointNumber,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<double> get distanceM => $composableBuilder(
+    column: $table.distanceM,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get name => $composableBuilder(
+    column: $table.name,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get description => $composableBuilder(
+    column: $table.description,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get deletedAt => $composableBuilder(
+    column: $table.deletedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  $$VirtualJourneysTableFilterComposer get journeyId {
+    final $$VirtualJourneysTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.journeyId,
+      referencedTable: $db.virtualJourneys,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$VirtualJourneysTableFilterComposer(
+            $db: $db,
+            $table: $db.virtualJourneys,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+
+  $$MediaAssetsTableFilterComposer get mediaAssetId {
+    final $$MediaAssetsTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.mediaAssetId,
+      referencedTable: $db.mediaAssets,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$MediaAssetsTableFilterComposer(
+            $db: $db,
+            $table: $db.mediaAssets,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+
+  Expression<bool> audioCueReferencesRefs(
+    Expression<bool> Function($$AudioCueReferencesTableFilterComposer f) f,
+  ) {
+    final $$AudioCueReferencesTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.audioCueReferences,
+      getReferencedColumn: (t) => t.journeyCheckpointId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$AudioCueReferencesTableFilterComposer(
+            $db: $db,
+            $table: $db.audioCueReferences,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+}
+
+class $$JourneyCheckpointsTableOrderingComposer
+    extends Composer<_$AppDatabase, $JourneyCheckpointsTable> {
+  $$JourneyCheckpointsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get checkpointNumber => $composableBuilder(
+    column: $table.checkpointNumber,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<double> get distanceM => $composableBuilder(
+    column: $table.distanceM,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get name => $composableBuilder(
+    column: $table.name,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get description => $composableBuilder(
+    column: $table.description,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get deletedAt => $composableBuilder(
+    column: $table.deletedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  $$VirtualJourneysTableOrderingComposer get journeyId {
+    final $$VirtualJourneysTableOrderingComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.journeyId,
+      referencedTable: $db.virtualJourneys,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$VirtualJourneysTableOrderingComposer(
+            $db: $db,
+            $table: $db.virtualJourneys,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+
+  $$MediaAssetsTableOrderingComposer get mediaAssetId {
+    final $$MediaAssetsTableOrderingComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.mediaAssetId,
+      referencedTable: $db.mediaAssets,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$MediaAssetsTableOrderingComposer(
+            $db: $db,
+            $table: $db.mediaAssets,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$JourneyCheckpointsTableAnnotationComposer
+    extends Composer<_$AppDatabase, $JourneyCheckpointsTable> {
+  $$JourneyCheckpointsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<int> get checkpointNumber => $composableBuilder(
+    column: $table.checkpointNumber,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<double> get distanceM =>
+      $composableBuilder(column: $table.distanceM, builder: (column) => column);
+
+  GeneratedColumn<String> get name =>
+      $composableBuilder(column: $table.name, builder: (column) => column);
+
+  GeneratedColumn<String> get description => $composableBuilder(
+    column: $table.description,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get createdAt =>
+      $composableBuilder(column: $table.createdAt, builder: (column) => column);
+
+  GeneratedColumn<int> get updatedAt =>
+      $composableBuilder(column: $table.updatedAt, builder: (column) => column);
+
+  GeneratedColumn<int> get deletedAt =>
+      $composableBuilder(column: $table.deletedAt, builder: (column) => column);
+
+  $$VirtualJourneysTableAnnotationComposer get journeyId {
+    final $$VirtualJourneysTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.journeyId,
+      referencedTable: $db.virtualJourneys,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$VirtualJourneysTableAnnotationComposer(
+            $db: $db,
+            $table: $db.virtualJourneys,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+
+  $$MediaAssetsTableAnnotationComposer get mediaAssetId {
+    final $$MediaAssetsTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.mediaAssetId,
+      referencedTable: $db.mediaAssets,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$MediaAssetsTableAnnotationComposer(
+            $db: $db,
+            $table: $db.mediaAssets,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+
+  Expression<T> audioCueReferencesRefs<T extends Object>(
+    Expression<T> Function($$AudioCueReferencesTableAnnotationComposer a) f,
+  ) {
+    final $$AudioCueReferencesTableAnnotationComposer composer =
+        $composerBuilder(
+          composer: this,
+          getCurrentColumn: (t) => t.id,
+          referencedTable: $db.audioCueReferences,
+          getReferencedColumn: (t) => t.journeyCheckpointId,
+          builder:
+              (
+                joinBuilder, {
+                $addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer,
+              }) => $$AudioCueReferencesTableAnnotationComposer(
+                $db: $db,
+                $table: $db.audioCueReferences,
+                $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+                joinBuilder: joinBuilder,
+                $removeJoinBuilderFromRootComposer:
+                    $removeJoinBuilderFromRootComposer,
+              ),
+        );
+    return f(composer);
+  }
+}
+
+class $$JourneyCheckpointsTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $JourneyCheckpointsTable,
+          JourneyCheckpoint,
+          $$JourneyCheckpointsTableFilterComposer,
+          $$JourneyCheckpointsTableOrderingComposer,
+          $$JourneyCheckpointsTableAnnotationComposer,
+          $$JourneyCheckpointsTableCreateCompanionBuilder,
+          $$JourneyCheckpointsTableUpdateCompanionBuilder,
+          (JourneyCheckpoint, $$JourneyCheckpointsTableReferences),
+          JourneyCheckpoint,
+          PrefetchHooks Function({
+            bool journeyId,
+            bool mediaAssetId,
+            bool audioCueReferencesRefs,
+          })
+        > {
+  $$JourneyCheckpointsTableTableManager(
+    _$AppDatabase db,
+    $JourneyCheckpointsTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$JourneyCheckpointsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$JourneyCheckpointsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$JourneyCheckpointsTableAnnotationComposer(
+                $db: db,
+                $table: table,
+              ),
+          updateCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                Value<String> journeyId = const Value.absent(),
+                Value<int> checkpointNumber = const Value.absent(),
+                Value<double> distanceM = const Value.absent(),
+                Value<String?> name = const Value.absent(),
+                Value<String?> description = const Value.absent(),
+                Value<String?> mediaAssetId = const Value.absent(),
+                Value<int> createdAt = const Value.absent(),
+                Value<int> updatedAt = const Value.absent(),
+                Value<int?> deletedAt = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => JourneyCheckpointsCompanion(
+                id: id,
+                journeyId: journeyId,
+                checkpointNumber: checkpointNumber,
+                distanceM: distanceM,
+                name: name,
+                description: description,
+                mediaAssetId: mediaAssetId,
+                createdAt: createdAt,
+                updatedAt: updatedAt,
+                deletedAt: deletedAt,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                required String journeyId,
+                required int checkpointNumber,
+                required double distanceM,
+                Value<String?> name = const Value.absent(),
+                Value<String?> description = const Value.absent(),
+                Value<String?> mediaAssetId = const Value.absent(),
+                required int createdAt,
+                required int updatedAt,
+                Value<int?> deletedAt = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => JourneyCheckpointsCompanion.insert(
+                id: id,
+                journeyId: journeyId,
+                checkpointNumber: checkpointNumber,
+                distanceM: distanceM,
+                name: name,
+                description: description,
+                mediaAssetId: mediaAssetId,
+                createdAt: createdAt,
+                updatedAt: updatedAt,
+                deletedAt: deletedAt,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable(table),
+                  $$JourneyCheckpointsTableReferences(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback:
+              ({
+                journeyId = false,
+                mediaAssetId = false,
+                audioCueReferencesRefs = false,
+              }) {
+                return PrefetchHooks(
+                  db: db,
+                  explicitlyWatchedTables: [
+                    if (audioCueReferencesRefs) db.audioCueReferences,
+                  ],
+                  addJoins:
+                      <
+                        T extends TableManagerState<
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic
+                        >
+                      >(state) {
+                        if (journeyId) {
+                          state =
+                              state.withJoin(
+                                    currentTable: table,
+                                    currentColumn: table.journeyId,
+                                    referencedTable:
+                                        $$JourneyCheckpointsTableReferences
+                                            ._journeyIdTable(db),
+                                    referencedColumn:
+                                        $$JourneyCheckpointsTableReferences
+                                            ._journeyIdTable(db)
+                                            .id,
+                                  )
+                                  as T;
+                        }
+                        if (mediaAssetId) {
+                          state =
+                              state.withJoin(
+                                    currentTable: table,
+                                    currentColumn: table.mediaAssetId,
+                                    referencedTable:
+                                        $$JourneyCheckpointsTableReferences
+                                            ._mediaAssetIdTable(db),
+                                    referencedColumn:
+                                        $$JourneyCheckpointsTableReferences
+                                            ._mediaAssetIdTable(db)
+                                            .id,
+                                  )
+                                  as T;
+                        }
+
+                        return state;
+                      },
+                  getPrefetchedDataCallback: (items) async {
+                    return [
+                      if (audioCueReferencesRefs)
+                        await $_getPrefetchedData<
+                          JourneyCheckpoint,
+                          $JourneyCheckpointsTable,
+                          AudioCueReference
+                        >(
+                          currentTable: table,
+                          referencedTable: $$JourneyCheckpointsTableReferences
+                              ._audioCueReferencesRefsTable(db),
+                          managerFromTypedResult: (p0) =>
+                              $$JourneyCheckpointsTableReferences(
+                                db,
+                                table,
+                                p0,
+                              ).audioCueReferencesRefs,
+                          referencedItemsForCurrentItem:
+                              (item, referencedItems) => referencedItems.where(
+                                (e) => e.journeyCheckpointId == item.id,
+                              ),
+                          typedResults: items,
+                        ),
+                    ];
+                  },
+                );
+              },
+        ),
+      );
+}
+
+typedef $$JourneyCheckpointsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $JourneyCheckpointsTable,
+      JourneyCheckpoint,
+      $$JourneyCheckpointsTableFilterComposer,
+      $$JourneyCheckpointsTableOrderingComposer,
+      $$JourneyCheckpointsTableAnnotationComposer,
+      $$JourneyCheckpointsTableCreateCompanionBuilder,
+      $$JourneyCheckpointsTableUpdateCompanionBuilder,
+      (JourneyCheckpoint, $$JourneyCheckpointsTableReferences),
+      JourneyCheckpoint,
+      PrefetchHooks Function({
+        bool journeyId,
+        bool mediaAssetId,
+        bool audioCueReferencesRefs,
+      })
+    >;
+typedef $$AudioCueReferencesTableCreateCompanionBuilder =
+    AudioCueReferencesCompanion Function({
+      Value<String> id,
+      required String locale,
+      required String triggerType,
+      Value<String?> triggerValue,
+      required String mediaAssetId,
+      Value<String?> guidedPhaseId,
+      Value<String?> journeyCheckpointId,
+      required int createdAt,
+      required int updatedAt,
+      Value<int?> deletedAt,
+      Value<int> rowid,
+    });
+typedef $$AudioCueReferencesTableUpdateCompanionBuilder =
+    AudioCueReferencesCompanion Function({
+      Value<String> id,
+      Value<String> locale,
+      Value<String> triggerType,
+      Value<String?> triggerValue,
+      Value<String> mediaAssetId,
+      Value<String?> guidedPhaseId,
+      Value<String?> journeyCheckpointId,
+      Value<int> createdAt,
+      Value<int> updatedAt,
+      Value<int?> deletedAt,
+      Value<int> rowid,
+    });
+
+final class $$AudioCueReferencesTableReferences
+    extends
+        BaseReferences<
+          _$AppDatabase,
+          $AudioCueReferencesTable,
+          AudioCueReference
+        > {
+  $$AudioCueReferencesTableReferences(
+    super.$_db,
+    super.$_table,
+    super.$_typedResult,
+  );
+
+  static $MediaAssetsTable _mediaAssetIdTable(_$AppDatabase db) =>
+      db.mediaAssets.createAlias(
+        $_aliasNameGenerator(
+          db.audioCueReferences.mediaAssetId,
+          db.mediaAssets.id,
+        ),
+      );
+
+  $$MediaAssetsTableProcessedTableManager get mediaAssetId {
+    final $_column = $_itemColumn<String>('media_asset_id')!;
+
+    final manager = $$MediaAssetsTableTableManager(
+      $_db,
+      $_db.mediaAssets,
+    ).filter((f) => f.id.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(_mediaAssetIdTable($_db));
+    if (item == null) return manager;
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: [item]),
+    );
+  }
+
+  static $CardioGuidedPhasesTable _guidedPhaseIdTable(_$AppDatabase db) =>
+      db.cardioGuidedPhases.createAlias(
+        $_aliasNameGenerator(
+          db.audioCueReferences.guidedPhaseId,
+          db.cardioGuidedPhases.id,
+        ),
+      );
+
+  $$CardioGuidedPhasesTableProcessedTableManager? get guidedPhaseId {
+    final $_column = $_itemColumn<String>('guided_phase_id');
+    if ($_column == null) return null;
+    final manager = $$CardioGuidedPhasesTableTableManager(
+      $_db,
+      $_db.cardioGuidedPhases,
+    ).filter((f) => f.id.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(_guidedPhaseIdTable($_db));
+    if (item == null) return manager;
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: [item]),
+    );
+  }
+
+  static $JourneyCheckpointsTable _journeyCheckpointIdTable(_$AppDatabase db) =>
+      db.journeyCheckpoints.createAlias(
+        $_aliasNameGenerator(
+          db.audioCueReferences.journeyCheckpointId,
+          db.journeyCheckpoints.id,
+        ),
+      );
+
+  $$JourneyCheckpointsTableProcessedTableManager? get journeyCheckpointId {
+    final $_column = $_itemColumn<String>('journey_checkpoint_id');
+    if ($_column == null) return null;
+    final manager = $$JourneyCheckpointsTableTableManager(
+      $_db,
+      $_db.journeyCheckpoints,
+    ).filter((f) => f.id.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(_journeyCheckpointIdTable($_db));
+    if (item == null) return manager;
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: [item]),
+    );
+  }
+}
+
+class $$AudioCueReferencesTableFilterComposer
+    extends Composer<_$AppDatabase, $AudioCueReferencesTable> {
+  $$AudioCueReferencesTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get locale => $composableBuilder(
+    column: $table.locale,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get triggerType => $composableBuilder(
+    column: $table.triggerType,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get triggerValue => $composableBuilder(
+    column: $table.triggerValue,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get deletedAt => $composableBuilder(
+    column: $table.deletedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  $$MediaAssetsTableFilterComposer get mediaAssetId {
+    final $$MediaAssetsTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.mediaAssetId,
+      referencedTable: $db.mediaAssets,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$MediaAssetsTableFilterComposer(
+            $db: $db,
+            $table: $db.mediaAssets,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+
+  $$CardioGuidedPhasesTableFilterComposer get guidedPhaseId {
+    final $$CardioGuidedPhasesTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.guidedPhaseId,
+      referencedTable: $db.cardioGuidedPhases,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$CardioGuidedPhasesTableFilterComposer(
+            $db: $db,
+            $table: $db.cardioGuidedPhases,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+
+  $$JourneyCheckpointsTableFilterComposer get journeyCheckpointId {
+    final $$JourneyCheckpointsTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.journeyCheckpointId,
+      referencedTable: $db.journeyCheckpoints,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$JourneyCheckpointsTableFilterComposer(
+            $db: $db,
+            $table: $db.journeyCheckpoints,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$AudioCueReferencesTableOrderingComposer
+    extends Composer<_$AppDatabase, $AudioCueReferencesTable> {
+  $$AudioCueReferencesTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get locale => $composableBuilder(
+    column: $table.locale,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get triggerType => $composableBuilder(
+    column: $table.triggerType,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get triggerValue => $composableBuilder(
+    column: $table.triggerValue,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get deletedAt => $composableBuilder(
+    column: $table.deletedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  $$MediaAssetsTableOrderingComposer get mediaAssetId {
+    final $$MediaAssetsTableOrderingComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.mediaAssetId,
+      referencedTable: $db.mediaAssets,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$MediaAssetsTableOrderingComposer(
+            $db: $db,
+            $table: $db.mediaAssets,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+
+  $$CardioGuidedPhasesTableOrderingComposer get guidedPhaseId {
+    final $$CardioGuidedPhasesTableOrderingComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.guidedPhaseId,
+      referencedTable: $db.cardioGuidedPhases,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$CardioGuidedPhasesTableOrderingComposer(
+            $db: $db,
+            $table: $db.cardioGuidedPhases,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+
+  $$JourneyCheckpointsTableOrderingComposer get journeyCheckpointId {
+    final $$JourneyCheckpointsTableOrderingComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.journeyCheckpointId,
+      referencedTable: $db.journeyCheckpoints,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$JourneyCheckpointsTableOrderingComposer(
+            $db: $db,
+            $table: $db.journeyCheckpoints,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$AudioCueReferencesTableAnnotationComposer
+    extends Composer<_$AppDatabase, $AudioCueReferencesTable> {
+  $$AudioCueReferencesTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get locale =>
+      $composableBuilder(column: $table.locale, builder: (column) => column);
+
+  GeneratedColumn<String> get triggerType => $composableBuilder(
+    column: $table.triggerType,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get triggerValue => $composableBuilder(
+    column: $table.triggerValue,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get createdAt =>
+      $composableBuilder(column: $table.createdAt, builder: (column) => column);
+
+  GeneratedColumn<int> get updatedAt =>
+      $composableBuilder(column: $table.updatedAt, builder: (column) => column);
+
+  GeneratedColumn<int> get deletedAt =>
+      $composableBuilder(column: $table.deletedAt, builder: (column) => column);
+
+  $$MediaAssetsTableAnnotationComposer get mediaAssetId {
+    final $$MediaAssetsTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.mediaAssetId,
+      referencedTable: $db.mediaAssets,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$MediaAssetsTableAnnotationComposer(
+            $db: $db,
+            $table: $db.mediaAssets,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+
+  $$CardioGuidedPhasesTableAnnotationComposer get guidedPhaseId {
+    final $$CardioGuidedPhasesTableAnnotationComposer composer =
+        $composerBuilder(
+          composer: this,
+          getCurrentColumn: (t) => t.guidedPhaseId,
+          referencedTable: $db.cardioGuidedPhases,
+          getReferencedColumn: (t) => t.id,
+          builder:
+              (
+                joinBuilder, {
+                $addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer,
+              }) => $$CardioGuidedPhasesTableAnnotationComposer(
+                $db: $db,
+                $table: $db.cardioGuidedPhases,
+                $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+                joinBuilder: joinBuilder,
+                $removeJoinBuilderFromRootComposer:
+                    $removeJoinBuilderFromRootComposer,
+              ),
+        );
+    return composer;
+  }
+
+  $$JourneyCheckpointsTableAnnotationComposer get journeyCheckpointId {
+    final $$JourneyCheckpointsTableAnnotationComposer composer =
+        $composerBuilder(
+          composer: this,
+          getCurrentColumn: (t) => t.journeyCheckpointId,
+          referencedTable: $db.journeyCheckpoints,
+          getReferencedColumn: (t) => t.id,
+          builder:
+              (
+                joinBuilder, {
+                $addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer,
+              }) => $$JourneyCheckpointsTableAnnotationComposer(
+                $db: $db,
+                $table: $db.journeyCheckpoints,
+                $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+                joinBuilder: joinBuilder,
+                $removeJoinBuilderFromRootComposer:
+                    $removeJoinBuilderFromRootComposer,
+              ),
+        );
+    return composer;
+  }
+}
+
+class $$AudioCueReferencesTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $AudioCueReferencesTable,
+          AudioCueReference,
+          $$AudioCueReferencesTableFilterComposer,
+          $$AudioCueReferencesTableOrderingComposer,
+          $$AudioCueReferencesTableAnnotationComposer,
+          $$AudioCueReferencesTableCreateCompanionBuilder,
+          $$AudioCueReferencesTableUpdateCompanionBuilder,
+          (AudioCueReference, $$AudioCueReferencesTableReferences),
+          AudioCueReference,
+          PrefetchHooks Function({
+            bool mediaAssetId,
+            bool guidedPhaseId,
+            bool journeyCheckpointId,
+          })
+        > {
+  $$AudioCueReferencesTableTableManager(
+    _$AppDatabase db,
+    $AudioCueReferencesTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$AudioCueReferencesTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$AudioCueReferencesTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$AudioCueReferencesTableAnnotationComposer(
+                $db: db,
+                $table: table,
+              ),
+          updateCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                Value<String> locale = const Value.absent(),
+                Value<String> triggerType = const Value.absent(),
+                Value<String?> triggerValue = const Value.absent(),
+                Value<String> mediaAssetId = const Value.absent(),
+                Value<String?> guidedPhaseId = const Value.absent(),
+                Value<String?> journeyCheckpointId = const Value.absent(),
+                Value<int> createdAt = const Value.absent(),
+                Value<int> updatedAt = const Value.absent(),
+                Value<int?> deletedAt = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => AudioCueReferencesCompanion(
+                id: id,
+                locale: locale,
+                triggerType: triggerType,
+                triggerValue: triggerValue,
+                mediaAssetId: mediaAssetId,
+                guidedPhaseId: guidedPhaseId,
+                journeyCheckpointId: journeyCheckpointId,
+                createdAt: createdAt,
+                updatedAt: updatedAt,
+                deletedAt: deletedAt,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                required String locale,
+                required String triggerType,
+                Value<String?> triggerValue = const Value.absent(),
+                required String mediaAssetId,
+                Value<String?> guidedPhaseId = const Value.absent(),
+                Value<String?> journeyCheckpointId = const Value.absent(),
+                required int createdAt,
+                required int updatedAt,
+                Value<int?> deletedAt = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => AudioCueReferencesCompanion.insert(
+                id: id,
+                locale: locale,
+                triggerType: triggerType,
+                triggerValue: triggerValue,
+                mediaAssetId: mediaAssetId,
+                guidedPhaseId: guidedPhaseId,
+                journeyCheckpointId: journeyCheckpointId,
+                createdAt: createdAt,
+                updatedAt: updatedAt,
+                deletedAt: deletedAt,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable(table),
+                  $$AudioCueReferencesTableReferences(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback:
+              ({
+                mediaAssetId = false,
+                guidedPhaseId = false,
+                journeyCheckpointId = false,
+              }) {
+                return PrefetchHooks(
+                  db: db,
+                  explicitlyWatchedTables: [],
+                  addJoins:
+                      <
+                        T extends TableManagerState<
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic
+                        >
+                      >(state) {
+                        if (mediaAssetId) {
+                          state =
+                              state.withJoin(
+                                    currentTable: table,
+                                    currentColumn: table.mediaAssetId,
+                                    referencedTable:
+                                        $$AudioCueReferencesTableReferences
+                                            ._mediaAssetIdTable(db),
+                                    referencedColumn:
+                                        $$AudioCueReferencesTableReferences
+                                            ._mediaAssetIdTable(db)
+                                            .id,
+                                  )
+                                  as T;
+                        }
+                        if (guidedPhaseId) {
+                          state =
+                              state.withJoin(
+                                    currentTable: table,
+                                    currentColumn: table.guidedPhaseId,
+                                    referencedTable:
+                                        $$AudioCueReferencesTableReferences
+                                            ._guidedPhaseIdTable(db),
+                                    referencedColumn:
+                                        $$AudioCueReferencesTableReferences
+                                            ._guidedPhaseIdTable(db)
+                                            .id,
+                                  )
+                                  as T;
+                        }
+                        if (journeyCheckpointId) {
+                          state =
+                              state.withJoin(
+                                    currentTable: table,
+                                    currentColumn: table.journeyCheckpointId,
+                                    referencedTable:
+                                        $$AudioCueReferencesTableReferences
+                                            ._journeyCheckpointIdTable(db),
+                                    referencedColumn:
+                                        $$AudioCueReferencesTableReferences
+                                            ._journeyCheckpointIdTable(db)
+                                            .id,
+                                  )
+                                  as T;
+                        }
+
+                        return state;
+                      },
+                  getPrefetchedDataCallback: (items) async {
+                    return [];
+                  },
+                );
+              },
+        ),
+      );
+}
+
+typedef $$AudioCueReferencesTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $AudioCueReferencesTable,
+      AudioCueReference,
+      $$AudioCueReferencesTableFilterComposer,
+      $$AudioCueReferencesTableOrderingComposer,
+      $$AudioCueReferencesTableAnnotationComposer,
+      $$AudioCueReferencesTableCreateCompanionBuilder,
+      $$AudioCueReferencesTableUpdateCompanionBuilder,
+      (AudioCueReference, $$AudioCueReferencesTableReferences),
+      AudioCueReference,
+      PrefetchHooks Function({
+        bool mediaAssetId,
+        bool guidedPhaseId,
+        bool journeyCheckpointId,
+      })
+    >;
 
 class $AppDatabaseManager {
   final _$AppDatabase _db;
@@ -44863,4 +58493,24 @@ class $AppDatabaseManager {
       $$SleepRecordsTableTableManager(_db, _db.sleepRecords);
   $$RecoveryRecordsTableTableManager get recoveryRecords =>
       $$RecoveryRecordsTableTableManager(_db, _db.recoveryRecords);
+  $$MediaBlobsTableTableManager get mediaBlobs =>
+      $$MediaBlobsTableTableManager(_db, _db.mediaBlobs);
+  $$MediaAssetsTableTableManager get mediaAssets =>
+      $$MediaAssetsTableTableManager(_db, _db.mediaAssets);
+  $$MediaThumbnailsTableTableManager get mediaThumbnails =>
+      $$MediaThumbnailsTableTableManager(_db, _db.mediaThumbnails);
+  $$ExerciseMediaTableTableManager get exerciseMedia =>
+      $$ExerciseMediaTableTableManager(_db, _db.exerciseMedia);
+  $$ProgressPhotosTableTableManager get progressPhotos =>
+      $$ProgressPhotosTableTableManager(_db, _db.progressPhotos);
+  $$VirtualJourneysTableTableManager get virtualJourneys =>
+      $$VirtualJourneysTableTableManager(_db, _db.virtualJourneys);
+  $$CardioSessionsTableTableManager get cardioSessions =>
+      $$CardioSessionsTableTableManager(_db, _db.cardioSessions);
+  $$TreadmillSegmentsTableTableManager get treadmillSegments =>
+      $$TreadmillSegmentsTableTableManager(_db, _db.treadmillSegments);
+  $$JourneyCheckpointsTableTableManager get journeyCheckpoints =>
+      $$JourneyCheckpointsTableTableManager(_db, _db.journeyCheckpoints);
+  $$AudioCueReferencesTableTableManager get audioCueReferences =>
+      $$AudioCueReferencesTableTableManager(_db, _db.audioCueReferences);
 }

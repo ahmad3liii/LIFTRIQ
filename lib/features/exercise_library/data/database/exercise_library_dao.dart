@@ -13,6 +13,8 @@ part 'exercise_library_dao.g.dart';
     ExerciseLocalizations,
     ExerciseMuscleGroups,
     ExerciseEquipment,
+    ExerciseMedia,
+    MediaAssets,
   ],
 )
 class ExerciseLibraryDao extends DatabaseAccessor<AppDatabase>
@@ -263,6 +265,50 @@ class ExerciseLibraryDao extends DatabaseAccessor<AppDatabase>
     final rows = await query.get();
     return rows.map((row) => row.readTable(exerciseEquipment)).toList();
   }
+
+  Future<void> replaceExerciseMedia({
+    required String exerciseId,
+    required List<ExerciseMediaCompanion> links,
+    required int updatedAt,
+  }) => transaction(() async {
+    await _requireActiveExercise(exerciseId);
+    for (final link in links) {
+      if (link.exerciseId.value != exerciseId) {
+        throw ArgumentError.value(
+          link.exerciseId.value,
+          'links',
+          'Every exercise-media link must belong to $exerciseId.',
+        );
+      }
+      final asset =
+          await (select(mediaAssets)..where(
+                (row) =>
+                    row.id.equals(link.mediaAssetId.value) &
+                    row.deletedAt.isNull(),
+              ))
+              .getSingleOrNull();
+      if (asset == null) {
+        throw StateError(
+          'Media asset ${link.mediaAssetId.value} does not exist or is deleted.',
+        );
+      }
+    }
+    await (delete(
+      exerciseMedia,
+    )..where((row) => row.exerciseId.equals(exerciseId))).go();
+    await batch((batch) {
+      batch.insertAll(exerciseMedia, links);
+    });
+    await (update(exercises)..where((row) => row.id.equals(exerciseId))).write(
+      ExercisesCompanion(updatedAt: Value(updatedAt)),
+    );
+  });
+
+  Future<List<ExerciseMediaData>> getExerciseMedia(String exerciseId) =>
+      (select(exerciseMedia)
+            ..where((row) => row.exerciseId.equals(exerciseId))
+            ..orderBy([(row) => OrderingTerm.asc(row.sortOrder)]))
+          .get();
 
   Future<void> _requireActiveExercise(String id) async {
     final exercise =

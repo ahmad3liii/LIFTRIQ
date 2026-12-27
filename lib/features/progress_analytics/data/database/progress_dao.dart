@@ -14,6 +14,8 @@ part 'progress_dao.g.dart';
     SessionSets,
     PersonalRecords,
     BodyMeasurements,
+    MediaAssets,
+    ProgressPhotos,
   ],
 )
 class ProgressDao extends DatabaseAccessor<AppDatabase>
@@ -312,6 +314,140 @@ class ProgressDao extends DatabaseAccessor<AppDatabase>
     );
     return (await getPersonalRecord(recordId))!;
   });
+
+  Future<int> createProgressPhoto(ProgressPhotosCompanion photo) =>
+      transaction(() async {
+        _validateOptionalId(photo.id);
+        await _requireProfile(photo.profileId.value);
+        await _validateProgressPhotoLinks(
+          profileId: photo.profileId.value,
+          measurementId: photo.measurementId.present
+              ? photo.measurementId.value
+              : null,
+          mediaAssetId: photo.mediaAssetId.value,
+        );
+        return into(progressPhotos).insert(photo);
+      });
+
+  Future<ProgressPhoto?> getProgressPhoto(String id) => (select(
+    progressPhotos,
+  )..where((row) => row.id.equals(id))).getSingleOrNull();
+
+  Future<List<ProgressPhoto>> getProgressPhotosForProfile(String profileId) =>
+      (select(progressPhotos)
+            ..where(
+              (row) => row.profileId.equals(profileId) & row.deletedAt.isNull(),
+            )
+            ..orderBy([
+              (row) => OrderingTerm.desc(row.capturedAt),
+              (row) => OrderingTerm.desc(row.createdAt),
+            ]))
+          .get();
+
+  Future<bool> updateProgressPhoto(ProgressPhoto photo) =>
+      transaction(() async {
+        requireCanonicalUuidV4(photo.id, 'id');
+        final previous = await (select(
+          progressPhotos,
+        )..where((row) => row.id.equals(photo.id))).getSingleOrNull();
+        if (previous == null) return false;
+        if (photo.updatedAt < previous.updatedAt) {
+          throw ArgumentError.value(
+            photo.updatedAt,
+            'updatedAt',
+            'Must not precede ${previous.updatedAt}.',
+          );
+        }
+        await _validateProgressPhotoLinks(
+          profileId: photo.profileId,
+          measurementId: photo.measurementId,
+          mediaAssetId: photo.mediaAssetId,
+        );
+        return update(progressPhotos).replace(photo);
+      });
+
+  Future<int> softDeleteProgressPhoto(String id, int deletedAt) => transaction(
+    () async {
+      requireCanonicalUuidV4(id, 'id');
+      final photo =
+          await (select(progressPhotos)
+                ..where((row) => row.id.equals(id) & row.deletedAt.isNull()))
+              .getSingleOrNull();
+      if (photo == null) return 0;
+      if (deletedAt < photo.updatedAt) {
+        throw ArgumentError.value(
+          deletedAt,
+          'deletedAt',
+          'Must not precede ${photo.updatedAt}.',
+        );
+      }
+      return (update(progressPhotos)..where((row) => row.id.equals(id))).write(
+        ProgressPhotosCompanion(
+          updatedAt: Value(deletedAt),
+          deletedAt: Value(deletedAt),
+        ),
+      );
+    },
+  );
+
+  Future<int> restoreProgressPhoto(String id, int updatedAt) => transaction(
+    () async {
+      requireCanonicalUuidV4(id, 'id');
+      final photo =
+          await (select(progressPhotos)
+                ..where((row) => row.id.equals(id) & row.deletedAt.isNotNull()))
+              .getSingleOrNull();
+      if (photo == null) return 0;
+      if (updatedAt < photo.updatedAt) {
+        throw ArgumentError.value(
+          updatedAt,
+          'updatedAt',
+          'Must not precede ${photo.updatedAt}.',
+        );
+      }
+      await _validateProgressPhotoLinks(
+        profileId: photo.profileId,
+        measurementId: photo.measurementId,
+        mediaAssetId: photo.mediaAssetId,
+      );
+      return (update(progressPhotos)..where((row) => row.id.equals(id))).write(
+        ProgressPhotosCompanion(
+          updatedAt: Value(updatedAt),
+          deletedAt: const Value(null),
+        ),
+      );
+    },
+  );
+
+  Future<void> _validateProgressPhotoLinks({
+    required String profileId,
+    required String? measurementId,
+    required String mediaAssetId,
+  }) async {
+    final asset =
+        await (select(mediaAssets)..where(
+              (row) => row.id.equals(mediaAssetId) & row.deletedAt.isNull(),
+            ))
+            .getSingleOrNull();
+    if (asset == null) {
+      throw StateError(
+        'Media asset $mediaAssetId does not exist or is deleted.',
+      );
+    }
+    if (measurementId != null) {
+      final measurement = await (select(
+        bodyMeasurements,
+      )..where((row) => row.id.equals(measurementId))).getSingleOrNull();
+      if (measurement == null) {
+        throw StateError('Body measurement $measurementId does not exist.');
+      }
+      if (measurement.profileId != profileId) {
+        throw StateError(
+          'Progress photo profile must match its body measurement owner.',
+        );
+      }
+    }
+  }
 
   Future<void> _requireProfile(String id) async {
     final profile = await (select(

@@ -5,6 +5,7 @@ import 'package:drift_flutter/drift_flutter.dart';
 import '../../features/exercise_library/data/database/exercise_library_dao.dart';
 import '../../features/cardio/data/database/cardio_dao.dart';
 import '../../features/nutrition/data/database/nutrition_dao.dart';
+import '../../features/media/data/database/media_dao.dart';
 import '../../features/profile/data/database/profile_dao.dart';
 import '../../features/progress_analytics/data/database/progress_dao.dart';
 import '../../features/recovery/data/database/recovery_dao.dart';
@@ -53,6 +54,16 @@ part 'app_database.g.dart';
     WaterEntries,
     SleepRecords,
     RecoveryRecords,
+    MediaBlobs,
+    MediaAssets,
+    MediaThumbnails,
+    ExerciseMedia,
+    ProgressPhotos,
+    CardioSessions,
+    TreadmillSegments,
+    VirtualJourneys,
+    JourneyCheckpoints,
+    AudioCueReferences,
   ],
   daos: [
     ProfileDao,
@@ -64,6 +75,7 @@ part 'app_database.g.dart';
     TimerDao,
     NutritionDao,
     RecoveryDao,
+    MediaDao,
   ],
 )
 class AppDatabase extends _$AppDatabase {
@@ -74,7 +86,7 @@ class AppDatabase extends _$AppDatabase {
   AppDatabase.withExecutor(super.executor);
 
   @override
-  int get schemaVersion => 8;
+  int get schemaVersion => 9;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -83,7 +95,7 @@ class AppDatabase extends _$AppDatabase {
       await _createIndexes();
     },
     onUpgrade: (migrator, from, to) async {
-      if (from < 1 || to > 8 || from >= to) {
+      if (from < 1 || to > 9 || from >= to) {
         throw StateError(
           'No migration path is defined from schema $from to schema $to.',
         );
@@ -136,6 +148,19 @@ class AppDatabase extends _$AppDatabase {
         await migrator.createTable(recoveryRecords);
         await migrator.createTable(mealItems);
         await _createNutritionRecoveryIndexes();
+      }
+      if (from < 9 && to >= 9) {
+        await migrator.createTable(mediaBlobs);
+        await migrator.createTable(mediaAssets);
+        await migrator.createTable(mediaThumbnails);
+        await migrator.createTable(virtualJourneys);
+        await migrator.createTable(journeyCheckpoints);
+        await migrator.createTable(cardioSessions);
+        await migrator.createTable(treadmillSegments);
+        await migrator.createTable(exerciseMedia);
+        await migrator.createTable(progressPhotos);
+        await migrator.createTable(audioCueReferences);
+        await _createMediaCardioIndexes();
       }
     },
     beforeOpen: (details) async {
@@ -196,6 +221,7 @@ class AppDatabase extends _$AppDatabase {
     await _createBodyMeasurementIndexes();
     await _createCardioTimerIndexes();
     await _createNutritionRecoveryIndexes();
+    await _createMediaCardioIndexes();
   }
 
   Future<void> _createCardioTimerIndexes() async {
@@ -344,6 +370,51 @@ class AppDatabase extends _$AppDatabase {
     await customStatement('''
       CREATE INDEX IF NOT EXISTS idx_recovery_records_profile_recorded
       ON recovery_records(profile_id, recorded_at)
+    ''');
+  }
+
+  Future<void> _createMediaCardioIndexes() async {
+    await customStatement('''
+      CREATE INDEX IF NOT EXISTS idx_media_assets_original_deleted
+      ON media_assets(original_blob_id, deleted_at)
+    ''');
+    await customStatement('''
+      CREATE INDEX IF NOT EXISTS idx_media_blobs_integrity_deleted
+      ON media_blobs(integrity_status, deleted_at)
+    ''');
+    await customStatement('''
+      CREATE UNIQUE INDEX IF NOT EXISTS uq_media_thumbnail_asset_active
+      ON media_thumbnails(media_asset_id)
+      WHERE deleted_at IS NULL
+    ''');
+    await customStatement('''
+      CREATE UNIQUE INDEX IF NOT EXISTS uq_progress_photo_measured_active
+      ON progress_photos(measurement_id, media_asset_id)
+      WHERE deleted_at IS NULL AND measurement_id IS NOT NULL
+    ''');
+    await customStatement('''
+      CREATE UNIQUE INDEX IF NOT EXISTS uq_progress_photo_unassociated_active
+      ON progress_photos(profile_id, media_asset_id)
+      WHERE deleted_at IS NULL AND measurement_id IS NULL
+    ''');
+    await customStatement('''
+      CREATE INDEX IF NOT EXISTS idx_cardio_sessions_profile_started
+      ON cardio_sessions(profile_id, started_at)
+    ''');
+    await customStatement('''
+      CREATE UNIQUE INDEX IF NOT EXISTS uq_treadmill_segment_number_active
+      ON treadmill_segments(cardio_session_id, segment_number)
+      WHERE deleted_at IS NULL
+    ''');
+    await customStatement('''
+      CREATE UNIQUE INDEX IF NOT EXISTS uq_journey_checkpoint_number_active
+      ON journey_checkpoints(journey_id, checkpoint_number)
+      WHERE deleted_at IS NULL
+    ''');
+    await customStatement('''
+      CREATE UNIQUE INDEX IF NOT EXISTS uq_journey_checkpoint_distance_active
+      ON journey_checkpoints(journey_id, distance_m)
+      WHERE deleted_at IS NULL
     ''');
   }
 }
@@ -1191,4 +1262,267 @@ class RecoveryRecords extends Table {
 
   @override
   Set<Column<Object>> get primaryKey => {id};
+}
+
+class MediaBlobs extends Table {
+  @override
+  String get tableName => 'media_blobs';
+
+  TextColumn get id => text().clientDefault(newUuidV4)();
+  TextColumn get contentHash => text().unique()();
+  TextColumn get relativePath => text().unique()();
+  TextColumn get mimeType => text()();
+  TextColumn get codec => text().nullable()();
+  IntColumn get fileSizeBytes =>
+      integer().check(const CustomExpression<bool>('file_size_bytes >= 0'))();
+  IntColumn get width => integer().nullable()();
+  IntColumn get height => integer().nullable()();
+  IntColumn get durationMs => integer().nullable()();
+  TextColumn get integrityStatus => text().check(
+    const CustomExpression<bool>(
+      "integrity_status IN ('verified','pending','missing','invalid')",
+    ),
+  )();
+  IntColumn get createdAt => integer()();
+  IntColumn get updatedAt => integer()();
+  IntColumn get deletedAt => integer().nullable()();
+
+  @override
+  Set<Column<Object>> get primaryKey => {id};
+}
+
+class MediaAssets extends Table {
+  @override
+  String get tableName => 'media_assets';
+
+  TextColumn get id => text().clientDefault(newUuidV4)();
+  TextColumn get mediaKind => text()();
+  TextColumn get originalBlobId =>
+      text().references(MediaBlobs, #id, onDelete: KeyAction.restrict)();
+  TextColumn get compressedBlobId => text().nullable().references(
+    MediaBlobs,
+    #id,
+    onDelete: KeyAction.setNull,
+  )();
+  IntColumn get capturedAt => integer().nullable()();
+  TextColumn get compressionStatus => text().check(
+    const CustomExpression<bool>(
+      "compression_status IN ('none','pending','completed','failed','unsupported')",
+    ),
+  )();
+  TextColumn get compressionError => text().nullable()();
+  IntColumn get createdAt => integer()();
+  IntColumn get updatedAt => integer()();
+  IntColumn get deletedAt => integer().nullable()();
+
+  @override
+  Set<Column<Object>> get primaryKey => {id};
+
+  @override
+  List<String> get customConstraints => const [
+    'CHECK (compressed_blob_id IS NULL OR compressed_blob_id <> original_blob_id)',
+  ];
+}
+
+class MediaThumbnails extends Table {
+  @override
+  String get tableName => 'media_thumbnails';
+
+  TextColumn get id => text().clientDefault(newUuidV4)();
+  TextColumn get mediaAssetId =>
+      text().references(MediaAssets, #id, onDelete: KeyAction.cascade)();
+  TextColumn get blobId =>
+      text().references(MediaBlobs, #id, onDelete: KeyAction.restrict)();
+  IntColumn get createdAt => integer()();
+  IntColumn get updatedAt => integer()();
+  IntColumn get deletedAt => integer().nullable()();
+
+  @override
+  Set<Column<Object>> get primaryKey => {id};
+}
+
+class ExerciseMedia extends Table {
+  @override
+  String get tableName => 'exercise_media';
+
+  TextColumn get exerciseId =>
+      text().references(Exercises, #id, onDelete: KeyAction.cascade)();
+  TextColumn get mediaAssetId =>
+      text().references(MediaAssets, #id, onDelete: KeyAction.restrict)();
+  IntColumn get sortOrder => integer()();
+  IntColumn get createdAt => integer()();
+
+  @override
+  Set<Column<Object>> get primaryKey => {exerciseId, mediaAssetId};
+
+  @override
+  List<String> get customConstraints => const [
+    'UNIQUE (exercise_id, sort_order)',
+  ];
+}
+
+class ProgressPhotos extends Table {
+  @override
+  String get tableName => 'progress_photos';
+
+  TextColumn get id => text().clientDefault(newUuidV4)();
+  TextColumn get profileId =>
+      text().references(AppProfiles, #id, onDelete: KeyAction.restrict)();
+  TextColumn get measurementId => text().nullable().references(
+    BodyMeasurements,
+    #id,
+    onDelete: KeyAction.setNull,
+  )();
+  TextColumn get mediaAssetId =>
+      text().references(MediaAssets, #id, onDelete: KeyAction.restrict)();
+  IntColumn get capturedAt => integer()();
+  TextColumn get pose => text().nullable()();
+  IntColumn get createdAt => integer()();
+  IntColumn get updatedAt => integer()();
+  IntColumn get deletedAt => integer().nullable()();
+
+  @override
+  Set<Column<Object>> get primaryKey => {id};
+}
+
+class CardioSessions extends Table {
+  @override
+  String get tableName => 'cardio_sessions';
+
+  TextColumn get id => text().clientDefault(newUuidV4)();
+  TextColumn get profileId =>
+      text().references(AppProfiles, #id, onDelete: KeyAction.restrict)();
+  TextColumn get workoutSessionId => text().nullable().references(
+    WorkoutSessions,
+    #id,
+    onDelete: KeyAction.setNull,
+  )();
+  TextColumn get guidedTemplateId => text().nullable().references(
+    CardioGuidedTemplates,
+    #id,
+    onDelete: KeyAction.setNull,
+  )();
+  TextColumn get journeyId => text().nullable().references(
+    VirtualJourneys,
+    #id,
+    onDelete: KeyAction.setNull,
+  )();
+  TextColumn get activityType => text()();
+  TextColumn get status => text()();
+  IntColumn get startedAt => integer()();
+  IntColumn get finishedAt => integer().nullable()();
+  IntColumn get durationMs => integer().nullable()();
+  RealColumn get distanceM => real().nullable()();
+  RealColumn get caloriesKcal => real().nullable()();
+  TextColumn get notes => text().nullable()();
+  IntColumn get createdAt => integer()();
+  IntColumn get updatedAt => integer()();
+  IntColumn get deletedAt => integer().nullable()();
+
+  @override
+  Set<Column<Object>> get primaryKey => {id};
+}
+
+class TreadmillSegments extends Table {
+  @override
+  String get tableName => 'treadmill_segments';
+
+  TextColumn get id => text().clientDefault(newUuidV4)();
+  TextColumn get cardioSessionId =>
+      text().references(CardioSessions, #id, onDelete: KeyAction.cascade)();
+  IntColumn get segmentNumber => integer()();
+  IntColumn get startedAt => integer()();
+  IntColumn get durationMs => integer()();
+  RealColumn get distanceM => real().nullable()();
+  RealColumn get speedKph => real().nullable()();
+  RealColumn get inclinePercent => real().nullable()();
+  IntColumn get heartRateBpm => integer().nullable()();
+  IntColumn get createdAt => integer()();
+  IntColumn get updatedAt => integer()();
+  IntColumn get deletedAt => integer().nullable()();
+
+  @override
+  Set<Column<Object>> get primaryKey => {id};
+}
+
+class VirtualJourneys extends Table {
+  @override
+  String get tableName => 'virtual_journeys';
+
+  TextColumn get id => text().clientDefault(newUuidV4)();
+  TextColumn get profileId =>
+      text().references(AppProfiles, #id, onDelete: KeyAction.restrict)();
+  TextColumn get name => text()();
+  TextColumn get description => text().nullable()();
+  RealColumn get totalDistanceM =>
+      real().check(const CustomExpression<bool>('total_distance_m >= 0'))();
+  TextColumn get mediaAssetId => text().nullable().references(
+    MediaAssets,
+    #id,
+    onDelete: KeyAction.setNull,
+  )();
+  IntColumn get createdAt => integer()();
+  IntColumn get updatedAt => integer()();
+  IntColumn get deletedAt => integer().nullable()();
+
+  @override
+  Set<Column<Object>> get primaryKey => {id};
+}
+
+class JourneyCheckpoints extends Table {
+  @override
+  String get tableName => 'journey_checkpoints';
+
+  TextColumn get id => text().clientDefault(newUuidV4)();
+  TextColumn get journeyId =>
+      text().references(VirtualJourneys, #id, onDelete: KeyAction.cascade)();
+  IntColumn get checkpointNumber => integer()();
+  RealColumn get distanceM =>
+      real().check(const CustomExpression<bool>('distance_m >= 0'))();
+  TextColumn get name => text().nullable()();
+  TextColumn get description => text().nullable()();
+  TextColumn get mediaAssetId => text().nullable().references(
+    MediaAssets,
+    #id,
+    onDelete: KeyAction.setNull,
+  )();
+  IntColumn get createdAt => integer()();
+  IntColumn get updatedAt => integer()();
+  IntColumn get deletedAt => integer().nullable()();
+
+  @override
+  Set<Column<Object>> get primaryKey => {id};
+}
+
+class AudioCueReferences extends Table {
+  @override
+  String get tableName => 'audio_cue_references';
+
+  TextColumn get id => text().clientDefault(newUuidV4)();
+  TextColumn get locale => text()();
+  TextColumn get triggerType => text()();
+  TextColumn get triggerValue => text().nullable()();
+  TextColumn get mediaAssetId =>
+      text().references(MediaAssets, #id, onDelete: KeyAction.restrict)();
+  TextColumn get guidedPhaseId => text().nullable().references(
+    CardioGuidedPhases,
+    #id,
+    onDelete: KeyAction.cascade,
+  )();
+  TextColumn get journeyCheckpointId => text().nullable().references(
+    JourneyCheckpoints,
+    #id,
+    onDelete: KeyAction.cascade,
+  )();
+  IntColumn get createdAt => integer()();
+  IntColumn get updatedAt => integer()();
+  IntColumn get deletedAt => integer().nullable()();
+
+  @override
+  Set<Column<Object>> get primaryKey => {id};
+
+  @override
+  List<String> get customConstraints => const [
+    'CHECK ((guided_phase_id IS NULL) <> (journey_checkpoint_id IS NULL))',
+  ];
 }
