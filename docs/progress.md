@@ -195,6 +195,19 @@
 - `flutter build apk --debug`: passed.
 - No dependencies were added. iOS compilation was not run because this work environment is Windows-based.
 
+## Phase 3 — Package A: Core Primitives and Composition Root: Complete
+
+- Added `AppDependencies` in `lib/core/di/` as the minimal composition root. It initializes one `AppDatabase`, retains all existing DAO instances, provides them through `RepositoryProvider`, and manages database disposal.
+- Updated `main.dart` to create dependencies before startup and pass them into `LiftriqBootstrap`.
+- Updated `LiftriqBootstrap` to provide the database and DAOs through the existing Flutter/Bloc architecture and close dependencies when the app bootstrap is removed.
+- No schema, generated Drift file, DAO implementation, UI route, feature repository, entity, mapper, application service, or dependency changes were made.
+- Focused composition/lifecycle tests: passed (3 tests).
+- `dart format`: passed.
+- `flutter analyze`: passed with no issues.
+- Full `flutter test`: passed (86 tests).
+- Android debug build was not rerun because no platform implementation changed.
+- No dependencies were added. iOS compilation was not run because this work environment is Windows-based.
+
 ## Next step
 
 Wait for owner review before starting the next phase.
