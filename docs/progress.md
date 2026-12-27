@@ -179,6 +179,22 @@
 - `flutter build apk --debug`: passed.
 - No dependencies were added. iOS compilation was not run because this work environment is Windows-based.
 
+## Phase 2D-4 — Backup and restore foundation: Complete
+
+- Added exactly `backup_operations`, `import_conflicts`, and `recovery_snapshots` with the approved columns, foreign keys, verified boolean check, history/diagnostic index, and exact active conflict partial unique index.
+- Added `BackupDao` for operation lifecycle/history, conflict staging and retrieval, complete candidate payload preservation, recovery snapshots, soft deletion/restoration, app-root-relative path validation, and transactional invalid-reference checks.
+- Added merge-decision support for UUID-only records, identical canonical payloads, newer timestamps, tombstone/live precedence, equal-timestamp conflicts, canonical-profile payload rewriting, and export-timestamp-independent decisions.
+- Migrated schema v9 to v10 in parent-before-child order and preserved prior feature data with foreign-key integrity verification.
+- Added focused BackupDao and v9→v10 migration coverage.
+- Archive creation, extraction, password/key derivation, authenticated encryption, wrong-password rejection, corrupt-archive rejection, missing-media detection, and file-level replace/rollback remain deferred because no approved archive format or cryptography/file integration infrastructure exists in the repository.
+- `dart run build_runner build`: passed.
+- `dart format`: passed for changed Dart files.
+- `flutter analyze`: passed with no issues.
+- Focused BackupDao and migration tests: passed (37 tests across the focused database and backup suites).
+- Full `flutter test`: passed (82 tests).
+- `flutter build apk --debug`: passed.
+- No dependencies were added. iOS compilation was not run because this work environment is Windows-based.
+
 ## Next step
 
 Wait for owner review before starting the next phase.

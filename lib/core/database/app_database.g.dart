@@ -28868,6 +28868,2404 @@ class AudioCueReferencesCompanion extends UpdateCompanion<AudioCueReference> {
   }
 }
 
+class $BackupOperationsTable extends BackupOperations
+    with TableInfo<$BackupOperationsTable, BackupOperation> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $BackupOperationsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    clientDefault: newUuidV4,
+  );
+  static const VerificationMeta _profileIdMeta = const VerificationMeta(
+    'profileId',
+  );
+  @override
+  late final GeneratedColumn<String> profileId = GeneratedColumn<String>(
+    'profile_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'REFERENCES app_profile (id) ON DELETE RESTRICT',
+    ),
+  );
+  static const VerificationMeta _operationTypeMeta = const VerificationMeta(
+    'operationType',
+  );
+  @override
+  late final GeneratedColumn<String> operationType = GeneratedColumn<String>(
+    'operation_type',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _modeMeta = const VerificationMeta('mode');
+  @override
+  late final GeneratedColumn<String> mode = GeneratedColumn<String>(
+    'mode',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _statusMeta = const VerificationMeta('status');
+  @override
+  late final GeneratedColumn<String> status = GeneratedColumn<String>(
+    'status',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _sourceLocationMeta = const VerificationMeta(
+    'sourceLocation',
+  );
+  @override
+  late final GeneratedColumn<String> sourceLocation = GeneratedColumn<String>(
+    'source_location',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _archiveRelativePathMeta =
+      const VerificationMeta('archiveRelativePath');
+  @override
+  late final GeneratedColumn<String> archiveRelativePath =
+      GeneratedColumn<String>(
+        'archive_relative_path',
+        aliasedName,
+        true,
+        type: DriftSqlType.string,
+        requiredDuringInsert: false,
+      );
+  static const VerificationMeta _manifestHashMeta = const VerificationMeta(
+    'manifestHash',
+  );
+  @override
+  late final GeneratedColumn<String> manifestHash = GeneratedColumn<String>(
+    'manifest_hash',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _schemaVersionMeta = const VerificationMeta(
+    'schemaVersion',
+  );
+  @override
+  late final GeneratedColumn<int> schemaVersion = GeneratedColumn<int>(
+    'schema_version',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _appVersionMeta = const VerificationMeta(
+    'appVersion',
+  );
+  @override
+  late final GeneratedColumn<String> appVersion = GeneratedColumn<String>(
+    'app_version',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _exportedAtMeta = const VerificationMeta(
+    'exportedAt',
+  );
+  @override
+  late final GeneratedColumn<int> exportedAt = GeneratedColumn<int>(
+    'exported_at',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _startedAtMeta = const VerificationMeta(
+    'startedAt',
+  );
+  @override
+  late final GeneratedColumn<int> startedAt = GeneratedColumn<int>(
+    'started_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _completedAtMeta = const VerificationMeta(
+    'completedAt',
+  );
+  @override
+  late final GeneratedColumn<int> completedAt = GeneratedColumn<int>(
+    'completed_at',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _summaryJsonMeta = const VerificationMeta(
+    'summaryJson',
+  );
+  @override
+  late final GeneratedColumn<String> summaryJson = GeneratedColumn<String>(
+    'summary_json',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _createdAtMeta = const VerificationMeta(
+    'createdAt',
+  );
+  @override
+  late final GeneratedColumn<int> createdAt = GeneratedColumn<int>(
+    'created_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _updatedAtMeta = const VerificationMeta(
+    'updatedAt',
+  );
+  @override
+  late final GeneratedColumn<int> updatedAt = GeneratedColumn<int>(
+    'updated_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _deletedAtMeta = const VerificationMeta(
+    'deletedAt',
+  );
+  @override
+  late final GeneratedColumn<int> deletedAt = GeneratedColumn<int>(
+    'deleted_at',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    profileId,
+    operationType,
+    mode,
+    status,
+    sourceLocation,
+    archiveRelativePath,
+    manifestHash,
+    schemaVersion,
+    appVersion,
+    exportedAt,
+    startedAt,
+    completedAt,
+    summaryJson,
+    createdAt,
+    updatedAt,
+    deletedAt,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'backup_operations';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<BackupOperation> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    }
+    if (data.containsKey('profile_id')) {
+      context.handle(
+        _profileIdMeta,
+        profileId.isAcceptableOrUnknown(data['profile_id']!, _profileIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_profileIdMeta);
+    }
+    if (data.containsKey('operation_type')) {
+      context.handle(
+        _operationTypeMeta,
+        operationType.isAcceptableOrUnknown(
+          data['operation_type']!,
+          _operationTypeMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_operationTypeMeta);
+    }
+    if (data.containsKey('mode')) {
+      context.handle(
+        _modeMeta,
+        mode.isAcceptableOrUnknown(data['mode']!, _modeMeta),
+      );
+    }
+    if (data.containsKey('status')) {
+      context.handle(
+        _statusMeta,
+        status.isAcceptableOrUnknown(data['status']!, _statusMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_statusMeta);
+    }
+    if (data.containsKey('source_location')) {
+      context.handle(
+        _sourceLocationMeta,
+        sourceLocation.isAcceptableOrUnknown(
+          data['source_location']!,
+          _sourceLocationMeta,
+        ),
+      );
+    }
+    if (data.containsKey('archive_relative_path')) {
+      context.handle(
+        _archiveRelativePathMeta,
+        archiveRelativePath.isAcceptableOrUnknown(
+          data['archive_relative_path']!,
+          _archiveRelativePathMeta,
+        ),
+      );
+    }
+    if (data.containsKey('manifest_hash')) {
+      context.handle(
+        _manifestHashMeta,
+        manifestHash.isAcceptableOrUnknown(
+          data['manifest_hash']!,
+          _manifestHashMeta,
+        ),
+      );
+    }
+    if (data.containsKey('schema_version')) {
+      context.handle(
+        _schemaVersionMeta,
+        schemaVersion.isAcceptableOrUnknown(
+          data['schema_version']!,
+          _schemaVersionMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_schemaVersionMeta);
+    }
+    if (data.containsKey('app_version')) {
+      context.handle(
+        _appVersionMeta,
+        appVersion.isAcceptableOrUnknown(data['app_version']!, _appVersionMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_appVersionMeta);
+    }
+    if (data.containsKey('exported_at')) {
+      context.handle(
+        _exportedAtMeta,
+        exportedAt.isAcceptableOrUnknown(data['exported_at']!, _exportedAtMeta),
+      );
+    }
+    if (data.containsKey('started_at')) {
+      context.handle(
+        _startedAtMeta,
+        startedAt.isAcceptableOrUnknown(data['started_at']!, _startedAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_startedAtMeta);
+    }
+    if (data.containsKey('completed_at')) {
+      context.handle(
+        _completedAtMeta,
+        completedAt.isAcceptableOrUnknown(
+          data['completed_at']!,
+          _completedAtMeta,
+        ),
+      );
+    }
+    if (data.containsKey('summary_json')) {
+      context.handle(
+        _summaryJsonMeta,
+        summaryJson.isAcceptableOrUnknown(
+          data['summary_json']!,
+          _summaryJsonMeta,
+        ),
+      );
+    }
+    if (data.containsKey('created_at')) {
+      context.handle(
+        _createdAtMeta,
+        createdAt.isAcceptableOrUnknown(data['created_at']!, _createdAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_createdAtMeta);
+    }
+    if (data.containsKey('updated_at')) {
+      context.handle(
+        _updatedAtMeta,
+        updatedAt.isAcceptableOrUnknown(data['updated_at']!, _updatedAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_updatedAtMeta);
+    }
+    if (data.containsKey('deleted_at')) {
+      context.handle(
+        _deletedAtMeta,
+        deletedAt.isAcceptableOrUnknown(data['deleted_at']!, _deletedAtMeta),
+      );
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  BackupOperation map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return BackupOperation(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}id'],
+      )!,
+      profileId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}profile_id'],
+      )!,
+      operationType: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}operation_type'],
+      )!,
+      mode: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}mode'],
+      ),
+      status: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}status'],
+      )!,
+      sourceLocation: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}source_location'],
+      ),
+      archiveRelativePath: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}archive_relative_path'],
+      ),
+      manifestHash: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}manifest_hash'],
+      ),
+      schemaVersion: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}schema_version'],
+      )!,
+      appVersion: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}app_version'],
+      )!,
+      exportedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}exported_at'],
+      ),
+      startedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}started_at'],
+      )!,
+      completedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}completed_at'],
+      ),
+      summaryJson: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}summary_json'],
+      ),
+      createdAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}created_at'],
+      )!,
+      updatedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}updated_at'],
+      )!,
+      deletedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}deleted_at'],
+      ),
+    );
+  }
+
+  @override
+  $BackupOperationsTable createAlias(String alias) {
+    return $BackupOperationsTable(attachedDatabase, alias);
+  }
+}
+
+class BackupOperation extends DataClass implements Insertable<BackupOperation> {
+  final String id;
+  final String profileId;
+  final String operationType;
+  final String? mode;
+  final String status;
+  final String? sourceLocation;
+  final String? archiveRelativePath;
+  final String? manifestHash;
+  final int schemaVersion;
+  final String appVersion;
+  final int? exportedAt;
+  final int startedAt;
+  final int? completedAt;
+  final String? summaryJson;
+  final int createdAt;
+  final int updatedAt;
+  final int? deletedAt;
+  const BackupOperation({
+    required this.id,
+    required this.profileId,
+    required this.operationType,
+    this.mode,
+    required this.status,
+    this.sourceLocation,
+    this.archiveRelativePath,
+    this.manifestHash,
+    required this.schemaVersion,
+    required this.appVersion,
+    this.exportedAt,
+    required this.startedAt,
+    this.completedAt,
+    this.summaryJson,
+    required this.createdAt,
+    required this.updatedAt,
+    this.deletedAt,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    map['profile_id'] = Variable<String>(profileId);
+    map['operation_type'] = Variable<String>(operationType);
+    if (!nullToAbsent || mode != null) {
+      map['mode'] = Variable<String>(mode);
+    }
+    map['status'] = Variable<String>(status);
+    if (!nullToAbsent || sourceLocation != null) {
+      map['source_location'] = Variable<String>(sourceLocation);
+    }
+    if (!nullToAbsent || archiveRelativePath != null) {
+      map['archive_relative_path'] = Variable<String>(archiveRelativePath);
+    }
+    if (!nullToAbsent || manifestHash != null) {
+      map['manifest_hash'] = Variable<String>(manifestHash);
+    }
+    map['schema_version'] = Variable<int>(schemaVersion);
+    map['app_version'] = Variable<String>(appVersion);
+    if (!nullToAbsent || exportedAt != null) {
+      map['exported_at'] = Variable<int>(exportedAt);
+    }
+    map['started_at'] = Variable<int>(startedAt);
+    if (!nullToAbsent || completedAt != null) {
+      map['completed_at'] = Variable<int>(completedAt);
+    }
+    if (!nullToAbsent || summaryJson != null) {
+      map['summary_json'] = Variable<String>(summaryJson);
+    }
+    map['created_at'] = Variable<int>(createdAt);
+    map['updated_at'] = Variable<int>(updatedAt);
+    if (!nullToAbsent || deletedAt != null) {
+      map['deleted_at'] = Variable<int>(deletedAt);
+    }
+    return map;
+  }
+
+  BackupOperationsCompanion toCompanion(bool nullToAbsent) {
+    return BackupOperationsCompanion(
+      id: Value(id),
+      profileId: Value(profileId),
+      operationType: Value(operationType),
+      mode: mode == null && nullToAbsent ? const Value.absent() : Value(mode),
+      status: Value(status),
+      sourceLocation: sourceLocation == null && nullToAbsent
+          ? const Value.absent()
+          : Value(sourceLocation),
+      archiveRelativePath: archiveRelativePath == null && nullToAbsent
+          ? const Value.absent()
+          : Value(archiveRelativePath),
+      manifestHash: manifestHash == null && nullToAbsent
+          ? const Value.absent()
+          : Value(manifestHash),
+      schemaVersion: Value(schemaVersion),
+      appVersion: Value(appVersion),
+      exportedAt: exportedAt == null && nullToAbsent
+          ? const Value.absent()
+          : Value(exportedAt),
+      startedAt: Value(startedAt),
+      completedAt: completedAt == null && nullToAbsent
+          ? const Value.absent()
+          : Value(completedAt),
+      summaryJson: summaryJson == null && nullToAbsent
+          ? const Value.absent()
+          : Value(summaryJson),
+      createdAt: Value(createdAt),
+      updatedAt: Value(updatedAt),
+      deletedAt: deletedAt == null && nullToAbsent
+          ? const Value.absent()
+          : Value(deletedAt),
+    );
+  }
+
+  factory BackupOperation.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return BackupOperation(
+      id: serializer.fromJson<String>(json['id']),
+      profileId: serializer.fromJson<String>(json['profileId']),
+      operationType: serializer.fromJson<String>(json['operationType']),
+      mode: serializer.fromJson<String?>(json['mode']),
+      status: serializer.fromJson<String>(json['status']),
+      sourceLocation: serializer.fromJson<String?>(json['sourceLocation']),
+      archiveRelativePath: serializer.fromJson<String?>(
+        json['archiveRelativePath'],
+      ),
+      manifestHash: serializer.fromJson<String?>(json['manifestHash']),
+      schemaVersion: serializer.fromJson<int>(json['schemaVersion']),
+      appVersion: serializer.fromJson<String>(json['appVersion']),
+      exportedAt: serializer.fromJson<int?>(json['exportedAt']),
+      startedAt: serializer.fromJson<int>(json['startedAt']),
+      completedAt: serializer.fromJson<int?>(json['completedAt']),
+      summaryJson: serializer.fromJson<String?>(json['summaryJson']),
+      createdAt: serializer.fromJson<int>(json['createdAt']),
+      updatedAt: serializer.fromJson<int>(json['updatedAt']),
+      deletedAt: serializer.fromJson<int?>(json['deletedAt']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'profileId': serializer.toJson<String>(profileId),
+      'operationType': serializer.toJson<String>(operationType),
+      'mode': serializer.toJson<String?>(mode),
+      'status': serializer.toJson<String>(status),
+      'sourceLocation': serializer.toJson<String?>(sourceLocation),
+      'archiveRelativePath': serializer.toJson<String?>(archiveRelativePath),
+      'manifestHash': serializer.toJson<String?>(manifestHash),
+      'schemaVersion': serializer.toJson<int>(schemaVersion),
+      'appVersion': serializer.toJson<String>(appVersion),
+      'exportedAt': serializer.toJson<int?>(exportedAt),
+      'startedAt': serializer.toJson<int>(startedAt),
+      'completedAt': serializer.toJson<int?>(completedAt),
+      'summaryJson': serializer.toJson<String?>(summaryJson),
+      'createdAt': serializer.toJson<int>(createdAt),
+      'updatedAt': serializer.toJson<int>(updatedAt),
+      'deletedAt': serializer.toJson<int?>(deletedAt),
+    };
+  }
+
+  BackupOperation copyWith({
+    String? id,
+    String? profileId,
+    String? operationType,
+    Value<String?> mode = const Value.absent(),
+    String? status,
+    Value<String?> sourceLocation = const Value.absent(),
+    Value<String?> archiveRelativePath = const Value.absent(),
+    Value<String?> manifestHash = const Value.absent(),
+    int? schemaVersion,
+    String? appVersion,
+    Value<int?> exportedAt = const Value.absent(),
+    int? startedAt,
+    Value<int?> completedAt = const Value.absent(),
+    Value<String?> summaryJson = const Value.absent(),
+    int? createdAt,
+    int? updatedAt,
+    Value<int?> deletedAt = const Value.absent(),
+  }) => BackupOperation(
+    id: id ?? this.id,
+    profileId: profileId ?? this.profileId,
+    operationType: operationType ?? this.operationType,
+    mode: mode.present ? mode.value : this.mode,
+    status: status ?? this.status,
+    sourceLocation: sourceLocation.present
+        ? sourceLocation.value
+        : this.sourceLocation,
+    archiveRelativePath: archiveRelativePath.present
+        ? archiveRelativePath.value
+        : this.archiveRelativePath,
+    manifestHash: manifestHash.present ? manifestHash.value : this.manifestHash,
+    schemaVersion: schemaVersion ?? this.schemaVersion,
+    appVersion: appVersion ?? this.appVersion,
+    exportedAt: exportedAt.present ? exportedAt.value : this.exportedAt,
+    startedAt: startedAt ?? this.startedAt,
+    completedAt: completedAt.present ? completedAt.value : this.completedAt,
+    summaryJson: summaryJson.present ? summaryJson.value : this.summaryJson,
+    createdAt: createdAt ?? this.createdAt,
+    updatedAt: updatedAt ?? this.updatedAt,
+    deletedAt: deletedAt.present ? deletedAt.value : this.deletedAt,
+  );
+  BackupOperation copyWithCompanion(BackupOperationsCompanion data) {
+    return BackupOperation(
+      id: data.id.present ? data.id.value : this.id,
+      profileId: data.profileId.present ? data.profileId.value : this.profileId,
+      operationType: data.operationType.present
+          ? data.operationType.value
+          : this.operationType,
+      mode: data.mode.present ? data.mode.value : this.mode,
+      status: data.status.present ? data.status.value : this.status,
+      sourceLocation: data.sourceLocation.present
+          ? data.sourceLocation.value
+          : this.sourceLocation,
+      archiveRelativePath: data.archiveRelativePath.present
+          ? data.archiveRelativePath.value
+          : this.archiveRelativePath,
+      manifestHash: data.manifestHash.present
+          ? data.manifestHash.value
+          : this.manifestHash,
+      schemaVersion: data.schemaVersion.present
+          ? data.schemaVersion.value
+          : this.schemaVersion,
+      appVersion: data.appVersion.present
+          ? data.appVersion.value
+          : this.appVersion,
+      exportedAt: data.exportedAt.present
+          ? data.exportedAt.value
+          : this.exportedAt,
+      startedAt: data.startedAt.present ? data.startedAt.value : this.startedAt,
+      completedAt: data.completedAt.present
+          ? data.completedAt.value
+          : this.completedAt,
+      summaryJson: data.summaryJson.present
+          ? data.summaryJson.value
+          : this.summaryJson,
+      createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
+      updatedAt: data.updatedAt.present ? data.updatedAt.value : this.updatedAt,
+      deletedAt: data.deletedAt.present ? data.deletedAt.value : this.deletedAt,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('BackupOperation(')
+          ..write('id: $id, ')
+          ..write('profileId: $profileId, ')
+          ..write('operationType: $operationType, ')
+          ..write('mode: $mode, ')
+          ..write('status: $status, ')
+          ..write('sourceLocation: $sourceLocation, ')
+          ..write('archiveRelativePath: $archiveRelativePath, ')
+          ..write('manifestHash: $manifestHash, ')
+          ..write('schemaVersion: $schemaVersion, ')
+          ..write('appVersion: $appVersion, ')
+          ..write('exportedAt: $exportedAt, ')
+          ..write('startedAt: $startedAt, ')
+          ..write('completedAt: $completedAt, ')
+          ..write('summaryJson: $summaryJson, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('deletedAt: $deletedAt')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    id,
+    profileId,
+    operationType,
+    mode,
+    status,
+    sourceLocation,
+    archiveRelativePath,
+    manifestHash,
+    schemaVersion,
+    appVersion,
+    exportedAt,
+    startedAt,
+    completedAt,
+    summaryJson,
+    createdAt,
+    updatedAt,
+    deletedAt,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is BackupOperation &&
+          other.id == this.id &&
+          other.profileId == this.profileId &&
+          other.operationType == this.operationType &&
+          other.mode == this.mode &&
+          other.status == this.status &&
+          other.sourceLocation == this.sourceLocation &&
+          other.archiveRelativePath == this.archiveRelativePath &&
+          other.manifestHash == this.manifestHash &&
+          other.schemaVersion == this.schemaVersion &&
+          other.appVersion == this.appVersion &&
+          other.exportedAt == this.exportedAt &&
+          other.startedAt == this.startedAt &&
+          other.completedAt == this.completedAt &&
+          other.summaryJson == this.summaryJson &&
+          other.createdAt == this.createdAt &&
+          other.updatedAt == this.updatedAt &&
+          other.deletedAt == this.deletedAt);
+}
+
+class BackupOperationsCompanion extends UpdateCompanion<BackupOperation> {
+  final Value<String> id;
+  final Value<String> profileId;
+  final Value<String> operationType;
+  final Value<String?> mode;
+  final Value<String> status;
+  final Value<String?> sourceLocation;
+  final Value<String?> archiveRelativePath;
+  final Value<String?> manifestHash;
+  final Value<int> schemaVersion;
+  final Value<String> appVersion;
+  final Value<int?> exportedAt;
+  final Value<int> startedAt;
+  final Value<int?> completedAt;
+  final Value<String?> summaryJson;
+  final Value<int> createdAt;
+  final Value<int> updatedAt;
+  final Value<int?> deletedAt;
+  final Value<int> rowid;
+  const BackupOperationsCompanion({
+    this.id = const Value.absent(),
+    this.profileId = const Value.absent(),
+    this.operationType = const Value.absent(),
+    this.mode = const Value.absent(),
+    this.status = const Value.absent(),
+    this.sourceLocation = const Value.absent(),
+    this.archiveRelativePath = const Value.absent(),
+    this.manifestHash = const Value.absent(),
+    this.schemaVersion = const Value.absent(),
+    this.appVersion = const Value.absent(),
+    this.exportedAt = const Value.absent(),
+    this.startedAt = const Value.absent(),
+    this.completedAt = const Value.absent(),
+    this.summaryJson = const Value.absent(),
+    this.createdAt = const Value.absent(),
+    this.updatedAt = const Value.absent(),
+    this.deletedAt = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  BackupOperationsCompanion.insert({
+    this.id = const Value.absent(),
+    required String profileId,
+    required String operationType,
+    this.mode = const Value.absent(),
+    required String status,
+    this.sourceLocation = const Value.absent(),
+    this.archiveRelativePath = const Value.absent(),
+    this.manifestHash = const Value.absent(),
+    required int schemaVersion,
+    required String appVersion,
+    this.exportedAt = const Value.absent(),
+    required int startedAt,
+    this.completedAt = const Value.absent(),
+    this.summaryJson = const Value.absent(),
+    required int createdAt,
+    required int updatedAt,
+    this.deletedAt = const Value.absent(),
+    this.rowid = const Value.absent(),
+  }) : profileId = Value(profileId),
+       operationType = Value(operationType),
+       status = Value(status),
+       schemaVersion = Value(schemaVersion),
+       appVersion = Value(appVersion),
+       startedAt = Value(startedAt),
+       createdAt = Value(createdAt),
+       updatedAt = Value(updatedAt);
+  static Insertable<BackupOperation> custom({
+    Expression<String>? id,
+    Expression<String>? profileId,
+    Expression<String>? operationType,
+    Expression<String>? mode,
+    Expression<String>? status,
+    Expression<String>? sourceLocation,
+    Expression<String>? archiveRelativePath,
+    Expression<String>? manifestHash,
+    Expression<int>? schemaVersion,
+    Expression<String>? appVersion,
+    Expression<int>? exportedAt,
+    Expression<int>? startedAt,
+    Expression<int>? completedAt,
+    Expression<String>? summaryJson,
+    Expression<int>? createdAt,
+    Expression<int>? updatedAt,
+    Expression<int>? deletedAt,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (profileId != null) 'profile_id': profileId,
+      if (operationType != null) 'operation_type': operationType,
+      if (mode != null) 'mode': mode,
+      if (status != null) 'status': status,
+      if (sourceLocation != null) 'source_location': sourceLocation,
+      if (archiveRelativePath != null)
+        'archive_relative_path': archiveRelativePath,
+      if (manifestHash != null) 'manifest_hash': manifestHash,
+      if (schemaVersion != null) 'schema_version': schemaVersion,
+      if (appVersion != null) 'app_version': appVersion,
+      if (exportedAt != null) 'exported_at': exportedAt,
+      if (startedAt != null) 'started_at': startedAt,
+      if (completedAt != null) 'completed_at': completedAt,
+      if (summaryJson != null) 'summary_json': summaryJson,
+      if (createdAt != null) 'created_at': createdAt,
+      if (updatedAt != null) 'updated_at': updatedAt,
+      if (deletedAt != null) 'deleted_at': deletedAt,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  BackupOperationsCompanion copyWith({
+    Value<String>? id,
+    Value<String>? profileId,
+    Value<String>? operationType,
+    Value<String?>? mode,
+    Value<String>? status,
+    Value<String?>? sourceLocation,
+    Value<String?>? archiveRelativePath,
+    Value<String?>? manifestHash,
+    Value<int>? schemaVersion,
+    Value<String>? appVersion,
+    Value<int?>? exportedAt,
+    Value<int>? startedAt,
+    Value<int?>? completedAt,
+    Value<String?>? summaryJson,
+    Value<int>? createdAt,
+    Value<int>? updatedAt,
+    Value<int?>? deletedAt,
+    Value<int>? rowid,
+  }) {
+    return BackupOperationsCompanion(
+      id: id ?? this.id,
+      profileId: profileId ?? this.profileId,
+      operationType: operationType ?? this.operationType,
+      mode: mode ?? this.mode,
+      status: status ?? this.status,
+      sourceLocation: sourceLocation ?? this.sourceLocation,
+      archiveRelativePath: archiveRelativePath ?? this.archiveRelativePath,
+      manifestHash: manifestHash ?? this.manifestHash,
+      schemaVersion: schemaVersion ?? this.schemaVersion,
+      appVersion: appVersion ?? this.appVersion,
+      exportedAt: exportedAt ?? this.exportedAt,
+      startedAt: startedAt ?? this.startedAt,
+      completedAt: completedAt ?? this.completedAt,
+      summaryJson: summaryJson ?? this.summaryJson,
+      createdAt: createdAt ?? this.createdAt,
+      updatedAt: updatedAt ?? this.updatedAt,
+      deletedAt: deletedAt ?? this.deletedAt,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (profileId.present) {
+      map['profile_id'] = Variable<String>(profileId.value);
+    }
+    if (operationType.present) {
+      map['operation_type'] = Variable<String>(operationType.value);
+    }
+    if (mode.present) {
+      map['mode'] = Variable<String>(mode.value);
+    }
+    if (status.present) {
+      map['status'] = Variable<String>(status.value);
+    }
+    if (sourceLocation.present) {
+      map['source_location'] = Variable<String>(sourceLocation.value);
+    }
+    if (archiveRelativePath.present) {
+      map['archive_relative_path'] = Variable<String>(
+        archiveRelativePath.value,
+      );
+    }
+    if (manifestHash.present) {
+      map['manifest_hash'] = Variable<String>(manifestHash.value);
+    }
+    if (schemaVersion.present) {
+      map['schema_version'] = Variable<int>(schemaVersion.value);
+    }
+    if (appVersion.present) {
+      map['app_version'] = Variable<String>(appVersion.value);
+    }
+    if (exportedAt.present) {
+      map['exported_at'] = Variable<int>(exportedAt.value);
+    }
+    if (startedAt.present) {
+      map['started_at'] = Variable<int>(startedAt.value);
+    }
+    if (completedAt.present) {
+      map['completed_at'] = Variable<int>(completedAt.value);
+    }
+    if (summaryJson.present) {
+      map['summary_json'] = Variable<String>(summaryJson.value);
+    }
+    if (createdAt.present) {
+      map['created_at'] = Variable<int>(createdAt.value);
+    }
+    if (updatedAt.present) {
+      map['updated_at'] = Variable<int>(updatedAt.value);
+    }
+    if (deletedAt.present) {
+      map['deleted_at'] = Variable<int>(deletedAt.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('BackupOperationsCompanion(')
+          ..write('id: $id, ')
+          ..write('profileId: $profileId, ')
+          ..write('operationType: $operationType, ')
+          ..write('mode: $mode, ')
+          ..write('status: $status, ')
+          ..write('sourceLocation: $sourceLocation, ')
+          ..write('archiveRelativePath: $archiveRelativePath, ')
+          ..write('manifestHash: $manifestHash, ')
+          ..write('schemaVersion: $schemaVersion, ')
+          ..write('appVersion: $appVersion, ')
+          ..write('exportedAt: $exportedAt, ')
+          ..write('startedAt: $startedAt, ')
+          ..write('completedAt: $completedAt, ')
+          ..write('summaryJson: $summaryJson, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('deletedAt: $deletedAt, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $ImportConflictsTable extends ImportConflicts
+    with TableInfo<$ImportConflictsTable, ImportConflict> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $ImportConflictsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    clientDefault: newUuidV4,
+  );
+  static const VerificationMeta _operationIdMeta = const VerificationMeta(
+    'operationId',
+  );
+  @override
+  late final GeneratedColumn<String> operationId = GeneratedColumn<String>(
+    'operation_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'REFERENCES backup_operations (id) ON DELETE CASCADE',
+    ),
+  );
+  static const VerificationMeta _entityTypeMeta = const VerificationMeta(
+    'entityType',
+  );
+  @override
+  late final GeneratedColumn<String> entityType = GeneratedColumn<String>(
+    'entity_type',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _entityIdMeta = const VerificationMeta(
+    'entityId',
+  );
+  @override
+  late final GeneratedColumn<String> entityId = GeneratedColumn<String>(
+    'entity_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _candidateSourceMeta = const VerificationMeta(
+    'candidateSource',
+  );
+  @override
+  late final GeneratedColumn<String> candidateSource = GeneratedColumn<String>(
+    'candidate_source',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _candidatePayloadJsonMeta =
+      const VerificationMeta('candidatePayloadJson');
+  @override
+  late final GeneratedColumn<String> candidatePayloadJson =
+      GeneratedColumn<String>(
+        'candidate_payload_json',
+        aliasedName,
+        false,
+        type: DriftSqlType.string,
+        requiredDuringInsert: true,
+      );
+  static const VerificationMeta _liveRecordUpdatedAtMeta =
+      const VerificationMeta('liveRecordUpdatedAt');
+  @override
+  late final GeneratedColumn<int> liveRecordUpdatedAt = GeneratedColumn<int>(
+    'live_record_updated_at',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _tombstoneDeletedAtMeta =
+      const VerificationMeta('tombstoneDeletedAt');
+  @override
+  late final GeneratedColumn<int> tombstoneDeletedAt = GeneratedColumn<int>(
+    'tombstone_deleted_at',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _payloadHashMeta = const VerificationMeta(
+    'payloadHash',
+  );
+  @override
+  late final GeneratedColumn<String> payloadHash = GeneratedColumn<String>(
+    'payload_hash',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _localResolutionStatusMeta =
+      const VerificationMeta('localResolutionStatus');
+  @override
+  late final GeneratedColumn<String> localResolutionStatus =
+      GeneratedColumn<String>(
+        'local_resolution_status',
+        aliasedName,
+        false,
+        type: DriftSqlType.string,
+        requiredDuringInsert: true,
+      );
+  static const VerificationMeta _reviewedAtMeta = const VerificationMeta(
+    'reviewedAt',
+  );
+  @override
+  late final GeneratedColumn<int> reviewedAt = GeneratedColumn<int>(
+    'reviewed_at',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _createdAtMeta = const VerificationMeta(
+    'createdAt',
+  );
+  @override
+  late final GeneratedColumn<int> createdAt = GeneratedColumn<int>(
+    'created_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _updatedAtMeta = const VerificationMeta(
+    'updatedAt',
+  );
+  @override
+  late final GeneratedColumn<int> updatedAt = GeneratedColumn<int>(
+    'updated_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _deletedAtMeta = const VerificationMeta(
+    'deletedAt',
+  );
+  @override
+  late final GeneratedColumn<int> deletedAt = GeneratedColumn<int>(
+    'deleted_at',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    operationId,
+    entityType,
+    entityId,
+    candidateSource,
+    candidatePayloadJson,
+    liveRecordUpdatedAt,
+    tombstoneDeletedAt,
+    payloadHash,
+    localResolutionStatus,
+    reviewedAt,
+    createdAt,
+    updatedAt,
+    deletedAt,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'import_conflicts';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<ImportConflict> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    }
+    if (data.containsKey('operation_id')) {
+      context.handle(
+        _operationIdMeta,
+        operationId.isAcceptableOrUnknown(
+          data['operation_id']!,
+          _operationIdMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_operationIdMeta);
+    }
+    if (data.containsKey('entity_type')) {
+      context.handle(
+        _entityTypeMeta,
+        entityType.isAcceptableOrUnknown(data['entity_type']!, _entityTypeMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_entityTypeMeta);
+    }
+    if (data.containsKey('entity_id')) {
+      context.handle(
+        _entityIdMeta,
+        entityId.isAcceptableOrUnknown(data['entity_id']!, _entityIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_entityIdMeta);
+    }
+    if (data.containsKey('candidate_source')) {
+      context.handle(
+        _candidateSourceMeta,
+        candidateSource.isAcceptableOrUnknown(
+          data['candidate_source']!,
+          _candidateSourceMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_candidateSourceMeta);
+    }
+    if (data.containsKey('candidate_payload_json')) {
+      context.handle(
+        _candidatePayloadJsonMeta,
+        candidatePayloadJson.isAcceptableOrUnknown(
+          data['candidate_payload_json']!,
+          _candidatePayloadJsonMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_candidatePayloadJsonMeta);
+    }
+    if (data.containsKey('live_record_updated_at')) {
+      context.handle(
+        _liveRecordUpdatedAtMeta,
+        liveRecordUpdatedAt.isAcceptableOrUnknown(
+          data['live_record_updated_at']!,
+          _liveRecordUpdatedAtMeta,
+        ),
+      );
+    }
+    if (data.containsKey('tombstone_deleted_at')) {
+      context.handle(
+        _tombstoneDeletedAtMeta,
+        tombstoneDeletedAt.isAcceptableOrUnknown(
+          data['tombstone_deleted_at']!,
+          _tombstoneDeletedAtMeta,
+        ),
+      );
+    }
+    if (data.containsKey('payload_hash')) {
+      context.handle(
+        _payloadHashMeta,
+        payloadHash.isAcceptableOrUnknown(
+          data['payload_hash']!,
+          _payloadHashMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_payloadHashMeta);
+    }
+    if (data.containsKey('local_resolution_status')) {
+      context.handle(
+        _localResolutionStatusMeta,
+        localResolutionStatus.isAcceptableOrUnknown(
+          data['local_resolution_status']!,
+          _localResolutionStatusMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_localResolutionStatusMeta);
+    }
+    if (data.containsKey('reviewed_at')) {
+      context.handle(
+        _reviewedAtMeta,
+        reviewedAt.isAcceptableOrUnknown(data['reviewed_at']!, _reviewedAtMeta),
+      );
+    }
+    if (data.containsKey('created_at')) {
+      context.handle(
+        _createdAtMeta,
+        createdAt.isAcceptableOrUnknown(data['created_at']!, _createdAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_createdAtMeta);
+    }
+    if (data.containsKey('updated_at')) {
+      context.handle(
+        _updatedAtMeta,
+        updatedAt.isAcceptableOrUnknown(data['updated_at']!, _updatedAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_updatedAtMeta);
+    }
+    if (data.containsKey('deleted_at')) {
+      context.handle(
+        _deletedAtMeta,
+        deletedAt.isAcceptableOrUnknown(data['deleted_at']!, _deletedAtMeta),
+      );
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  ImportConflict map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return ImportConflict(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}id'],
+      )!,
+      operationId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}operation_id'],
+      )!,
+      entityType: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}entity_type'],
+      )!,
+      entityId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}entity_id'],
+      )!,
+      candidateSource: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}candidate_source'],
+      )!,
+      candidatePayloadJson: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}candidate_payload_json'],
+      )!,
+      liveRecordUpdatedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}live_record_updated_at'],
+      ),
+      tombstoneDeletedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}tombstone_deleted_at'],
+      ),
+      payloadHash: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}payload_hash'],
+      )!,
+      localResolutionStatus: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}local_resolution_status'],
+      )!,
+      reviewedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}reviewed_at'],
+      ),
+      createdAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}created_at'],
+      )!,
+      updatedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}updated_at'],
+      )!,
+      deletedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}deleted_at'],
+      ),
+    );
+  }
+
+  @override
+  $ImportConflictsTable createAlias(String alias) {
+    return $ImportConflictsTable(attachedDatabase, alias);
+  }
+}
+
+class ImportConflict extends DataClass implements Insertable<ImportConflict> {
+  final String id;
+  final String operationId;
+  final String entityType;
+  final String entityId;
+  final String candidateSource;
+  final String candidatePayloadJson;
+  final int? liveRecordUpdatedAt;
+  final int? tombstoneDeletedAt;
+  final String payloadHash;
+  final String localResolutionStatus;
+  final int? reviewedAt;
+  final int createdAt;
+  final int updatedAt;
+  final int? deletedAt;
+  const ImportConflict({
+    required this.id,
+    required this.operationId,
+    required this.entityType,
+    required this.entityId,
+    required this.candidateSource,
+    required this.candidatePayloadJson,
+    this.liveRecordUpdatedAt,
+    this.tombstoneDeletedAt,
+    required this.payloadHash,
+    required this.localResolutionStatus,
+    this.reviewedAt,
+    required this.createdAt,
+    required this.updatedAt,
+    this.deletedAt,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    map['operation_id'] = Variable<String>(operationId);
+    map['entity_type'] = Variable<String>(entityType);
+    map['entity_id'] = Variable<String>(entityId);
+    map['candidate_source'] = Variable<String>(candidateSource);
+    map['candidate_payload_json'] = Variable<String>(candidatePayloadJson);
+    if (!nullToAbsent || liveRecordUpdatedAt != null) {
+      map['live_record_updated_at'] = Variable<int>(liveRecordUpdatedAt);
+    }
+    if (!nullToAbsent || tombstoneDeletedAt != null) {
+      map['tombstone_deleted_at'] = Variable<int>(tombstoneDeletedAt);
+    }
+    map['payload_hash'] = Variable<String>(payloadHash);
+    map['local_resolution_status'] = Variable<String>(localResolutionStatus);
+    if (!nullToAbsent || reviewedAt != null) {
+      map['reviewed_at'] = Variable<int>(reviewedAt);
+    }
+    map['created_at'] = Variable<int>(createdAt);
+    map['updated_at'] = Variable<int>(updatedAt);
+    if (!nullToAbsent || deletedAt != null) {
+      map['deleted_at'] = Variable<int>(deletedAt);
+    }
+    return map;
+  }
+
+  ImportConflictsCompanion toCompanion(bool nullToAbsent) {
+    return ImportConflictsCompanion(
+      id: Value(id),
+      operationId: Value(operationId),
+      entityType: Value(entityType),
+      entityId: Value(entityId),
+      candidateSource: Value(candidateSource),
+      candidatePayloadJson: Value(candidatePayloadJson),
+      liveRecordUpdatedAt: liveRecordUpdatedAt == null && nullToAbsent
+          ? const Value.absent()
+          : Value(liveRecordUpdatedAt),
+      tombstoneDeletedAt: tombstoneDeletedAt == null && nullToAbsent
+          ? const Value.absent()
+          : Value(tombstoneDeletedAt),
+      payloadHash: Value(payloadHash),
+      localResolutionStatus: Value(localResolutionStatus),
+      reviewedAt: reviewedAt == null && nullToAbsent
+          ? const Value.absent()
+          : Value(reviewedAt),
+      createdAt: Value(createdAt),
+      updatedAt: Value(updatedAt),
+      deletedAt: deletedAt == null && nullToAbsent
+          ? const Value.absent()
+          : Value(deletedAt),
+    );
+  }
+
+  factory ImportConflict.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return ImportConflict(
+      id: serializer.fromJson<String>(json['id']),
+      operationId: serializer.fromJson<String>(json['operationId']),
+      entityType: serializer.fromJson<String>(json['entityType']),
+      entityId: serializer.fromJson<String>(json['entityId']),
+      candidateSource: serializer.fromJson<String>(json['candidateSource']),
+      candidatePayloadJson: serializer.fromJson<String>(
+        json['candidatePayloadJson'],
+      ),
+      liveRecordUpdatedAt: serializer.fromJson<int?>(
+        json['liveRecordUpdatedAt'],
+      ),
+      tombstoneDeletedAt: serializer.fromJson<int?>(json['tombstoneDeletedAt']),
+      payloadHash: serializer.fromJson<String>(json['payloadHash']),
+      localResolutionStatus: serializer.fromJson<String>(
+        json['localResolutionStatus'],
+      ),
+      reviewedAt: serializer.fromJson<int?>(json['reviewedAt']),
+      createdAt: serializer.fromJson<int>(json['createdAt']),
+      updatedAt: serializer.fromJson<int>(json['updatedAt']),
+      deletedAt: serializer.fromJson<int?>(json['deletedAt']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'operationId': serializer.toJson<String>(operationId),
+      'entityType': serializer.toJson<String>(entityType),
+      'entityId': serializer.toJson<String>(entityId),
+      'candidateSource': serializer.toJson<String>(candidateSource),
+      'candidatePayloadJson': serializer.toJson<String>(candidatePayloadJson),
+      'liveRecordUpdatedAt': serializer.toJson<int?>(liveRecordUpdatedAt),
+      'tombstoneDeletedAt': serializer.toJson<int?>(tombstoneDeletedAt),
+      'payloadHash': serializer.toJson<String>(payloadHash),
+      'localResolutionStatus': serializer.toJson<String>(localResolutionStatus),
+      'reviewedAt': serializer.toJson<int?>(reviewedAt),
+      'createdAt': serializer.toJson<int>(createdAt),
+      'updatedAt': serializer.toJson<int>(updatedAt),
+      'deletedAt': serializer.toJson<int?>(deletedAt),
+    };
+  }
+
+  ImportConflict copyWith({
+    String? id,
+    String? operationId,
+    String? entityType,
+    String? entityId,
+    String? candidateSource,
+    String? candidatePayloadJson,
+    Value<int?> liveRecordUpdatedAt = const Value.absent(),
+    Value<int?> tombstoneDeletedAt = const Value.absent(),
+    String? payloadHash,
+    String? localResolutionStatus,
+    Value<int?> reviewedAt = const Value.absent(),
+    int? createdAt,
+    int? updatedAt,
+    Value<int?> deletedAt = const Value.absent(),
+  }) => ImportConflict(
+    id: id ?? this.id,
+    operationId: operationId ?? this.operationId,
+    entityType: entityType ?? this.entityType,
+    entityId: entityId ?? this.entityId,
+    candidateSource: candidateSource ?? this.candidateSource,
+    candidatePayloadJson: candidatePayloadJson ?? this.candidatePayloadJson,
+    liveRecordUpdatedAt: liveRecordUpdatedAt.present
+        ? liveRecordUpdatedAt.value
+        : this.liveRecordUpdatedAt,
+    tombstoneDeletedAt: tombstoneDeletedAt.present
+        ? tombstoneDeletedAt.value
+        : this.tombstoneDeletedAt,
+    payloadHash: payloadHash ?? this.payloadHash,
+    localResolutionStatus: localResolutionStatus ?? this.localResolutionStatus,
+    reviewedAt: reviewedAt.present ? reviewedAt.value : this.reviewedAt,
+    createdAt: createdAt ?? this.createdAt,
+    updatedAt: updatedAt ?? this.updatedAt,
+    deletedAt: deletedAt.present ? deletedAt.value : this.deletedAt,
+  );
+  ImportConflict copyWithCompanion(ImportConflictsCompanion data) {
+    return ImportConflict(
+      id: data.id.present ? data.id.value : this.id,
+      operationId: data.operationId.present
+          ? data.operationId.value
+          : this.operationId,
+      entityType: data.entityType.present
+          ? data.entityType.value
+          : this.entityType,
+      entityId: data.entityId.present ? data.entityId.value : this.entityId,
+      candidateSource: data.candidateSource.present
+          ? data.candidateSource.value
+          : this.candidateSource,
+      candidatePayloadJson: data.candidatePayloadJson.present
+          ? data.candidatePayloadJson.value
+          : this.candidatePayloadJson,
+      liveRecordUpdatedAt: data.liveRecordUpdatedAt.present
+          ? data.liveRecordUpdatedAt.value
+          : this.liveRecordUpdatedAt,
+      tombstoneDeletedAt: data.tombstoneDeletedAt.present
+          ? data.tombstoneDeletedAt.value
+          : this.tombstoneDeletedAt,
+      payloadHash: data.payloadHash.present
+          ? data.payloadHash.value
+          : this.payloadHash,
+      localResolutionStatus: data.localResolutionStatus.present
+          ? data.localResolutionStatus.value
+          : this.localResolutionStatus,
+      reviewedAt: data.reviewedAt.present
+          ? data.reviewedAt.value
+          : this.reviewedAt,
+      createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
+      updatedAt: data.updatedAt.present ? data.updatedAt.value : this.updatedAt,
+      deletedAt: data.deletedAt.present ? data.deletedAt.value : this.deletedAt,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('ImportConflict(')
+          ..write('id: $id, ')
+          ..write('operationId: $operationId, ')
+          ..write('entityType: $entityType, ')
+          ..write('entityId: $entityId, ')
+          ..write('candidateSource: $candidateSource, ')
+          ..write('candidatePayloadJson: $candidatePayloadJson, ')
+          ..write('liveRecordUpdatedAt: $liveRecordUpdatedAt, ')
+          ..write('tombstoneDeletedAt: $tombstoneDeletedAt, ')
+          ..write('payloadHash: $payloadHash, ')
+          ..write('localResolutionStatus: $localResolutionStatus, ')
+          ..write('reviewedAt: $reviewedAt, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('deletedAt: $deletedAt')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    id,
+    operationId,
+    entityType,
+    entityId,
+    candidateSource,
+    candidatePayloadJson,
+    liveRecordUpdatedAt,
+    tombstoneDeletedAt,
+    payloadHash,
+    localResolutionStatus,
+    reviewedAt,
+    createdAt,
+    updatedAt,
+    deletedAt,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is ImportConflict &&
+          other.id == this.id &&
+          other.operationId == this.operationId &&
+          other.entityType == this.entityType &&
+          other.entityId == this.entityId &&
+          other.candidateSource == this.candidateSource &&
+          other.candidatePayloadJson == this.candidatePayloadJson &&
+          other.liveRecordUpdatedAt == this.liveRecordUpdatedAt &&
+          other.tombstoneDeletedAt == this.tombstoneDeletedAt &&
+          other.payloadHash == this.payloadHash &&
+          other.localResolutionStatus == this.localResolutionStatus &&
+          other.reviewedAt == this.reviewedAt &&
+          other.createdAt == this.createdAt &&
+          other.updatedAt == this.updatedAt &&
+          other.deletedAt == this.deletedAt);
+}
+
+class ImportConflictsCompanion extends UpdateCompanion<ImportConflict> {
+  final Value<String> id;
+  final Value<String> operationId;
+  final Value<String> entityType;
+  final Value<String> entityId;
+  final Value<String> candidateSource;
+  final Value<String> candidatePayloadJson;
+  final Value<int?> liveRecordUpdatedAt;
+  final Value<int?> tombstoneDeletedAt;
+  final Value<String> payloadHash;
+  final Value<String> localResolutionStatus;
+  final Value<int?> reviewedAt;
+  final Value<int> createdAt;
+  final Value<int> updatedAt;
+  final Value<int?> deletedAt;
+  final Value<int> rowid;
+  const ImportConflictsCompanion({
+    this.id = const Value.absent(),
+    this.operationId = const Value.absent(),
+    this.entityType = const Value.absent(),
+    this.entityId = const Value.absent(),
+    this.candidateSource = const Value.absent(),
+    this.candidatePayloadJson = const Value.absent(),
+    this.liveRecordUpdatedAt = const Value.absent(),
+    this.tombstoneDeletedAt = const Value.absent(),
+    this.payloadHash = const Value.absent(),
+    this.localResolutionStatus = const Value.absent(),
+    this.reviewedAt = const Value.absent(),
+    this.createdAt = const Value.absent(),
+    this.updatedAt = const Value.absent(),
+    this.deletedAt = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  ImportConflictsCompanion.insert({
+    this.id = const Value.absent(),
+    required String operationId,
+    required String entityType,
+    required String entityId,
+    required String candidateSource,
+    required String candidatePayloadJson,
+    this.liveRecordUpdatedAt = const Value.absent(),
+    this.tombstoneDeletedAt = const Value.absent(),
+    required String payloadHash,
+    required String localResolutionStatus,
+    this.reviewedAt = const Value.absent(),
+    required int createdAt,
+    required int updatedAt,
+    this.deletedAt = const Value.absent(),
+    this.rowid = const Value.absent(),
+  }) : operationId = Value(operationId),
+       entityType = Value(entityType),
+       entityId = Value(entityId),
+       candidateSource = Value(candidateSource),
+       candidatePayloadJson = Value(candidatePayloadJson),
+       payloadHash = Value(payloadHash),
+       localResolutionStatus = Value(localResolutionStatus),
+       createdAt = Value(createdAt),
+       updatedAt = Value(updatedAt);
+  static Insertable<ImportConflict> custom({
+    Expression<String>? id,
+    Expression<String>? operationId,
+    Expression<String>? entityType,
+    Expression<String>? entityId,
+    Expression<String>? candidateSource,
+    Expression<String>? candidatePayloadJson,
+    Expression<int>? liveRecordUpdatedAt,
+    Expression<int>? tombstoneDeletedAt,
+    Expression<String>? payloadHash,
+    Expression<String>? localResolutionStatus,
+    Expression<int>? reviewedAt,
+    Expression<int>? createdAt,
+    Expression<int>? updatedAt,
+    Expression<int>? deletedAt,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (operationId != null) 'operation_id': operationId,
+      if (entityType != null) 'entity_type': entityType,
+      if (entityId != null) 'entity_id': entityId,
+      if (candidateSource != null) 'candidate_source': candidateSource,
+      if (candidatePayloadJson != null)
+        'candidate_payload_json': candidatePayloadJson,
+      if (liveRecordUpdatedAt != null)
+        'live_record_updated_at': liveRecordUpdatedAt,
+      if (tombstoneDeletedAt != null)
+        'tombstone_deleted_at': tombstoneDeletedAt,
+      if (payloadHash != null) 'payload_hash': payloadHash,
+      if (localResolutionStatus != null)
+        'local_resolution_status': localResolutionStatus,
+      if (reviewedAt != null) 'reviewed_at': reviewedAt,
+      if (createdAt != null) 'created_at': createdAt,
+      if (updatedAt != null) 'updated_at': updatedAt,
+      if (deletedAt != null) 'deleted_at': deletedAt,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  ImportConflictsCompanion copyWith({
+    Value<String>? id,
+    Value<String>? operationId,
+    Value<String>? entityType,
+    Value<String>? entityId,
+    Value<String>? candidateSource,
+    Value<String>? candidatePayloadJson,
+    Value<int?>? liveRecordUpdatedAt,
+    Value<int?>? tombstoneDeletedAt,
+    Value<String>? payloadHash,
+    Value<String>? localResolutionStatus,
+    Value<int?>? reviewedAt,
+    Value<int>? createdAt,
+    Value<int>? updatedAt,
+    Value<int?>? deletedAt,
+    Value<int>? rowid,
+  }) {
+    return ImportConflictsCompanion(
+      id: id ?? this.id,
+      operationId: operationId ?? this.operationId,
+      entityType: entityType ?? this.entityType,
+      entityId: entityId ?? this.entityId,
+      candidateSource: candidateSource ?? this.candidateSource,
+      candidatePayloadJson: candidatePayloadJson ?? this.candidatePayloadJson,
+      liveRecordUpdatedAt: liveRecordUpdatedAt ?? this.liveRecordUpdatedAt,
+      tombstoneDeletedAt: tombstoneDeletedAt ?? this.tombstoneDeletedAt,
+      payloadHash: payloadHash ?? this.payloadHash,
+      localResolutionStatus:
+          localResolutionStatus ?? this.localResolutionStatus,
+      reviewedAt: reviewedAt ?? this.reviewedAt,
+      createdAt: createdAt ?? this.createdAt,
+      updatedAt: updatedAt ?? this.updatedAt,
+      deletedAt: deletedAt ?? this.deletedAt,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (operationId.present) {
+      map['operation_id'] = Variable<String>(operationId.value);
+    }
+    if (entityType.present) {
+      map['entity_type'] = Variable<String>(entityType.value);
+    }
+    if (entityId.present) {
+      map['entity_id'] = Variable<String>(entityId.value);
+    }
+    if (candidateSource.present) {
+      map['candidate_source'] = Variable<String>(candidateSource.value);
+    }
+    if (candidatePayloadJson.present) {
+      map['candidate_payload_json'] = Variable<String>(
+        candidatePayloadJson.value,
+      );
+    }
+    if (liveRecordUpdatedAt.present) {
+      map['live_record_updated_at'] = Variable<int>(liveRecordUpdatedAt.value);
+    }
+    if (tombstoneDeletedAt.present) {
+      map['tombstone_deleted_at'] = Variable<int>(tombstoneDeletedAt.value);
+    }
+    if (payloadHash.present) {
+      map['payload_hash'] = Variable<String>(payloadHash.value);
+    }
+    if (localResolutionStatus.present) {
+      map['local_resolution_status'] = Variable<String>(
+        localResolutionStatus.value,
+      );
+    }
+    if (reviewedAt.present) {
+      map['reviewed_at'] = Variable<int>(reviewedAt.value);
+    }
+    if (createdAt.present) {
+      map['created_at'] = Variable<int>(createdAt.value);
+    }
+    if (updatedAt.present) {
+      map['updated_at'] = Variable<int>(updatedAt.value);
+    }
+    if (deletedAt.present) {
+      map['deleted_at'] = Variable<int>(deletedAt.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('ImportConflictsCompanion(')
+          ..write('id: $id, ')
+          ..write('operationId: $operationId, ')
+          ..write('entityType: $entityType, ')
+          ..write('entityId: $entityId, ')
+          ..write('candidateSource: $candidateSource, ')
+          ..write('candidatePayloadJson: $candidatePayloadJson, ')
+          ..write('liveRecordUpdatedAt: $liveRecordUpdatedAt, ')
+          ..write('tombstoneDeletedAt: $tombstoneDeletedAt, ')
+          ..write('payloadHash: $payloadHash, ')
+          ..write('localResolutionStatus: $localResolutionStatus, ')
+          ..write('reviewedAt: $reviewedAt, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('deletedAt: $deletedAt, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $RecoverySnapshotsTable extends RecoverySnapshots
+    with TableInfo<$RecoverySnapshotsTable, RecoverySnapshot> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $RecoverySnapshotsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    clientDefault: newUuidV4,
+  );
+  static const VerificationMeta _operationIdMeta = const VerificationMeta(
+    'operationId',
+  );
+  @override
+  late final GeneratedColumn<String> operationId = GeneratedColumn<String>(
+    'operation_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'REFERENCES backup_operations (id) ON DELETE CASCADE',
+    ),
+  );
+  static const VerificationMeta _databaseRelativePathMeta =
+      const VerificationMeta('databaseRelativePath');
+  @override
+  late final GeneratedColumn<String> databaseRelativePath =
+      GeneratedColumn<String>(
+        'database_relative_path',
+        aliasedName,
+        false,
+        type: DriftSqlType.string,
+        requiredDuringInsert: true,
+      );
+  static const VerificationMeta _mediaManifestHashMeta = const VerificationMeta(
+    'mediaManifestHash',
+  );
+  @override
+  late final GeneratedColumn<String> mediaManifestHash =
+      GeneratedColumn<String>(
+        'media_manifest_hash',
+        aliasedName,
+        true,
+        type: DriftSqlType.string,
+        requiredDuringInsert: false,
+      );
+  static const VerificationMeta _verifiedMeta = const VerificationMeta(
+    'verified',
+  );
+  @override
+  late final GeneratedColumn<int> verified = GeneratedColumn<int>(
+    'verified',
+    aliasedName,
+    false,
+    check: () => const CustomExpression<bool>('verified IN (0,1)'),
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _createdAtMeta = const VerificationMeta(
+    'createdAt',
+  );
+  @override
+  late final GeneratedColumn<int> createdAt = GeneratedColumn<int>(
+    'created_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _updatedAtMeta = const VerificationMeta(
+    'updatedAt',
+  );
+  @override
+  late final GeneratedColumn<int> updatedAt = GeneratedColumn<int>(
+    'updated_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _deletedAtMeta = const VerificationMeta(
+    'deletedAt',
+  );
+  @override
+  late final GeneratedColumn<int> deletedAt = GeneratedColumn<int>(
+    'deleted_at',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    operationId,
+    databaseRelativePath,
+    mediaManifestHash,
+    verified,
+    createdAt,
+    updatedAt,
+    deletedAt,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'recovery_snapshots';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<RecoverySnapshot> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    }
+    if (data.containsKey('operation_id')) {
+      context.handle(
+        _operationIdMeta,
+        operationId.isAcceptableOrUnknown(
+          data['operation_id']!,
+          _operationIdMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_operationIdMeta);
+    }
+    if (data.containsKey('database_relative_path')) {
+      context.handle(
+        _databaseRelativePathMeta,
+        databaseRelativePath.isAcceptableOrUnknown(
+          data['database_relative_path']!,
+          _databaseRelativePathMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_databaseRelativePathMeta);
+    }
+    if (data.containsKey('media_manifest_hash')) {
+      context.handle(
+        _mediaManifestHashMeta,
+        mediaManifestHash.isAcceptableOrUnknown(
+          data['media_manifest_hash']!,
+          _mediaManifestHashMeta,
+        ),
+      );
+    }
+    if (data.containsKey('verified')) {
+      context.handle(
+        _verifiedMeta,
+        verified.isAcceptableOrUnknown(data['verified']!, _verifiedMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_verifiedMeta);
+    }
+    if (data.containsKey('created_at')) {
+      context.handle(
+        _createdAtMeta,
+        createdAt.isAcceptableOrUnknown(data['created_at']!, _createdAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_createdAtMeta);
+    }
+    if (data.containsKey('updated_at')) {
+      context.handle(
+        _updatedAtMeta,
+        updatedAt.isAcceptableOrUnknown(data['updated_at']!, _updatedAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_updatedAtMeta);
+    }
+    if (data.containsKey('deleted_at')) {
+      context.handle(
+        _deletedAtMeta,
+        deletedAt.isAcceptableOrUnknown(data['deleted_at']!, _deletedAtMeta),
+      );
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  RecoverySnapshot map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return RecoverySnapshot(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}id'],
+      )!,
+      operationId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}operation_id'],
+      )!,
+      databaseRelativePath: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}database_relative_path'],
+      )!,
+      mediaManifestHash: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}media_manifest_hash'],
+      ),
+      verified: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}verified'],
+      )!,
+      createdAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}created_at'],
+      )!,
+      updatedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}updated_at'],
+      )!,
+      deletedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}deleted_at'],
+      ),
+    );
+  }
+
+  @override
+  $RecoverySnapshotsTable createAlias(String alias) {
+    return $RecoverySnapshotsTable(attachedDatabase, alias);
+  }
+}
+
+class RecoverySnapshot extends DataClass
+    implements Insertable<RecoverySnapshot> {
+  final String id;
+  final String operationId;
+  final String databaseRelativePath;
+  final String? mediaManifestHash;
+  final int verified;
+  final int createdAt;
+  final int updatedAt;
+  final int? deletedAt;
+  const RecoverySnapshot({
+    required this.id,
+    required this.operationId,
+    required this.databaseRelativePath,
+    this.mediaManifestHash,
+    required this.verified,
+    required this.createdAt,
+    required this.updatedAt,
+    this.deletedAt,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    map['operation_id'] = Variable<String>(operationId);
+    map['database_relative_path'] = Variable<String>(databaseRelativePath);
+    if (!nullToAbsent || mediaManifestHash != null) {
+      map['media_manifest_hash'] = Variable<String>(mediaManifestHash);
+    }
+    map['verified'] = Variable<int>(verified);
+    map['created_at'] = Variable<int>(createdAt);
+    map['updated_at'] = Variable<int>(updatedAt);
+    if (!nullToAbsent || deletedAt != null) {
+      map['deleted_at'] = Variable<int>(deletedAt);
+    }
+    return map;
+  }
+
+  RecoverySnapshotsCompanion toCompanion(bool nullToAbsent) {
+    return RecoverySnapshotsCompanion(
+      id: Value(id),
+      operationId: Value(operationId),
+      databaseRelativePath: Value(databaseRelativePath),
+      mediaManifestHash: mediaManifestHash == null && nullToAbsent
+          ? const Value.absent()
+          : Value(mediaManifestHash),
+      verified: Value(verified),
+      createdAt: Value(createdAt),
+      updatedAt: Value(updatedAt),
+      deletedAt: deletedAt == null && nullToAbsent
+          ? const Value.absent()
+          : Value(deletedAt),
+    );
+  }
+
+  factory RecoverySnapshot.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return RecoverySnapshot(
+      id: serializer.fromJson<String>(json['id']),
+      operationId: serializer.fromJson<String>(json['operationId']),
+      databaseRelativePath: serializer.fromJson<String>(
+        json['databaseRelativePath'],
+      ),
+      mediaManifestHash: serializer.fromJson<String?>(
+        json['mediaManifestHash'],
+      ),
+      verified: serializer.fromJson<int>(json['verified']),
+      createdAt: serializer.fromJson<int>(json['createdAt']),
+      updatedAt: serializer.fromJson<int>(json['updatedAt']),
+      deletedAt: serializer.fromJson<int?>(json['deletedAt']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'operationId': serializer.toJson<String>(operationId),
+      'databaseRelativePath': serializer.toJson<String>(databaseRelativePath),
+      'mediaManifestHash': serializer.toJson<String?>(mediaManifestHash),
+      'verified': serializer.toJson<int>(verified),
+      'createdAt': serializer.toJson<int>(createdAt),
+      'updatedAt': serializer.toJson<int>(updatedAt),
+      'deletedAt': serializer.toJson<int?>(deletedAt),
+    };
+  }
+
+  RecoverySnapshot copyWith({
+    String? id,
+    String? operationId,
+    String? databaseRelativePath,
+    Value<String?> mediaManifestHash = const Value.absent(),
+    int? verified,
+    int? createdAt,
+    int? updatedAt,
+    Value<int?> deletedAt = const Value.absent(),
+  }) => RecoverySnapshot(
+    id: id ?? this.id,
+    operationId: operationId ?? this.operationId,
+    databaseRelativePath: databaseRelativePath ?? this.databaseRelativePath,
+    mediaManifestHash: mediaManifestHash.present
+        ? mediaManifestHash.value
+        : this.mediaManifestHash,
+    verified: verified ?? this.verified,
+    createdAt: createdAt ?? this.createdAt,
+    updatedAt: updatedAt ?? this.updatedAt,
+    deletedAt: deletedAt.present ? deletedAt.value : this.deletedAt,
+  );
+  RecoverySnapshot copyWithCompanion(RecoverySnapshotsCompanion data) {
+    return RecoverySnapshot(
+      id: data.id.present ? data.id.value : this.id,
+      operationId: data.operationId.present
+          ? data.operationId.value
+          : this.operationId,
+      databaseRelativePath: data.databaseRelativePath.present
+          ? data.databaseRelativePath.value
+          : this.databaseRelativePath,
+      mediaManifestHash: data.mediaManifestHash.present
+          ? data.mediaManifestHash.value
+          : this.mediaManifestHash,
+      verified: data.verified.present ? data.verified.value : this.verified,
+      createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
+      updatedAt: data.updatedAt.present ? data.updatedAt.value : this.updatedAt,
+      deletedAt: data.deletedAt.present ? data.deletedAt.value : this.deletedAt,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('RecoverySnapshot(')
+          ..write('id: $id, ')
+          ..write('operationId: $operationId, ')
+          ..write('databaseRelativePath: $databaseRelativePath, ')
+          ..write('mediaManifestHash: $mediaManifestHash, ')
+          ..write('verified: $verified, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('deletedAt: $deletedAt')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    id,
+    operationId,
+    databaseRelativePath,
+    mediaManifestHash,
+    verified,
+    createdAt,
+    updatedAt,
+    deletedAt,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is RecoverySnapshot &&
+          other.id == this.id &&
+          other.operationId == this.operationId &&
+          other.databaseRelativePath == this.databaseRelativePath &&
+          other.mediaManifestHash == this.mediaManifestHash &&
+          other.verified == this.verified &&
+          other.createdAt == this.createdAt &&
+          other.updatedAt == this.updatedAt &&
+          other.deletedAt == this.deletedAt);
+}
+
+class RecoverySnapshotsCompanion extends UpdateCompanion<RecoverySnapshot> {
+  final Value<String> id;
+  final Value<String> operationId;
+  final Value<String> databaseRelativePath;
+  final Value<String?> mediaManifestHash;
+  final Value<int> verified;
+  final Value<int> createdAt;
+  final Value<int> updatedAt;
+  final Value<int?> deletedAt;
+  final Value<int> rowid;
+  const RecoverySnapshotsCompanion({
+    this.id = const Value.absent(),
+    this.operationId = const Value.absent(),
+    this.databaseRelativePath = const Value.absent(),
+    this.mediaManifestHash = const Value.absent(),
+    this.verified = const Value.absent(),
+    this.createdAt = const Value.absent(),
+    this.updatedAt = const Value.absent(),
+    this.deletedAt = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  RecoverySnapshotsCompanion.insert({
+    this.id = const Value.absent(),
+    required String operationId,
+    required String databaseRelativePath,
+    this.mediaManifestHash = const Value.absent(),
+    required int verified,
+    required int createdAt,
+    required int updatedAt,
+    this.deletedAt = const Value.absent(),
+    this.rowid = const Value.absent(),
+  }) : operationId = Value(operationId),
+       databaseRelativePath = Value(databaseRelativePath),
+       verified = Value(verified),
+       createdAt = Value(createdAt),
+       updatedAt = Value(updatedAt);
+  static Insertable<RecoverySnapshot> custom({
+    Expression<String>? id,
+    Expression<String>? operationId,
+    Expression<String>? databaseRelativePath,
+    Expression<String>? mediaManifestHash,
+    Expression<int>? verified,
+    Expression<int>? createdAt,
+    Expression<int>? updatedAt,
+    Expression<int>? deletedAt,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (operationId != null) 'operation_id': operationId,
+      if (databaseRelativePath != null)
+        'database_relative_path': databaseRelativePath,
+      if (mediaManifestHash != null) 'media_manifest_hash': mediaManifestHash,
+      if (verified != null) 'verified': verified,
+      if (createdAt != null) 'created_at': createdAt,
+      if (updatedAt != null) 'updated_at': updatedAt,
+      if (deletedAt != null) 'deleted_at': deletedAt,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  RecoverySnapshotsCompanion copyWith({
+    Value<String>? id,
+    Value<String>? operationId,
+    Value<String>? databaseRelativePath,
+    Value<String?>? mediaManifestHash,
+    Value<int>? verified,
+    Value<int>? createdAt,
+    Value<int>? updatedAt,
+    Value<int?>? deletedAt,
+    Value<int>? rowid,
+  }) {
+    return RecoverySnapshotsCompanion(
+      id: id ?? this.id,
+      operationId: operationId ?? this.operationId,
+      databaseRelativePath: databaseRelativePath ?? this.databaseRelativePath,
+      mediaManifestHash: mediaManifestHash ?? this.mediaManifestHash,
+      verified: verified ?? this.verified,
+      createdAt: createdAt ?? this.createdAt,
+      updatedAt: updatedAt ?? this.updatedAt,
+      deletedAt: deletedAt ?? this.deletedAt,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (operationId.present) {
+      map['operation_id'] = Variable<String>(operationId.value);
+    }
+    if (databaseRelativePath.present) {
+      map['database_relative_path'] = Variable<String>(
+        databaseRelativePath.value,
+      );
+    }
+    if (mediaManifestHash.present) {
+      map['media_manifest_hash'] = Variable<String>(mediaManifestHash.value);
+    }
+    if (verified.present) {
+      map['verified'] = Variable<int>(verified.value);
+    }
+    if (createdAt.present) {
+      map['created_at'] = Variable<int>(createdAt.value);
+    }
+    if (updatedAt.present) {
+      map['updated_at'] = Variable<int>(updatedAt.value);
+    }
+    if (deletedAt.present) {
+      map['deleted_at'] = Variable<int>(deletedAt.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('RecoverySnapshotsCompanion(')
+          ..write('id: $id, ')
+          ..write('operationId: $operationId, ')
+          ..write('databaseRelativePath: $databaseRelativePath, ')
+          ..write('mediaManifestHash: $mediaManifestHash, ')
+          ..write('verified: $verified, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('deletedAt: $deletedAt, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
 abstract class _$AppDatabase extends GeneratedDatabase {
   _$AppDatabase(QueryExecutor e) : super(e);
   $AppDatabaseManager get managers => $AppDatabaseManager(this);
@@ -28948,6 +31346,14 @@ abstract class _$AppDatabase extends GeneratedDatabase {
       $JourneyCheckpointsTable(this);
   late final $AudioCueReferencesTable audioCueReferences =
       $AudioCueReferencesTable(this);
+  late final $BackupOperationsTable backupOperations = $BackupOperationsTable(
+    this,
+  );
+  late final $ImportConflictsTable importConflicts = $ImportConflictsTable(
+    this,
+  );
+  late final $RecoverySnapshotsTable recoverySnapshots =
+      $RecoverySnapshotsTable(this);
   late final ProfileDao profileDao = ProfileDao(this as AppDatabase);
   late final ExerciseLibraryDao exerciseLibraryDao = ExerciseLibraryDao(
     this as AppDatabase,
@@ -28960,6 +31366,7 @@ abstract class _$AppDatabase extends GeneratedDatabase {
   late final NutritionDao nutritionDao = NutritionDao(this as AppDatabase);
   late final RecoveryDao recoveryDao = RecoveryDao(this as AppDatabase);
   late final MediaDao mediaDao = MediaDao(this as AppDatabase);
+  late final BackupDao backupDao = BackupDao(this as AppDatabase);
   @override
   Iterable<TableInfo<Table, Object?>> get allTables =>
       allSchemaEntities.whereType<TableInfo<Table, Object?>>();
@@ -29011,6 +31418,9 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     treadmillSegments,
     journeyCheckpoints,
     audioCueReferences,
+    backupOperations,
+    importConflicts,
+    recoverySnapshots,
   ];
   @override
   StreamQueryUpdateRules get streamUpdateRules => const StreamQueryUpdateRules([
@@ -29314,6 +31724,20 @@ abstract class _$AppDatabase extends GeneratedDatabase {
         limitUpdateKind: UpdateKind.delete,
       ),
       result: [TableUpdate('audio_cue_references', kind: UpdateKind.delete)],
+    ),
+    WritePropagation(
+      on: TableUpdateQuery.onTableName(
+        'backup_operations',
+        limitUpdateKind: UpdateKind.delete,
+      ),
+      result: [TableUpdate('import_conflicts', kind: UpdateKind.delete)],
+    ),
+    WritePropagation(
+      on: TableUpdateQuery.onTableName(
+        'backup_operations',
+        limitUpdateKind: UpdateKind.delete,
+      ),
+      result: [TableUpdate('recovery_snapshots', kind: UpdateKind.delete)],
     ),
   ]);
 }
@@ -29752,6 +32176,29 @@ final class $$AppProfilesTableReferences
     ).filter((f) => f.profileId.id.sqlEquals($_itemColumn<String>('id')!));
 
     final cache = $_typedResult.readTableOrNull(_cardioSessionsRefsTable($_db));
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: cache),
+    );
+  }
+
+  static MultiTypedResultKey<$BackupOperationsTable, List<BackupOperation>>
+  _backupOperationsRefsTable(_$AppDatabase db) => MultiTypedResultKey.fromTable(
+    db.backupOperations,
+    aliasName: $_aliasNameGenerator(
+      db.appProfiles.id,
+      db.backupOperations.profileId,
+    ),
+  );
+
+  $$BackupOperationsTableProcessedTableManager get backupOperationsRefs {
+    final manager = $$BackupOperationsTableTableManager(
+      $_db,
+      $_db.backupOperations,
+    ).filter((f) => f.profileId.id.sqlEquals($_itemColumn<String>('id')!));
+
+    final cache = $_typedResult.readTableOrNull(
+      _backupOperationsRefsTable($_db),
+    );
     return ProcessedTableManager(
       manager.$state.copyWith(prefetchedData: cache),
     );
@@ -30260,6 +32707,31 @@ class $$AppProfilesTableFilterComposer
           }) => $$CardioSessionsTableFilterComposer(
             $db: $db,
             $table: $db.cardioSessions,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+
+  Expression<bool> backupOperationsRefs(
+    Expression<bool> Function($$BackupOperationsTableFilterComposer f) f,
+  ) {
+    final $$BackupOperationsTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.backupOperations,
+      getReferencedColumn: (t) => t.profileId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$BackupOperationsTableFilterComposer(
+            $db: $db,
+            $table: $db.backupOperations,
             $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
             joinBuilder: joinBuilder,
             $removeJoinBuilderFromRootComposer:
@@ -30831,6 +33303,31 @@ class $$AppProfilesTableAnnotationComposer
     );
     return f(composer);
   }
+
+  Expression<T> backupOperationsRefs<T extends Object>(
+    Expression<T> Function($$BackupOperationsTableAnnotationComposer a) f,
+  ) {
+    final $$BackupOperationsTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.backupOperations,
+      getReferencedColumn: (t) => t.profileId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$BackupOperationsTableAnnotationComposer(
+            $db: $db,
+            $table: $db.backupOperations,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
 }
 
 class $$AppProfilesTableTableManager
@@ -30865,6 +33362,7 @@ class $$AppProfilesTableTableManager
             bool progressPhotosRefs,
             bool virtualJourneysRefs,
             bool cardioSessionsRefs,
+            bool backupOperationsRefs,
           })
         > {
   $$AppProfilesTableTableManager(_$AppDatabase db, $AppProfilesTable table)
@@ -30958,6 +33456,7 @@ class $$AppProfilesTableTableManager
                 progressPhotosRefs = false,
                 virtualJourneysRefs = false,
                 cardioSessionsRefs = false,
+                backupOperationsRefs = false,
               }) {
                 return PrefetchHooks(
                   db: db,
@@ -30980,6 +33479,7 @@ class $$AppProfilesTableTableManager
                     if (progressPhotosRefs) db.progressPhotos,
                     if (virtualJourneysRefs) db.virtualJourneys,
                     if (cardioSessionsRefs) db.cardioSessions,
+                    if (backupOperationsRefs) db.backupOperations,
                   ],
                   addJoins: null,
                   getPrefetchedDataCallback: (items) async {
@@ -31362,6 +33862,27 @@ class $$AppProfilesTableTableManager
                               ),
                           typedResults: items,
                         ),
+                      if (backupOperationsRefs)
+                        await $_getPrefetchedData<
+                          AppProfile,
+                          $AppProfilesTable,
+                          BackupOperation
+                        >(
+                          currentTable: table,
+                          referencedTable: $$AppProfilesTableReferences
+                              ._backupOperationsRefsTable(db),
+                          managerFromTypedResult: (p0) =>
+                              $$AppProfilesTableReferences(
+                                db,
+                                table,
+                                p0,
+                              ).backupOperationsRefs,
+                          referencedItemsForCurrentItem:
+                              (item, referencedItems) => referencedItems.where(
+                                (e) => e.profileId == item.id,
+                              ),
+                          typedResults: items,
+                        ),
                     ];
                   },
                 );
@@ -31401,6 +33922,7 @@ typedef $$AppProfilesTableProcessedTableManager =
         bool progressPhotosRefs,
         bool virtualJourneysRefs,
         bool cardioSessionsRefs,
+        bool backupOperationsRefs,
       })
     >;
 typedef $$PersonalTrainingGoalsTableCreateCompanionBuilder =
@@ -58417,6 +60939,1704 @@ typedef $$AudioCueReferencesTableProcessedTableManager =
         bool journeyCheckpointId,
       })
     >;
+typedef $$BackupOperationsTableCreateCompanionBuilder =
+    BackupOperationsCompanion Function({
+      Value<String> id,
+      required String profileId,
+      required String operationType,
+      Value<String?> mode,
+      required String status,
+      Value<String?> sourceLocation,
+      Value<String?> archiveRelativePath,
+      Value<String?> manifestHash,
+      required int schemaVersion,
+      required String appVersion,
+      Value<int?> exportedAt,
+      required int startedAt,
+      Value<int?> completedAt,
+      Value<String?> summaryJson,
+      required int createdAt,
+      required int updatedAt,
+      Value<int?> deletedAt,
+      Value<int> rowid,
+    });
+typedef $$BackupOperationsTableUpdateCompanionBuilder =
+    BackupOperationsCompanion Function({
+      Value<String> id,
+      Value<String> profileId,
+      Value<String> operationType,
+      Value<String?> mode,
+      Value<String> status,
+      Value<String?> sourceLocation,
+      Value<String?> archiveRelativePath,
+      Value<String?> manifestHash,
+      Value<int> schemaVersion,
+      Value<String> appVersion,
+      Value<int?> exportedAt,
+      Value<int> startedAt,
+      Value<int?> completedAt,
+      Value<String?> summaryJson,
+      Value<int> createdAt,
+      Value<int> updatedAt,
+      Value<int?> deletedAt,
+      Value<int> rowid,
+    });
+
+final class $$BackupOperationsTableReferences
+    extends
+        BaseReferences<_$AppDatabase, $BackupOperationsTable, BackupOperation> {
+  $$BackupOperationsTableReferences(
+    super.$_db,
+    super.$_table,
+    super.$_typedResult,
+  );
+
+  static $AppProfilesTable _profileIdTable(_$AppDatabase db) =>
+      db.appProfiles.createAlias(
+        $_aliasNameGenerator(db.backupOperations.profileId, db.appProfiles.id),
+      );
+
+  $$AppProfilesTableProcessedTableManager get profileId {
+    final $_column = $_itemColumn<String>('profile_id')!;
+
+    final manager = $$AppProfilesTableTableManager(
+      $_db,
+      $_db.appProfiles,
+    ).filter((f) => f.id.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(_profileIdTable($_db));
+    if (item == null) return manager;
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: [item]),
+    );
+  }
+
+  static MultiTypedResultKey<$ImportConflictsTable, List<ImportConflict>>
+  _importConflictsRefsTable(_$AppDatabase db) => MultiTypedResultKey.fromTable(
+    db.importConflicts,
+    aliasName: $_aliasNameGenerator(
+      db.backupOperations.id,
+      db.importConflicts.operationId,
+    ),
+  );
+
+  $$ImportConflictsTableProcessedTableManager get importConflictsRefs {
+    final manager = $$ImportConflictsTableTableManager(
+      $_db,
+      $_db.importConflicts,
+    ).filter((f) => f.operationId.id.sqlEquals($_itemColumn<String>('id')!));
+
+    final cache = $_typedResult.readTableOrNull(
+      _importConflictsRefsTable($_db),
+    );
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: cache),
+    );
+  }
+
+  static MultiTypedResultKey<$RecoverySnapshotsTable, List<RecoverySnapshot>>
+  _recoverySnapshotsRefsTable(_$AppDatabase db) =>
+      MultiTypedResultKey.fromTable(
+        db.recoverySnapshots,
+        aliasName: $_aliasNameGenerator(
+          db.backupOperations.id,
+          db.recoverySnapshots.operationId,
+        ),
+      );
+
+  $$RecoverySnapshotsTableProcessedTableManager get recoverySnapshotsRefs {
+    final manager = $$RecoverySnapshotsTableTableManager(
+      $_db,
+      $_db.recoverySnapshots,
+    ).filter((f) => f.operationId.id.sqlEquals($_itemColumn<String>('id')!));
+
+    final cache = $_typedResult.readTableOrNull(
+      _recoverySnapshotsRefsTable($_db),
+    );
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: cache),
+    );
+  }
+}
+
+class $$BackupOperationsTableFilterComposer
+    extends Composer<_$AppDatabase, $BackupOperationsTable> {
+  $$BackupOperationsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get operationType => $composableBuilder(
+    column: $table.operationType,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get mode => $composableBuilder(
+    column: $table.mode,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get status => $composableBuilder(
+    column: $table.status,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get sourceLocation => $composableBuilder(
+    column: $table.sourceLocation,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get archiveRelativePath => $composableBuilder(
+    column: $table.archiveRelativePath,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get manifestHash => $composableBuilder(
+    column: $table.manifestHash,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get schemaVersion => $composableBuilder(
+    column: $table.schemaVersion,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get appVersion => $composableBuilder(
+    column: $table.appVersion,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get exportedAt => $composableBuilder(
+    column: $table.exportedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get startedAt => $composableBuilder(
+    column: $table.startedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get completedAt => $composableBuilder(
+    column: $table.completedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get summaryJson => $composableBuilder(
+    column: $table.summaryJson,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get deletedAt => $composableBuilder(
+    column: $table.deletedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  $$AppProfilesTableFilterComposer get profileId {
+    final $$AppProfilesTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.profileId,
+      referencedTable: $db.appProfiles,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$AppProfilesTableFilterComposer(
+            $db: $db,
+            $table: $db.appProfiles,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+
+  Expression<bool> importConflictsRefs(
+    Expression<bool> Function($$ImportConflictsTableFilterComposer f) f,
+  ) {
+    final $$ImportConflictsTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.importConflicts,
+      getReferencedColumn: (t) => t.operationId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$ImportConflictsTableFilterComposer(
+            $db: $db,
+            $table: $db.importConflicts,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+
+  Expression<bool> recoverySnapshotsRefs(
+    Expression<bool> Function($$RecoverySnapshotsTableFilterComposer f) f,
+  ) {
+    final $$RecoverySnapshotsTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.recoverySnapshots,
+      getReferencedColumn: (t) => t.operationId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$RecoverySnapshotsTableFilterComposer(
+            $db: $db,
+            $table: $db.recoverySnapshots,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+}
+
+class $$BackupOperationsTableOrderingComposer
+    extends Composer<_$AppDatabase, $BackupOperationsTable> {
+  $$BackupOperationsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get operationType => $composableBuilder(
+    column: $table.operationType,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get mode => $composableBuilder(
+    column: $table.mode,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get status => $composableBuilder(
+    column: $table.status,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get sourceLocation => $composableBuilder(
+    column: $table.sourceLocation,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get archiveRelativePath => $composableBuilder(
+    column: $table.archiveRelativePath,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get manifestHash => $composableBuilder(
+    column: $table.manifestHash,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get schemaVersion => $composableBuilder(
+    column: $table.schemaVersion,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get appVersion => $composableBuilder(
+    column: $table.appVersion,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get exportedAt => $composableBuilder(
+    column: $table.exportedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get startedAt => $composableBuilder(
+    column: $table.startedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get completedAt => $composableBuilder(
+    column: $table.completedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get summaryJson => $composableBuilder(
+    column: $table.summaryJson,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get deletedAt => $composableBuilder(
+    column: $table.deletedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  $$AppProfilesTableOrderingComposer get profileId {
+    final $$AppProfilesTableOrderingComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.profileId,
+      referencedTable: $db.appProfiles,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$AppProfilesTableOrderingComposer(
+            $db: $db,
+            $table: $db.appProfiles,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$BackupOperationsTableAnnotationComposer
+    extends Composer<_$AppDatabase, $BackupOperationsTable> {
+  $$BackupOperationsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get operationType => $composableBuilder(
+    column: $table.operationType,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get mode =>
+      $composableBuilder(column: $table.mode, builder: (column) => column);
+
+  GeneratedColumn<String> get status =>
+      $composableBuilder(column: $table.status, builder: (column) => column);
+
+  GeneratedColumn<String> get sourceLocation => $composableBuilder(
+    column: $table.sourceLocation,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get archiveRelativePath => $composableBuilder(
+    column: $table.archiveRelativePath,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get manifestHash => $composableBuilder(
+    column: $table.manifestHash,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get schemaVersion => $composableBuilder(
+    column: $table.schemaVersion,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get appVersion => $composableBuilder(
+    column: $table.appVersion,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get exportedAt => $composableBuilder(
+    column: $table.exportedAt,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get startedAt =>
+      $composableBuilder(column: $table.startedAt, builder: (column) => column);
+
+  GeneratedColumn<int> get completedAt => $composableBuilder(
+    column: $table.completedAt,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get summaryJson => $composableBuilder(
+    column: $table.summaryJson,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get createdAt =>
+      $composableBuilder(column: $table.createdAt, builder: (column) => column);
+
+  GeneratedColumn<int> get updatedAt =>
+      $composableBuilder(column: $table.updatedAt, builder: (column) => column);
+
+  GeneratedColumn<int> get deletedAt =>
+      $composableBuilder(column: $table.deletedAt, builder: (column) => column);
+
+  $$AppProfilesTableAnnotationComposer get profileId {
+    final $$AppProfilesTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.profileId,
+      referencedTable: $db.appProfiles,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$AppProfilesTableAnnotationComposer(
+            $db: $db,
+            $table: $db.appProfiles,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+
+  Expression<T> importConflictsRefs<T extends Object>(
+    Expression<T> Function($$ImportConflictsTableAnnotationComposer a) f,
+  ) {
+    final $$ImportConflictsTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.importConflicts,
+      getReferencedColumn: (t) => t.operationId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$ImportConflictsTableAnnotationComposer(
+            $db: $db,
+            $table: $db.importConflicts,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+
+  Expression<T> recoverySnapshotsRefs<T extends Object>(
+    Expression<T> Function($$RecoverySnapshotsTableAnnotationComposer a) f,
+  ) {
+    final $$RecoverySnapshotsTableAnnotationComposer composer =
+        $composerBuilder(
+          composer: this,
+          getCurrentColumn: (t) => t.id,
+          referencedTable: $db.recoverySnapshots,
+          getReferencedColumn: (t) => t.operationId,
+          builder:
+              (
+                joinBuilder, {
+                $addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer,
+              }) => $$RecoverySnapshotsTableAnnotationComposer(
+                $db: $db,
+                $table: $db.recoverySnapshots,
+                $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+                joinBuilder: joinBuilder,
+                $removeJoinBuilderFromRootComposer:
+                    $removeJoinBuilderFromRootComposer,
+              ),
+        );
+    return f(composer);
+  }
+}
+
+class $$BackupOperationsTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $BackupOperationsTable,
+          BackupOperation,
+          $$BackupOperationsTableFilterComposer,
+          $$BackupOperationsTableOrderingComposer,
+          $$BackupOperationsTableAnnotationComposer,
+          $$BackupOperationsTableCreateCompanionBuilder,
+          $$BackupOperationsTableUpdateCompanionBuilder,
+          (BackupOperation, $$BackupOperationsTableReferences),
+          BackupOperation,
+          PrefetchHooks Function({
+            bool profileId,
+            bool importConflictsRefs,
+            bool recoverySnapshotsRefs,
+          })
+        > {
+  $$BackupOperationsTableTableManager(
+    _$AppDatabase db,
+    $BackupOperationsTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$BackupOperationsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$BackupOperationsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$BackupOperationsTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                Value<String> profileId = const Value.absent(),
+                Value<String> operationType = const Value.absent(),
+                Value<String?> mode = const Value.absent(),
+                Value<String> status = const Value.absent(),
+                Value<String?> sourceLocation = const Value.absent(),
+                Value<String?> archiveRelativePath = const Value.absent(),
+                Value<String?> manifestHash = const Value.absent(),
+                Value<int> schemaVersion = const Value.absent(),
+                Value<String> appVersion = const Value.absent(),
+                Value<int?> exportedAt = const Value.absent(),
+                Value<int> startedAt = const Value.absent(),
+                Value<int?> completedAt = const Value.absent(),
+                Value<String?> summaryJson = const Value.absent(),
+                Value<int> createdAt = const Value.absent(),
+                Value<int> updatedAt = const Value.absent(),
+                Value<int?> deletedAt = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => BackupOperationsCompanion(
+                id: id,
+                profileId: profileId,
+                operationType: operationType,
+                mode: mode,
+                status: status,
+                sourceLocation: sourceLocation,
+                archiveRelativePath: archiveRelativePath,
+                manifestHash: manifestHash,
+                schemaVersion: schemaVersion,
+                appVersion: appVersion,
+                exportedAt: exportedAt,
+                startedAt: startedAt,
+                completedAt: completedAt,
+                summaryJson: summaryJson,
+                createdAt: createdAt,
+                updatedAt: updatedAt,
+                deletedAt: deletedAt,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                required String profileId,
+                required String operationType,
+                Value<String?> mode = const Value.absent(),
+                required String status,
+                Value<String?> sourceLocation = const Value.absent(),
+                Value<String?> archiveRelativePath = const Value.absent(),
+                Value<String?> manifestHash = const Value.absent(),
+                required int schemaVersion,
+                required String appVersion,
+                Value<int?> exportedAt = const Value.absent(),
+                required int startedAt,
+                Value<int?> completedAt = const Value.absent(),
+                Value<String?> summaryJson = const Value.absent(),
+                required int createdAt,
+                required int updatedAt,
+                Value<int?> deletedAt = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => BackupOperationsCompanion.insert(
+                id: id,
+                profileId: profileId,
+                operationType: operationType,
+                mode: mode,
+                status: status,
+                sourceLocation: sourceLocation,
+                archiveRelativePath: archiveRelativePath,
+                manifestHash: manifestHash,
+                schemaVersion: schemaVersion,
+                appVersion: appVersion,
+                exportedAt: exportedAt,
+                startedAt: startedAt,
+                completedAt: completedAt,
+                summaryJson: summaryJson,
+                createdAt: createdAt,
+                updatedAt: updatedAt,
+                deletedAt: deletedAt,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable(table),
+                  $$BackupOperationsTableReferences(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback:
+              ({
+                profileId = false,
+                importConflictsRefs = false,
+                recoverySnapshotsRefs = false,
+              }) {
+                return PrefetchHooks(
+                  db: db,
+                  explicitlyWatchedTables: [
+                    if (importConflictsRefs) db.importConflicts,
+                    if (recoverySnapshotsRefs) db.recoverySnapshots,
+                  ],
+                  addJoins:
+                      <
+                        T extends TableManagerState<
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic
+                        >
+                      >(state) {
+                        if (profileId) {
+                          state =
+                              state.withJoin(
+                                    currentTable: table,
+                                    currentColumn: table.profileId,
+                                    referencedTable:
+                                        $$BackupOperationsTableReferences
+                                            ._profileIdTable(db),
+                                    referencedColumn:
+                                        $$BackupOperationsTableReferences
+                                            ._profileIdTable(db)
+                                            .id,
+                                  )
+                                  as T;
+                        }
+
+                        return state;
+                      },
+                  getPrefetchedDataCallback: (items) async {
+                    return [
+                      if (importConflictsRefs)
+                        await $_getPrefetchedData<
+                          BackupOperation,
+                          $BackupOperationsTable,
+                          ImportConflict
+                        >(
+                          currentTable: table,
+                          referencedTable: $$BackupOperationsTableReferences
+                              ._importConflictsRefsTable(db),
+                          managerFromTypedResult: (p0) =>
+                              $$BackupOperationsTableReferences(
+                                db,
+                                table,
+                                p0,
+                              ).importConflictsRefs,
+                          referencedItemsForCurrentItem:
+                              (item, referencedItems) => referencedItems.where(
+                                (e) => e.operationId == item.id,
+                              ),
+                          typedResults: items,
+                        ),
+                      if (recoverySnapshotsRefs)
+                        await $_getPrefetchedData<
+                          BackupOperation,
+                          $BackupOperationsTable,
+                          RecoverySnapshot
+                        >(
+                          currentTable: table,
+                          referencedTable: $$BackupOperationsTableReferences
+                              ._recoverySnapshotsRefsTable(db),
+                          managerFromTypedResult: (p0) =>
+                              $$BackupOperationsTableReferences(
+                                db,
+                                table,
+                                p0,
+                              ).recoverySnapshotsRefs,
+                          referencedItemsForCurrentItem:
+                              (item, referencedItems) => referencedItems.where(
+                                (e) => e.operationId == item.id,
+                              ),
+                          typedResults: items,
+                        ),
+                    ];
+                  },
+                );
+              },
+        ),
+      );
+}
+
+typedef $$BackupOperationsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $BackupOperationsTable,
+      BackupOperation,
+      $$BackupOperationsTableFilterComposer,
+      $$BackupOperationsTableOrderingComposer,
+      $$BackupOperationsTableAnnotationComposer,
+      $$BackupOperationsTableCreateCompanionBuilder,
+      $$BackupOperationsTableUpdateCompanionBuilder,
+      (BackupOperation, $$BackupOperationsTableReferences),
+      BackupOperation,
+      PrefetchHooks Function({
+        bool profileId,
+        bool importConflictsRefs,
+        bool recoverySnapshotsRefs,
+      })
+    >;
+typedef $$ImportConflictsTableCreateCompanionBuilder =
+    ImportConflictsCompanion Function({
+      Value<String> id,
+      required String operationId,
+      required String entityType,
+      required String entityId,
+      required String candidateSource,
+      required String candidatePayloadJson,
+      Value<int?> liveRecordUpdatedAt,
+      Value<int?> tombstoneDeletedAt,
+      required String payloadHash,
+      required String localResolutionStatus,
+      Value<int?> reviewedAt,
+      required int createdAt,
+      required int updatedAt,
+      Value<int?> deletedAt,
+      Value<int> rowid,
+    });
+typedef $$ImportConflictsTableUpdateCompanionBuilder =
+    ImportConflictsCompanion Function({
+      Value<String> id,
+      Value<String> operationId,
+      Value<String> entityType,
+      Value<String> entityId,
+      Value<String> candidateSource,
+      Value<String> candidatePayloadJson,
+      Value<int?> liveRecordUpdatedAt,
+      Value<int?> tombstoneDeletedAt,
+      Value<String> payloadHash,
+      Value<String> localResolutionStatus,
+      Value<int?> reviewedAt,
+      Value<int> createdAt,
+      Value<int> updatedAt,
+      Value<int?> deletedAt,
+      Value<int> rowid,
+    });
+
+final class $$ImportConflictsTableReferences
+    extends
+        BaseReferences<_$AppDatabase, $ImportConflictsTable, ImportConflict> {
+  $$ImportConflictsTableReferences(
+    super.$_db,
+    super.$_table,
+    super.$_typedResult,
+  );
+
+  static $BackupOperationsTable _operationIdTable(_$AppDatabase db) =>
+      db.backupOperations.createAlias(
+        $_aliasNameGenerator(
+          db.importConflicts.operationId,
+          db.backupOperations.id,
+        ),
+      );
+
+  $$BackupOperationsTableProcessedTableManager get operationId {
+    final $_column = $_itemColumn<String>('operation_id')!;
+
+    final manager = $$BackupOperationsTableTableManager(
+      $_db,
+      $_db.backupOperations,
+    ).filter((f) => f.id.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(_operationIdTable($_db));
+    if (item == null) return manager;
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: [item]),
+    );
+  }
+}
+
+class $$ImportConflictsTableFilterComposer
+    extends Composer<_$AppDatabase, $ImportConflictsTable> {
+  $$ImportConflictsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get entityType => $composableBuilder(
+    column: $table.entityType,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get entityId => $composableBuilder(
+    column: $table.entityId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get candidateSource => $composableBuilder(
+    column: $table.candidateSource,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get candidatePayloadJson => $composableBuilder(
+    column: $table.candidatePayloadJson,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get liveRecordUpdatedAt => $composableBuilder(
+    column: $table.liveRecordUpdatedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get tombstoneDeletedAt => $composableBuilder(
+    column: $table.tombstoneDeletedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get payloadHash => $composableBuilder(
+    column: $table.payloadHash,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get localResolutionStatus => $composableBuilder(
+    column: $table.localResolutionStatus,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get reviewedAt => $composableBuilder(
+    column: $table.reviewedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get deletedAt => $composableBuilder(
+    column: $table.deletedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  $$BackupOperationsTableFilterComposer get operationId {
+    final $$BackupOperationsTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.operationId,
+      referencedTable: $db.backupOperations,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$BackupOperationsTableFilterComposer(
+            $db: $db,
+            $table: $db.backupOperations,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$ImportConflictsTableOrderingComposer
+    extends Composer<_$AppDatabase, $ImportConflictsTable> {
+  $$ImportConflictsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get entityType => $composableBuilder(
+    column: $table.entityType,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get entityId => $composableBuilder(
+    column: $table.entityId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get candidateSource => $composableBuilder(
+    column: $table.candidateSource,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get candidatePayloadJson => $composableBuilder(
+    column: $table.candidatePayloadJson,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get liveRecordUpdatedAt => $composableBuilder(
+    column: $table.liveRecordUpdatedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get tombstoneDeletedAt => $composableBuilder(
+    column: $table.tombstoneDeletedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get payloadHash => $composableBuilder(
+    column: $table.payloadHash,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get localResolutionStatus => $composableBuilder(
+    column: $table.localResolutionStatus,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get reviewedAt => $composableBuilder(
+    column: $table.reviewedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get deletedAt => $composableBuilder(
+    column: $table.deletedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  $$BackupOperationsTableOrderingComposer get operationId {
+    final $$BackupOperationsTableOrderingComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.operationId,
+      referencedTable: $db.backupOperations,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$BackupOperationsTableOrderingComposer(
+            $db: $db,
+            $table: $db.backupOperations,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$ImportConflictsTableAnnotationComposer
+    extends Composer<_$AppDatabase, $ImportConflictsTable> {
+  $$ImportConflictsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get entityType => $composableBuilder(
+    column: $table.entityType,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get entityId =>
+      $composableBuilder(column: $table.entityId, builder: (column) => column);
+
+  GeneratedColumn<String> get candidateSource => $composableBuilder(
+    column: $table.candidateSource,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get candidatePayloadJson => $composableBuilder(
+    column: $table.candidatePayloadJson,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get liveRecordUpdatedAt => $composableBuilder(
+    column: $table.liveRecordUpdatedAt,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get tombstoneDeletedAt => $composableBuilder(
+    column: $table.tombstoneDeletedAt,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get payloadHash => $composableBuilder(
+    column: $table.payloadHash,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get localResolutionStatus => $composableBuilder(
+    column: $table.localResolutionStatus,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get reviewedAt => $composableBuilder(
+    column: $table.reviewedAt,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get createdAt =>
+      $composableBuilder(column: $table.createdAt, builder: (column) => column);
+
+  GeneratedColumn<int> get updatedAt =>
+      $composableBuilder(column: $table.updatedAt, builder: (column) => column);
+
+  GeneratedColumn<int> get deletedAt =>
+      $composableBuilder(column: $table.deletedAt, builder: (column) => column);
+
+  $$BackupOperationsTableAnnotationComposer get operationId {
+    final $$BackupOperationsTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.operationId,
+      referencedTable: $db.backupOperations,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$BackupOperationsTableAnnotationComposer(
+            $db: $db,
+            $table: $db.backupOperations,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$ImportConflictsTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $ImportConflictsTable,
+          ImportConflict,
+          $$ImportConflictsTableFilterComposer,
+          $$ImportConflictsTableOrderingComposer,
+          $$ImportConflictsTableAnnotationComposer,
+          $$ImportConflictsTableCreateCompanionBuilder,
+          $$ImportConflictsTableUpdateCompanionBuilder,
+          (ImportConflict, $$ImportConflictsTableReferences),
+          ImportConflict,
+          PrefetchHooks Function({bool operationId})
+        > {
+  $$ImportConflictsTableTableManager(
+    _$AppDatabase db,
+    $ImportConflictsTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$ImportConflictsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$ImportConflictsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$ImportConflictsTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                Value<String> operationId = const Value.absent(),
+                Value<String> entityType = const Value.absent(),
+                Value<String> entityId = const Value.absent(),
+                Value<String> candidateSource = const Value.absent(),
+                Value<String> candidatePayloadJson = const Value.absent(),
+                Value<int?> liveRecordUpdatedAt = const Value.absent(),
+                Value<int?> tombstoneDeletedAt = const Value.absent(),
+                Value<String> payloadHash = const Value.absent(),
+                Value<String> localResolutionStatus = const Value.absent(),
+                Value<int?> reviewedAt = const Value.absent(),
+                Value<int> createdAt = const Value.absent(),
+                Value<int> updatedAt = const Value.absent(),
+                Value<int?> deletedAt = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => ImportConflictsCompanion(
+                id: id,
+                operationId: operationId,
+                entityType: entityType,
+                entityId: entityId,
+                candidateSource: candidateSource,
+                candidatePayloadJson: candidatePayloadJson,
+                liveRecordUpdatedAt: liveRecordUpdatedAt,
+                tombstoneDeletedAt: tombstoneDeletedAt,
+                payloadHash: payloadHash,
+                localResolutionStatus: localResolutionStatus,
+                reviewedAt: reviewedAt,
+                createdAt: createdAt,
+                updatedAt: updatedAt,
+                deletedAt: deletedAt,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                required String operationId,
+                required String entityType,
+                required String entityId,
+                required String candidateSource,
+                required String candidatePayloadJson,
+                Value<int?> liveRecordUpdatedAt = const Value.absent(),
+                Value<int?> tombstoneDeletedAt = const Value.absent(),
+                required String payloadHash,
+                required String localResolutionStatus,
+                Value<int?> reviewedAt = const Value.absent(),
+                required int createdAt,
+                required int updatedAt,
+                Value<int?> deletedAt = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => ImportConflictsCompanion.insert(
+                id: id,
+                operationId: operationId,
+                entityType: entityType,
+                entityId: entityId,
+                candidateSource: candidateSource,
+                candidatePayloadJson: candidatePayloadJson,
+                liveRecordUpdatedAt: liveRecordUpdatedAt,
+                tombstoneDeletedAt: tombstoneDeletedAt,
+                payloadHash: payloadHash,
+                localResolutionStatus: localResolutionStatus,
+                reviewedAt: reviewedAt,
+                createdAt: createdAt,
+                updatedAt: updatedAt,
+                deletedAt: deletedAt,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable(table),
+                  $$ImportConflictsTableReferences(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: ({operationId = false}) {
+            return PrefetchHooks(
+              db: db,
+              explicitlyWatchedTables: [],
+              addJoins:
+                  <
+                    T extends TableManagerState<
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic
+                    >
+                  >(state) {
+                    if (operationId) {
+                      state =
+                          state.withJoin(
+                                currentTable: table,
+                                currentColumn: table.operationId,
+                                referencedTable:
+                                    $$ImportConflictsTableReferences
+                                        ._operationIdTable(db),
+                                referencedColumn:
+                                    $$ImportConflictsTableReferences
+                                        ._operationIdTable(db)
+                                        .id,
+                              )
+                              as T;
+                    }
+
+                    return state;
+                  },
+              getPrefetchedDataCallback: (items) async {
+                return [];
+              },
+            );
+          },
+        ),
+      );
+}
+
+typedef $$ImportConflictsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $ImportConflictsTable,
+      ImportConflict,
+      $$ImportConflictsTableFilterComposer,
+      $$ImportConflictsTableOrderingComposer,
+      $$ImportConflictsTableAnnotationComposer,
+      $$ImportConflictsTableCreateCompanionBuilder,
+      $$ImportConflictsTableUpdateCompanionBuilder,
+      (ImportConflict, $$ImportConflictsTableReferences),
+      ImportConflict,
+      PrefetchHooks Function({bool operationId})
+    >;
+typedef $$RecoverySnapshotsTableCreateCompanionBuilder =
+    RecoverySnapshotsCompanion Function({
+      Value<String> id,
+      required String operationId,
+      required String databaseRelativePath,
+      Value<String?> mediaManifestHash,
+      required int verified,
+      required int createdAt,
+      required int updatedAt,
+      Value<int?> deletedAt,
+      Value<int> rowid,
+    });
+typedef $$RecoverySnapshotsTableUpdateCompanionBuilder =
+    RecoverySnapshotsCompanion Function({
+      Value<String> id,
+      Value<String> operationId,
+      Value<String> databaseRelativePath,
+      Value<String?> mediaManifestHash,
+      Value<int> verified,
+      Value<int> createdAt,
+      Value<int> updatedAt,
+      Value<int?> deletedAt,
+      Value<int> rowid,
+    });
+
+final class $$RecoverySnapshotsTableReferences
+    extends
+        BaseReferences<
+          _$AppDatabase,
+          $RecoverySnapshotsTable,
+          RecoverySnapshot
+        > {
+  $$RecoverySnapshotsTableReferences(
+    super.$_db,
+    super.$_table,
+    super.$_typedResult,
+  );
+
+  static $BackupOperationsTable _operationIdTable(_$AppDatabase db) =>
+      db.backupOperations.createAlias(
+        $_aliasNameGenerator(
+          db.recoverySnapshots.operationId,
+          db.backupOperations.id,
+        ),
+      );
+
+  $$BackupOperationsTableProcessedTableManager get operationId {
+    final $_column = $_itemColumn<String>('operation_id')!;
+
+    final manager = $$BackupOperationsTableTableManager(
+      $_db,
+      $_db.backupOperations,
+    ).filter((f) => f.id.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(_operationIdTable($_db));
+    if (item == null) return manager;
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: [item]),
+    );
+  }
+}
+
+class $$RecoverySnapshotsTableFilterComposer
+    extends Composer<_$AppDatabase, $RecoverySnapshotsTable> {
+  $$RecoverySnapshotsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get databaseRelativePath => $composableBuilder(
+    column: $table.databaseRelativePath,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get mediaManifestHash => $composableBuilder(
+    column: $table.mediaManifestHash,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get verified => $composableBuilder(
+    column: $table.verified,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get deletedAt => $composableBuilder(
+    column: $table.deletedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  $$BackupOperationsTableFilterComposer get operationId {
+    final $$BackupOperationsTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.operationId,
+      referencedTable: $db.backupOperations,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$BackupOperationsTableFilterComposer(
+            $db: $db,
+            $table: $db.backupOperations,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$RecoverySnapshotsTableOrderingComposer
+    extends Composer<_$AppDatabase, $RecoverySnapshotsTable> {
+  $$RecoverySnapshotsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get databaseRelativePath => $composableBuilder(
+    column: $table.databaseRelativePath,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get mediaManifestHash => $composableBuilder(
+    column: $table.mediaManifestHash,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get verified => $composableBuilder(
+    column: $table.verified,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get deletedAt => $composableBuilder(
+    column: $table.deletedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  $$BackupOperationsTableOrderingComposer get operationId {
+    final $$BackupOperationsTableOrderingComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.operationId,
+      referencedTable: $db.backupOperations,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$BackupOperationsTableOrderingComposer(
+            $db: $db,
+            $table: $db.backupOperations,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$RecoverySnapshotsTableAnnotationComposer
+    extends Composer<_$AppDatabase, $RecoverySnapshotsTable> {
+  $$RecoverySnapshotsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get databaseRelativePath => $composableBuilder(
+    column: $table.databaseRelativePath,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get mediaManifestHash => $composableBuilder(
+    column: $table.mediaManifestHash,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get verified =>
+      $composableBuilder(column: $table.verified, builder: (column) => column);
+
+  GeneratedColumn<int> get createdAt =>
+      $composableBuilder(column: $table.createdAt, builder: (column) => column);
+
+  GeneratedColumn<int> get updatedAt =>
+      $composableBuilder(column: $table.updatedAt, builder: (column) => column);
+
+  GeneratedColumn<int> get deletedAt =>
+      $composableBuilder(column: $table.deletedAt, builder: (column) => column);
+
+  $$BackupOperationsTableAnnotationComposer get operationId {
+    final $$BackupOperationsTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.operationId,
+      referencedTable: $db.backupOperations,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$BackupOperationsTableAnnotationComposer(
+            $db: $db,
+            $table: $db.backupOperations,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$RecoverySnapshotsTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $RecoverySnapshotsTable,
+          RecoverySnapshot,
+          $$RecoverySnapshotsTableFilterComposer,
+          $$RecoverySnapshotsTableOrderingComposer,
+          $$RecoverySnapshotsTableAnnotationComposer,
+          $$RecoverySnapshotsTableCreateCompanionBuilder,
+          $$RecoverySnapshotsTableUpdateCompanionBuilder,
+          (RecoverySnapshot, $$RecoverySnapshotsTableReferences),
+          RecoverySnapshot,
+          PrefetchHooks Function({bool operationId})
+        > {
+  $$RecoverySnapshotsTableTableManager(
+    _$AppDatabase db,
+    $RecoverySnapshotsTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$RecoverySnapshotsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$RecoverySnapshotsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$RecoverySnapshotsTableAnnotationComposer(
+                $db: db,
+                $table: table,
+              ),
+          updateCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                Value<String> operationId = const Value.absent(),
+                Value<String> databaseRelativePath = const Value.absent(),
+                Value<String?> mediaManifestHash = const Value.absent(),
+                Value<int> verified = const Value.absent(),
+                Value<int> createdAt = const Value.absent(),
+                Value<int> updatedAt = const Value.absent(),
+                Value<int?> deletedAt = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => RecoverySnapshotsCompanion(
+                id: id,
+                operationId: operationId,
+                databaseRelativePath: databaseRelativePath,
+                mediaManifestHash: mediaManifestHash,
+                verified: verified,
+                createdAt: createdAt,
+                updatedAt: updatedAt,
+                deletedAt: deletedAt,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                required String operationId,
+                required String databaseRelativePath,
+                Value<String?> mediaManifestHash = const Value.absent(),
+                required int verified,
+                required int createdAt,
+                required int updatedAt,
+                Value<int?> deletedAt = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => RecoverySnapshotsCompanion.insert(
+                id: id,
+                operationId: operationId,
+                databaseRelativePath: databaseRelativePath,
+                mediaManifestHash: mediaManifestHash,
+                verified: verified,
+                createdAt: createdAt,
+                updatedAt: updatedAt,
+                deletedAt: deletedAt,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable(table),
+                  $$RecoverySnapshotsTableReferences(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: ({operationId = false}) {
+            return PrefetchHooks(
+              db: db,
+              explicitlyWatchedTables: [],
+              addJoins:
+                  <
+                    T extends TableManagerState<
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic
+                    >
+                  >(state) {
+                    if (operationId) {
+                      state =
+                          state.withJoin(
+                                currentTable: table,
+                                currentColumn: table.operationId,
+                                referencedTable:
+                                    $$RecoverySnapshotsTableReferences
+                                        ._operationIdTable(db),
+                                referencedColumn:
+                                    $$RecoverySnapshotsTableReferences
+                                        ._operationIdTable(db)
+                                        .id,
+                              )
+                              as T;
+                    }
+
+                    return state;
+                  },
+              getPrefetchedDataCallback: (items) async {
+                return [];
+              },
+            );
+          },
+        ),
+      );
+}
+
+typedef $$RecoverySnapshotsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $RecoverySnapshotsTable,
+      RecoverySnapshot,
+      $$RecoverySnapshotsTableFilterComposer,
+      $$RecoverySnapshotsTableOrderingComposer,
+      $$RecoverySnapshotsTableAnnotationComposer,
+      $$RecoverySnapshotsTableCreateCompanionBuilder,
+      $$RecoverySnapshotsTableUpdateCompanionBuilder,
+      (RecoverySnapshot, $$RecoverySnapshotsTableReferences),
+      RecoverySnapshot,
+      PrefetchHooks Function({bool operationId})
+    >;
 
 class $AppDatabaseManager {
   final _$AppDatabase _db;
@@ -58513,4 +62733,10 @@ class $AppDatabaseManager {
       $$JourneyCheckpointsTableTableManager(_db, _db.journeyCheckpoints);
   $$AudioCueReferencesTableTableManager get audioCueReferences =>
       $$AudioCueReferencesTableTableManager(_db, _db.audioCueReferences);
+  $$BackupOperationsTableTableManager get backupOperations =>
+      $$BackupOperationsTableTableManager(_db, _db.backupOperations);
+  $$ImportConflictsTableTableManager get importConflicts =>
+      $$ImportConflictsTableTableManager(_db, _db.importConflicts);
+  $$RecoverySnapshotsTableTableManager get recoverySnapshots =>
+      $$RecoverySnapshotsTableTableManager(_db, _db.recoverySnapshots);
 }

@@ -17,7 +17,7 @@ void main() {
 
   tearDown(() => database.close());
 
-  test('initializes schema version 9 and reopens persistent data', () async {
+  test('initializes schema version 10 and reopens persistent data', () async {
     final directory = await Directory.systemTemp.createTemp('liftriq-db-');
     final file = File(
       '${directory.path}${Platform.pathSeparator}liftriq.sqlite',
@@ -27,7 +27,7 @@ void main() {
     expect(
       (await persistentDatabase.customSelect('PRAGMA user_version').getSingle())
           .read<int>('user_version'),
-      9,
+      10,
     );
     await persistentDatabase
         .into(persistentDatabase.appProfiles)
@@ -281,7 +281,7 @@ void main() {
       expect(
         (await upgradedDatabase.customSelect('PRAGMA user_version').getSingle())
             .read<int>('user_version'),
-        9,
+        10,
       );
       expect(
         await upgradedDatabase.progressDao.getPersonalRecord(recordId),
@@ -328,7 +328,118 @@ void main() {
               )
               .getSingleOrNull(),
           isNotNull,
-          reason: '$table should be created by v9.',
+          reason: '$table should be created by v10.',
+        );
+      }
+      expect(
+        await upgradedDatabase.customSelect('PRAGMA foreign_key_check').get(),
+        isEmpty,
+      );
+      await upgradedDatabase.close();
+      await directory.delete(recursive: true);
+    },
+  );
+
+  test(
+    'schema v9 migration preserves prior feature data and creates backup tables',
+    () async {
+      final directory = await Directory.systemTemp.createTemp('liftriq-v9-');
+      final file = File(
+        '${directory.path}${Platform.pathSeparator}liftriq.sqlite',
+      );
+      final v9Database = AppDatabase.withExecutor(NativeDatabase(file));
+      await v9Database.initialize();
+      await v9Database.profileDao.insertProfile(_profile());
+      final profileId = (await v9Database.profileDao.getCanonicalProfile())!.id;
+      final exerciseId = newUuidV4();
+      await _insertExercise(v9Database, exerciseId);
+      final recordId = newUuidV4();
+      await v9Database.progressDao.createPersonalRecord(
+        PersonalRecordsCompanion.insert(
+          id: Value(recordId),
+          profileId: profileId,
+          exerciseId: exerciseId,
+          recordType: 'max_weight',
+          value: 82,
+          unit: 'kg',
+          achievedAt: 400,
+          createdAt: 400,
+          updatedAt: 400,
+        ),
+      );
+      final measurementId = newUuidV4();
+      await v9Database.progressDao.createBodyMeasurement(
+        BodyMeasurementsCompanion.insert(
+          id: Value(measurementId),
+          profileId: profileId,
+          measuredAt: 410,
+          weightKg: const Value(73),
+          createdAt: 410,
+          updatedAt: 410,
+        ),
+      );
+      final blobId = newUuidV4();
+      await v9Database.mediaDao.createBlob(
+        MediaBlobsCompanion.insert(
+          id: Value(blobId),
+          contentHash: 'sha256-v9-preserved',
+          relativePath: 'media/v9-preserved.jpg',
+          mimeType: 'image/jpeg',
+          fileSizeBytes: 100,
+          integrityStatus: 'verified',
+          createdAt: 420,
+          updatedAt: 420,
+        ),
+      );
+      final assetId = newUuidV4();
+      await v9Database.mediaDao.createAsset(
+        MediaAssetsCompanion.insert(
+          id: Value(assetId),
+          mediaKind: 'photo',
+          originalBlobId: blobId,
+          compressionStatus: 'none',
+          createdAt: 430,
+          updatedAt: 430,
+        ),
+      );
+
+      await v9Database.customStatement('DROP TABLE recovery_snapshots');
+      await v9Database.customStatement('DROP TABLE import_conflicts');
+      await v9Database.customStatement('DROP TABLE backup_operations');
+      await v9Database.customStatement('PRAGMA user_version = 9');
+      await v9Database.close();
+
+      final upgradedDatabase = AppDatabase.withExecutor(NativeDatabase(file));
+      await upgradedDatabase.initialize();
+      expect(
+        (await upgradedDatabase.customSelect('PRAGMA user_version').getSingle())
+            .read<int>('user_version'),
+        10,
+      );
+      expect(
+        await upgradedDatabase.progressDao.getPersonalRecord(recordId),
+        isNotNull,
+      );
+      expect(
+        await upgradedDatabase.progressDao.getBodyMeasurement(measurementId),
+        isNotNull,
+      );
+      expect(await upgradedDatabase.mediaDao.getAsset(assetId), isNotNull);
+      for (final table in [
+        'backup_operations',
+        'import_conflicts',
+        'recovery_snapshots',
+      ]) {
+        expect(
+          await upgradedDatabase
+              .customSelect(
+                "SELECT name FROM sqlite_master "
+                "WHERE type = 'table' AND name = ?",
+                variables: [Variable.withString(table)],
+              )
+              .getSingleOrNull(),
+          isNotNull,
+          reason: '$table should be created by v10.',
         );
       }
       expect(
@@ -2022,7 +2133,7 @@ void main() {
       expect(
         (await upgradedDatabase.customSelect('PRAGMA user_version').getSingle())
             .read<int>('user_version'),
-        9,
+        10,
       );
       expect(
         (await upgradedDatabase.profileDao.getCanonicalProfile())!.id,
@@ -2100,7 +2211,7 @@ void main() {
       expect(
         (await upgradedDatabase.customSelect('PRAGMA user_version').getSingle())
             .read<int>('user_version'),
-        9,
+        10,
       );
       final preservedRecord = await upgradedDatabase.progressDao
           .getPersonalRecord(recordId);
@@ -2190,7 +2301,7 @@ void main() {
       expect(
         (await upgradedDatabase.customSelect('PRAGMA user_version').getSingle())
             .read<int>('user_version'),
-        9,
+        10,
       );
       final preservedRecord = await upgradedDatabase.progressDao
           .getPersonalRecord(recordId);
@@ -2322,7 +2433,7 @@ void main() {
       expect(
         (await upgradedDatabase.customSelect('PRAGMA user_version').getSingle())
             .read<int>('user_version'),
-        9,
+        10,
       );
       expect(
         await upgradedDatabase.progressDao.getPersonalRecord(recordId),
@@ -2436,7 +2547,7 @@ void main() {
     expect(
       (await upgradedDatabase.customSelect('PRAGMA user_version').getSingle())
           .read<int>('user_version'),
-      9,
+      10,
     );
     expect(
       (await upgradedDatabase.profileDao.getCanonicalProfile())!.id,
@@ -2520,7 +2631,7 @@ void main() {
       expect(
         (await upgradedDatabase.customSelect('PRAGMA user_version').getSingle())
             .read<int>('user_version'),
-        9,
+        10,
       );
       expect(
         (await upgradedDatabase.profileDao.getCanonicalProfile())!.id,
@@ -2621,7 +2732,7 @@ void main() {
     expect(
       (await upgradedDatabase.customSelect('PRAGMA user_version').getSingle())
           .read<int>('user_version'),
-      9,
+      10,
     );
     expect(
       (await upgradedDatabase.profileDao.getCanonicalProfile())!.id,

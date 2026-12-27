@@ -6,6 +6,7 @@ import '../../features/exercise_library/data/database/exercise_library_dao.dart'
 import '../../features/cardio/data/database/cardio_dao.dart';
 import '../../features/nutrition/data/database/nutrition_dao.dart';
 import '../../features/media/data/database/media_dao.dart';
+import '../../features/backup/data/database/backup_dao.dart';
 import '../../features/profile/data/database/profile_dao.dart';
 import '../../features/progress_analytics/data/database/progress_dao.dart';
 import '../../features/recovery/data/database/recovery_dao.dart';
@@ -64,6 +65,9 @@ part 'app_database.g.dart';
     VirtualJourneys,
     JourneyCheckpoints,
     AudioCueReferences,
+    BackupOperations,
+    ImportConflicts,
+    RecoverySnapshots,
   ],
   daos: [
     ProfileDao,
@@ -76,6 +80,7 @@ part 'app_database.g.dart';
     NutritionDao,
     RecoveryDao,
     MediaDao,
+    BackupDao,
   ],
 )
 class AppDatabase extends _$AppDatabase {
@@ -86,7 +91,7 @@ class AppDatabase extends _$AppDatabase {
   AppDatabase.withExecutor(super.executor);
 
   @override
-  int get schemaVersion => 9;
+  int get schemaVersion => 10;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -95,7 +100,7 @@ class AppDatabase extends _$AppDatabase {
       await _createIndexes();
     },
     onUpgrade: (migrator, from, to) async {
-      if (from < 1 || to > 9 || from >= to) {
+      if (from < 1 || to > 10 || from >= to) {
         throw StateError(
           'No migration path is defined from schema $from to schema $to.',
         );
@@ -162,6 +167,12 @@ class AppDatabase extends _$AppDatabase {
         await migrator.createTable(audioCueReferences);
         await _createMediaCardioIndexes();
       }
+      if (from < 10 && to >= 10) {
+        await migrator.createTable(backupOperations);
+        await migrator.createTable(importConflicts);
+        await migrator.createTable(recoverySnapshots);
+        await _createBackupIndexes();
+      }
     },
     beforeOpen: (details) async {
       await customStatement('PRAGMA foreign_keys = ON');
@@ -222,6 +233,7 @@ class AppDatabase extends _$AppDatabase {
     await _createCardioTimerIndexes();
     await _createNutritionRecoveryIndexes();
     await _createMediaCardioIndexes();
+    await _createBackupIndexes();
   }
 
   Future<void> _createCardioTimerIndexes() async {
@@ -414,6 +426,24 @@ class AppDatabase extends _$AppDatabase {
     await customStatement('''
       CREATE UNIQUE INDEX IF NOT EXISTS uq_journey_checkpoint_distance_active
       ON journey_checkpoints(journey_id, distance_m)
+      WHERE deleted_at IS NULL
+    ''');
+  }
+
+  Future<void> _createBackupIndexes() async {
+    await customStatement('''
+      CREATE INDEX IF NOT EXISTS idx_backup_operations_status_started
+      ON backup_operations(status, started_at)
+    ''');
+    await customStatement('''
+      CREATE UNIQUE INDEX IF NOT EXISTS uq_import_conflict_active
+      ON import_conflicts(
+        operation_id,
+        entity_type,
+        entity_id,
+        candidate_source,
+        payload_hash
+      )
       WHERE deleted_at IS NULL
     ''');
   }
@@ -1525,4 +1555,74 @@ class AudioCueReferences extends Table {
   List<String> get customConstraints => const [
     'CHECK ((guided_phase_id IS NULL) <> (journey_checkpoint_id IS NULL))',
   ];
+}
+
+class BackupOperations extends Table {
+  @override
+  String get tableName => 'backup_operations';
+
+  TextColumn get id => text().clientDefault(newUuidV4)();
+  TextColumn get profileId =>
+      text().references(AppProfiles, #id, onDelete: KeyAction.restrict)();
+  TextColumn get operationType => text()();
+  TextColumn get mode => text().nullable()();
+  TextColumn get status => text()();
+  TextColumn get sourceLocation => text().nullable()();
+  TextColumn get archiveRelativePath => text().nullable()();
+  TextColumn get manifestHash => text().nullable()();
+  IntColumn get schemaVersion => integer()();
+  TextColumn get appVersion => text()();
+  IntColumn get exportedAt => integer().nullable()();
+  IntColumn get startedAt => integer()();
+  IntColumn get completedAt => integer().nullable()();
+  TextColumn get summaryJson => text().nullable()();
+  IntColumn get createdAt => integer()();
+  IntColumn get updatedAt => integer()();
+  IntColumn get deletedAt => integer().nullable()();
+
+  @override
+  Set<Column<Object>> get primaryKey => {id};
+}
+
+class ImportConflicts extends Table {
+  @override
+  String get tableName => 'import_conflicts';
+
+  TextColumn get id => text().clientDefault(newUuidV4)();
+  TextColumn get operationId =>
+      text().references(BackupOperations, #id, onDelete: KeyAction.cascade)();
+  TextColumn get entityType => text()();
+  TextColumn get entityId => text()();
+  TextColumn get candidateSource => text()();
+  TextColumn get candidatePayloadJson => text()();
+  IntColumn get liveRecordUpdatedAt => integer().nullable()();
+  IntColumn get tombstoneDeletedAt => integer().nullable()();
+  TextColumn get payloadHash => text()();
+  TextColumn get localResolutionStatus => text()();
+  IntColumn get reviewedAt => integer().nullable()();
+  IntColumn get createdAt => integer()();
+  IntColumn get updatedAt => integer()();
+  IntColumn get deletedAt => integer().nullable()();
+
+  @override
+  Set<Column<Object>> get primaryKey => {id};
+}
+
+class RecoverySnapshots extends Table {
+  @override
+  String get tableName => 'recovery_snapshots';
+
+  TextColumn get id => text().clientDefault(newUuidV4)();
+  TextColumn get operationId =>
+      text().references(BackupOperations, #id, onDelete: KeyAction.cascade)();
+  TextColumn get databaseRelativePath => text()();
+  TextColumn get mediaManifestHash => text().nullable()();
+  IntColumn get verified =>
+      integer().check(const CustomExpression<bool>('verified IN (0,1)'))();
+  IntColumn get createdAt => integer()();
+  IntColumn get updatedAt => integer()();
+  IntColumn get deletedAt => integer().nullable()();
+
+  @override
+  Set<Column<Object>> get primaryKey => {id};
 }
