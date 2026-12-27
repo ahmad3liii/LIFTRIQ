@@ -149,6 +149,21 @@
 - `flutter build apk --debug`: passed.
 - No dependencies were added. iOS compilation was not run because this work environment is Windows-based.
 
+## Phase 2D-2 — Nutrition and recovery: Complete
+
+- Added exactly `nutrition_goals`, `meal_entries`, `meal_items`, `water_entries`, `sleep_records`, and `recovery_records` with the approved columns, defaults, foreign keys, CHECK constraints, partial uniqueness, and history indexes.
+- Added `NutritionDao` and `RecoveryDao` for CRUD, profile/owner validation, active-history reads, soft deletion/restoration, meal-item ordering, daily nutrition/water totals, and sleep/recovery history ordering.
+- Meal-entry/item creation uses a transaction. Physical meal-entry deletion cascades to meal items; soft deletion preserves child rows for parent restoration.
+- Migrated schema v7 to v8 in FK-safe order. Migration coverage preserves PR, body-measurement, timer, and guided-cardio data and verifies `PRAGMA foreign_key_check`.
+- Added focused nutrition, recovery, and migration coverage for CRUD, defaults, nullable fields, CHECK constraints, foreign keys, profile ownership, partial uniqueness, tombstone restoration, totals, lifecycle/cascade behavior, history ordering, transaction rollback, and v7→v8 migration.
+- `dart run build_runner build`: passed.
+- `dart format`: passed for changed Dart files.
+- `flutter analyze`: passed with no issues.
+- Focused nutrition, recovery, and database/migration tests: passed (38 tests).
+- Full `flutter test`: passed (64 tests).
+- `flutter build apk --debug`: passed.
+- No dependencies were added. iOS compilation was not run because this work environment is Windows-based.
+
 ## Next step
 
 Wait for owner review before starting the next phase.

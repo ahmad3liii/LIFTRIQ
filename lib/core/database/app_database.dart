@@ -4,8 +4,10 @@ import 'package:drift_flutter/drift_flutter.dart';
 
 import '../../features/exercise_library/data/database/exercise_library_dao.dart';
 import '../../features/cardio/data/database/cardio_dao.dart';
+import '../../features/nutrition/data/database/nutrition_dao.dart';
 import '../../features/profile/data/database/profile_dao.dart';
 import '../../features/progress_analytics/data/database/progress_dao.dart';
+import '../../features/recovery/data/database/recovery_dao.dart';
 import '../../features/timers/data/database/timer_dao.dart';
 import '../../features/training_programs/data/database/program_dao.dart';
 import '../../features/workout_sessions/data/database/workout_dao.dart';
@@ -45,6 +47,12 @@ part 'app_database.g.dart';
     TimerRuns,
     CardioGuidedTemplates,
     CardioGuidedPhases,
+    NutritionGoals,
+    MealEntries,
+    MealItems,
+    WaterEntries,
+    SleepRecords,
+    RecoveryRecords,
   ],
   daos: [
     ProfileDao,
@@ -54,6 +62,8 @@ part 'app_database.g.dart';
     ProgressDao,
     CardioDao,
     TimerDao,
+    NutritionDao,
+    RecoveryDao,
   ],
 )
 class AppDatabase extends _$AppDatabase {
@@ -64,7 +74,7 @@ class AppDatabase extends _$AppDatabase {
   AppDatabase.withExecutor(super.executor);
 
   @override
-  int get schemaVersion => 7;
+  int get schemaVersion => 8;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -73,7 +83,7 @@ class AppDatabase extends _$AppDatabase {
       await _createIndexes();
     },
     onUpgrade: (migrator, from, to) async {
-      if (from < 1 || to > 7 || from >= to) {
+      if (from < 1 || to > 8 || from >= to) {
         throw StateError(
           'No migration path is defined from schema $from to schema $to.',
         );
@@ -117,6 +127,15 @@ class AppDatabase extends _$AppDatabase {
         await migrator.createTable(cardioGuidedTemplates);
         await migrator.createTable(cardioGuidedPhases);
         await _createCardioTimerIndexes();
+      }
+      if (from < 8 && to >= 8) {
+        await migrator.createTable(nutritionGoals);
+        await migrator.createTable(mealEntries);
+        await migrator.createTable(waterEntries);
+        await migrator.createTable(sleepRecords);
+        await migrator.createTable(recoveryRecords);
+        await migrator.createTable(mealItems);
+        await _createNutritionRecoveryIndexes();
       }
     },
     beforeOpen: (details) async {
@@ -176,6 +195,7 @@ class AppDatabase extends _$AppDatabase {
     await _createPersonalRecordIndexes();
     await _createBodyMeasurementIndexes();
     await _createCardioTimerIndexes();
+    await _createNutritionRecoveryIndexes();
   }
 
   Future<void> _createCardioTimerIndexes() async {
@@ -290,6 +310,40 @@ class AppDatabase extends _$AppDatabase {
     await customStatement('''
       CREATE INDEX idx_body_measurements_profile_measured
       ON body_measurements(profile_id, measured_at)
+    ''');
+  }
+
+  Future<void> _createNutritionRecoveryIndexes() async {
+    await customStatement('''
+      CREATE UNIQUE INDEX IF NOT EXISTS uq_nutrition_goal_profile_date_active
+      ON nutrition_goals(profile_id, effective_date)
+      WHERE deleted_at IS NULL
+    ''');
+    await customStatement('''
+      CREATE INDEX IF NOT EXISTS idx_meal_entries_profile_logged
+      ON meal_entries(profile_id, logged_at)
+    ''');
+    await customStatement('''
+      CREATE UNIQUE INDEX IF NOT EXISTS uq_meal_item_order_active
+      ON meal_items(meal_entry_id, sort_order)
+      WHERE deleted_at IS NULL
+    ''');
+    await customStatement('''
+      CREATE INDEX IF NOT EXISTS idx_water_entries_profile_logged
+      ON water_entries(profile_id, logged_at)
+    ''');
+    await customStatement('''
+      CREATE UNIQUE INDEX IF NOT EXISTS uq_sleep_record_profile_started_active
+      ON sleep_records(profile_id, started_at)
+      WHERE deleted_at IS NULL
+    ''');
+    await customStatement('''
+      CREATE INDEX IF NOT EXISTS idx_sleep_records_profile_date
+      ON sleep_records(profile_id, sleep_date)
+    ''');
+    await customStatement('''
+      CREATE INDEX IF NOT EXISTS idx_recovery_records_profile_recorded
+      ON recovery_records(profile_id, recorded_at)
     ''');
   }
 }
@@ -988,6 +1042,149 @@ class CardioGuidedPhases extends Table {
   RealColumn get targetSpeedKph => real().nullable()();
   RealColumn get targetInclinePercent => real().nullable()();
   IntColumn get targetHeartRateBpm => integer().nullable()();
+  IntColumn get createdAt => integer()();
+  IntColumn get updatedAt => integer()();
+  IntColumn get deletedAt => integer().nullable()();
+
+  @override
+  Set<Column<Object>> get primaryKey => {id};
+}
+
+class NutritionGoals extends Table {
+  @override
+  String get tableName => 'nutrition_goals';
+
+  TextColumn get id => text().clientDefault(newUuidV4)();
+  TextColumn get profileId =>
+      text().references(AppProfiles, #id, onDelete: KeyAction.restrict)();
+  TextColumn get effectiveDate => text()();
+  RealColumn get caloriesKcal => real().nullable()();
+  RealColumn get proteinG => real().nullable()();
+  RealColumn get carbohydrateG => real().nullable()();
+  RealColumn get fatG => real().nullable()();
+  RealColumn get fiberG => real().nullable()();
+  IntColumn get createdAt => integer()();
+  IntColumn get updatedAt => integer()();
+  IntColumn get deletedAt => integer().nullable()();
+
+  @override
+  Set<Column<Object>> get primaryKey => {id};
+}
+
+class MealEntries extends Table {
+  @override
+  String get tableName => 'meal_entries';
+
+  TextColumn get id => text().clientDefault(newUuidV4)();
+  TextColumn get profileId =>
+      text().references(AppProfiles, #id, onDelete: KeyAction.restrict)();
+  IntColumn get loggedAt => integer()();
+  TextColumn get mealType => text()();
+  TextColumn get name => text().nullable()();
+  TextColumn get notes => text().nullable()();
+  IntColumn get createdAt => integer()();
+  IntColumn get updatedAt => integer()();
+  IntColumn get deletedAt => integer().nullable()();
+
+  @override
+  Set<Column<Object>> get primaryKey => {id};
+}
+
+class MealItems extends Table {
+  @override
+  String get tableName => 'meal_items';
+
+  TextColumn get id => text().clientDefault(newUuidV4)();
+  TextColumn get mealEntryId =>
+      text().references(MealEntries, #id, onDelete: KeyAction.cascade)();
+  TextColumn get name => text()();
+  RealColumn get quantity => real()();
+  TextColumn get quantityUnit => text()();
+  RealColumn get caloriesKcal => real().withDefault(const Constant(0))();
+  RealColumn get proteinG => real().withDefault(const Constant(0))();
+  RealColumn get carbohydrateG => real().withDefault(const Constant(0))();
+  RealColumn get fatG => real().withDefault(const Constant(0))();
+  RealColumn get fiberG => real().withDefault(const Constant(0))();
+  IntColumn get sortOrder => integer()();
+  IntColumn get createdAt => integer()();
+  IntColumn get updatedAt => integer()();
+  IntColumn get deletedAt => integer().nullable()();
+
+  @override
+  Set<Column<Object>> get primaryKey => {id};
+}
+
+class WaterEntries extends Table {
+  @override
+  String get tableName => 'water_entries';
+
+  TextColumn get id => text().clientDefault(newUuidV4)();
+  TextColumn get profileId =>
+      text().references(AppProfiles, #id, onDelete: KeyAction.restrict)();
+  IntColumn get loggedAt => integer()();
+  RealColumn get amountMl =>
+      real().check(const CustomExpression<bool>('amount_ml > 0'))();
+  IntColumn get createdAt => integer()();
+  IntColumn get updatedAt => integer()();
+  IntColumn get deletedAt => integer().nullable()();
+
+  @override
+  Set<Column<Object>> get primaryKey => {id};
+}
+
+class SleepRecords extends Table {
+  @override
+  String get tableName => 'sleep_records';
+
+  TextColumn get id => text().clientDefault(newUuidV4)();
+  TextColumn get profileId =>
+      text().references(AppProfiles, #id, onDelete: KeyAction.restrict)();
+  TextColumn get sleepDate => text()();
+  IntColumn get startedAt => integer()();
+  IntColumn get endedAt => integer().nullable()();
+  IntColumn get durationMs => integer().nullable()();
+  IntColumn get quality => integer().nullable().check(
+    const CustomExpression<bool>('quality IS NULL OR quality BETWEEN 1 AND 10'),
+  )();
+  IntColumn get awakeCount => integer().nullable()();
+  TextColumn get notes => text().nullable()();
+  IntColumn get createdAt => integer()();
+  IntColumn get updatedAt => integer()();
+  IntColumn get deletedAt => integer().nullable()();
+
+  @override
+  Set<Column<Object>> get primaryKey => {id};
+}
+
+class RecoveryRecords extends Table {
+  @override
+  String get tableName => 'recovery_records';
+
+  TextColumn get id => text().clientDefault(newUuidV4)();
+  TextColumn get profileId =>
+      text().references(AppProfiles, #id, onDelete: KeyAction.restrict)();
+  IntColumn get recordedAt => integer()();
+  IntColumn get fatigueScore => integer().nullable().check(
+    const CustomExpression<bool>(
+      'fatigue_score IS NULL OR fatigue_score BETWEEN 1 AND 10',
+    ),
+  )();
+  IntColumn get sorenessScore => integer().nullable().check(
+    const CustomExpression<bool>(
+      'soreness_score IS NULL OR soreness_score BETWEEN 1 AND 10',
+    ),
+  )();
+  IntColumn get stressScore => integer().nullable().check(
+    const CustomExpression<bool>(
+      'stress_score IS NULL OR stress_score BETWEEN 1 AND 10',
+    ),
+  )();
+  IntColumn get moodScore => integer().nullable().check(
+    const CustomExpression<bool>(
+      'mood_score IS NULL OR mood_score BETWEEN 1 AND 10',
+    ),
+  )();
+  TextColumn get notes => text().nullable()();
   IntColumn get createdAt => integer()();
   IntColumn get updatedAt => integer()();
   IntColumn get deletedAt => integer().nullable()();

@@ -17,7 +17,7 @@ void main() {
 
   tearDown(() => database.close());
 
-  test('initializes schema version 7 and reopens persistent data', () async {
+  test('initializes schema version 8 and reopens persistent data', () async {
     final directory = await Directory.systemTemp.createTemp('liftriq-db-');
     final file = File(
       '${directory.path}${Platform.pathSeparator}liftriq.sqlite',
@@ -27,7 +27,7 @@ void main() {
     expect(
       (await persistentDatabase.customSelect('PRAGMA user_version').getSingle())
           .read<int>('user_version'),
-      7,
+      8,
     );
     await persistentDatabase
         .into(persistentDatabase.appProfiles)
@@ -1853,7 +1853,7 @@ void main() {
       expect(
         (await upgradedDatabase.customSelect('PRAGMA user_version').getSingle())
             .read<int>('user_version'),
-        7,
+        8,
       );
       expect(
         (await upgradedDatabase.profileDao.getCanonicalProfile())!.id,
@@ -1931,7 +1931,7 @@ void main() {
       expect(
         (await upgradedDatabase.customSelect('PRAGMA user_version').getSingle())
             .read<int>('user_version'),
-        7,
+        8,
       );
       final preservedRecord = await upgradedDatabase.progressDao
           .getPersonalRecord(recordId);
@@ -2021,7 +2021,7 @@ void main() {
       expect(
         (await upgradedDatabase.customSelect('PRAGMA user_version').getSingle())
             .read<int>('user_version'),
-        7,
+        8,
       );
       final preservedRecord = await upgradedDatabase.progressDao
           .getPersonalRecord(recordId);
@@ -2070,7 +2070,137 @@ void main() {
     },
   );
 
-  test('schema v4 migration preserves data through v7', () async {
+  test(
+    'schema v7 migration preserves prior data and creates nutrition and recovery',
+    () async {
+      final directory = await Directory.systemTemp.createTemp('liftriq-v7-');
+      final file = File(
+        '${directory.path}${Platform.pathSeparator}liftriq.sqlite',
+      );
+      var v7Database = AppDatabase.withExecutor(NativeDatabase(file));
+      await v7Database.initialize();
+      await v7Database.profileDao.insertProfile(_profile());
+      final profileId = (await v7Database.profileDao.getCanonicalProfile())!.id;
+      final exerciseId = newUuidV4();
+      await _insertExercise(v7Database, exerciseId);
+
+      final recordId = newUuidV4();
+      await v7Database.progressDao.createPersonalRecord(
+        PersonalRecordsCompanion.insert(
+          id: Value(recordId),
+          profileId: profileId,
+          exerciseId: exerciseId,
+          recordType: 'max_weight',
+          value: 75,
+          unit: 'kg',
+          achievedAt: 100,
+          createdAt: 100,
+          updatedAt: 100,
+        ),
+      );
+      final measurementId = newUuidV4();
+      await v7Database.progressDao.createBodyMeasurement(
+        BodyMeasurementsCompanion.insert(
+          id: Value(measurementId),
+          profileId: profileId,
+          measuredAt: 110,
+          weightKg: const Value(71.5),
+          createdAt: 110,
+          updatedAt: 110,
+        ),
+      );
+      final presetId = newUuidV4();
+      await v7Database.timerDao.createTimerPreset(
+        TimerPresetsCompanion.insert(
+          id: Value(presetId),
+          profileId: profileId,
+          name: 'Preserved timer',
+          timerType: 'rest',
+          configurationJson: '{}',
+          configurationVersion: 1,
+          createdAt: 120,
+          updatedAt: 120,
+        ),
+      );
+      final templateId = newUuidV4();
+      await v7Database.cardioDao.createGuidedTemplate(
+        CardioGuidedTemplatesCompanion.insert(
+          id: Value(templateId),
+          profileId: profileId,
+          name: 'Preserved cardio',
+          activityType: 'walk',
+          configurationVersion: 1,
+          createdAt: 130,
+          updatedAt: 130,
+        ),
+      );
+
+      for (final table in [
+        'meal_items',
+        'nutrition_goals',
+        'meal_entries',
+        'water_entries',
+        'sleep_records',
+        'recovery_records',
+      ]) {
+        await v7Database.customStatement('DROP TABLE $table');
+      }
+      await v7Database.customStatement('PRAGMA user_version = 7');
+      await v7Database.close();
+
+      final upgradedDatabase = AppDatabase.withExecutor(NativeDatabase(file));
+      await upgradedDatabase.initialize();
+      expect(
+        (await upgradedDatabase.customSelect('PRAGMA user_version').getSingle())
+            .read<int>('user_version'),
+        8,
+      );
+      expect(
+        await upgradedDatabase.progressDao.getPersonalRecord(recordId),
+        isNotNull,
+      );
+      expect(
+        await upgradedDatabase.progressDao.getBodyMeasurement(measurementId),
+        isNotNull,
+      );
+      expect(
+        await upgradedDatabase.timerDao.getTimerPreset(presetId),
+        isNotNull,
+      );
+      expect(
+        await upgradedDatabase.cardioDao.getGuidedTemplate(templateId),
+        isNotNull,
+      );
+      for (final table in [
+        'nutrition_goals',
+        'meal_entries',
+        'meal_items',
+        'water_entries',
+        'sleep_records',
+        'recovery_records',
+      ]) {
+        expect(
+          await upgradedDatabase
+              .customSelect(
+                "SELECT name FROM sqlite_master "
+                "WHERE type = 'table' AND name = ?",
+                variables: [Variable.withString(table)],
+              )
+              .getSingleOrNull(),
+          isNotNull,
+          reason: '$table should be created by v8.',
+        );
+      }
+      expect(
+        await upgradedDatabase.customSelect('PRAGMA foreign_key_check').get(),
+        isEmpty,
+      );
+      await upgradedDatabase.close();
+      await directory.delete(recursive: true);
+    },
+  );
+
+  test('schema v4 migration preserves data through v8', () async {
     final directory = await Directory.systemTemp.createTemp('liftriq-v4-');
     final file = File(
       '${directory.path}${Platform.pathSeparator}liftriq.sqlite',
@@ -2137,7 +2267,7 @@ void main() {
     expect(
       (await upgradedDatabase.customSelect('PRAGMA user_version').getSingle())
           .read<int>('user_version'),
-      7,
+      8,
     );
     expect(
       (await upgradedDatabase.profileDao.getCanonicalProfile())!.id,
@@ -2221,7 +2351,7 @@ void main() {
       expect(
         (await upgradedDatabase.customSelect('PRAGMA user_version').getSingle())
             .read<int>('user_version'),
-        7,
+        8,
       );
       expect(
         (await upgradedDatabase.profileDao.getCanonicalProfile())!.id,
@@ -2322,7 +2452,7 @@ void main() {
     expect(
       (await upgradedDatabase.customSelect('PRAGMA user_version').getSingle())
           .read<int>('user_version'),
-      7,
+      8,
     );
     expect(
       (await upgradedDatabase.profileDao.getCanonicalProfile())!.id,
