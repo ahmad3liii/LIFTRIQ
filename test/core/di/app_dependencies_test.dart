@@ -13,6 +13,7 @@ import 'package:liftriq/features/exercise_library/data/database/exercise_library
 import 'package:liftriq/features/media/data/database/media_dao.dart';
 import 'package:liftriq/features/nutrition/data/database/nutrition_dao.dart';
 import 'package:liftriq/features/profile/data/database/profile_dao.dart';
+import 'package:liftriq/features/profile/domain/repositories/profile_repository.dart';
 import 'package:liftriq/features/progress_analytics/data/database/progress_dao.dart';
 import 'package:liftriq/features/recovery/data/database/recovery_dao.dart';
 import 'package:liftriq/features/timers/data/database/timer_dao.dart';
@@ -31,6 +32,7 @@ void main() {
 
       expect(dependencies.database, same(database));
       expect(dependencies.profileDao, same(database.profileDao));
+      expect(dependencies.profileRepository, isA<ProfileRepository>());
       expect(
         dependencies.exerciseLibraryDao,
         same(database.exerciseLibraryDao),
@@ -78,6 +80,10 @@ void main() {
               expect(
                 RepositoryProvider.of<ProfileDao>(context),
                 same(database.profileDao),
+              );
+              expect(
+                RepositoryProvider.of<ProfileRepository>(context),
+                same(dependencies.profileRepository),
               );
               expect(
                 RepositoryProvider.of<ExerciseLibraryDao>(context),

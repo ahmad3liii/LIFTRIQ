@@ -7,6 +7,8 @@ import '../../features/exercise_library/data/database/exercise_library_dao.dart'
 import '../../features/media/data/database/media_dao.dart';
 import '../../features/nutrition/data/database/nutrition_dao.dart';
 import '../../features/profile/data/database/profile_dao.dart';
+import '../../features/profile/data/repositories/drift_profile_repository.dart';
+import '../../features/profile/domain/repositories/profile_repository.dart';
 import '../../features/progress_analytics/data/database/progress_dao.dart';
 import '../../features/recovery/data/database/recovery_dao.dart';
 import '../../features/timers/data/database/timer_dao.dart';
@@ -18,6 +20,7 @@ class AppDependencies {
   AppDependencies._({
     required this.database,
     required this.profileDao,
+    required this.profileRepository,
     required this.exerciseLibraryDao,
     required this.programDao,
     required this.workoutDao,
@@ -32,6 +35,7 @@ class AppDependencies {
 
   final AppDatabase database;
   final ProfileDao profileDao;
+  final ProfileRepository profileRepository;
   final ExerciseLibraryDao exerciseLibraryDao;
   final ProgramDao programDao;
   final WorkoutDao workoutDao;
@@ -60,9 +64,11 @@ class AppDependencies {
       }
       rethrow;
     }
+    final profileDao = managedDatabase.profileDao;
     return AppDependencies._(
       database: managedDatabase,
-      profileDao: managedDatabase.profileDao,
+      profileDao: profileDao,
+      profileRepository: DriftProfileRepository(profileDao: profileDao),
       exerciseLibraryDao: managedDatabase.exerciseLibraryDao,
       programDao: managedDatabase.programDao,
       workoutDao: managedDatabase.workoutDao,
@@ -80,6 +86,7 @@ class AppDependencies {
     providers: [
       RepositoryProvider<AppDatabase>.value(value: database),
       RepositoryProvider<ProfileDao>.value(value: profileDao),
+      RepositoryProvider<ProfileRepository>.value(value: profileRepository),
       RepositoryProvider<ExerciseLibraryDao>.value(value: exerciseLibraryDao),
       RepositoryProvider<ProgramDao>.value(value: programDao),
       RepositoryProvider<WorkoutDao>.value(value: workoutDao),
