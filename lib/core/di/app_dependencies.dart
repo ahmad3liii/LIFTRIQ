@@ -5,6 +5,8 @@ import '../../features/backup/data/database/backup_dao.dart';
 import '../../features/cardio/data/database/cardio_dao.dart';
 import '../../features/exercise_library/data/database/exercise_library_dao.dart';
 import '../../features/media/data/database/media_dao.dart';
+import '../../features/media/data/repositories/drift_media_repository.dart';
+import '../../features/media/domain/repositories/media_repository.dart';
 import '../../features/nutrition/data/database/nutrition_dao.dart';
 import '../../features/profile/data/database/profile_dao.dart';
 import '../../features/profile/data/repositories/drift_profile_repository.dart';
@@ -30,6 +32,7 @@ class AppDependencies {
     required this.nutritionDao,
     required this.recoveryDao,
     required this.mediaDao,
+    required this.mediaRepository,
     required this.backupDao,
   });
 
@@ -45,6 +48,7 @@ class AppDependencies {
   final NutritionDao nutritionDao;
   final RecoveryDao recoveryDao;
   final MediaDao mediaDao;
+  final MediaRepository mediaRepository;
   final BackupDao backupDao;
 
   bool _closed = false;
@@ -65,6 +69,7 @@ class AppDependencies {
       rethrow;
     }
     final profileDao = managedDatabase.profileDao;
+    final mediaDao = managedDatabase.mediaDao;
     return AppDependencies._(
       database: managedDatabase,
       profileDao: profileDao,
@@ -77,7 +82,8 @@ class AppDependencies {
       timerDao: managedDatabase.timerDao,
       nutritionDao: managedDatabase.nutritionDao,
       recoveryDao: managedDatabase.recoveryDao,
-      mediaDao: managedDatabase.mediaDao,
+      mediaDao: mediaDao,
+      mediaRepository: DriftMediaRepository(mediaDao: mediaDao),
       backupDao: managedDatabase.backupDao,
     );
   }
@@ -96,6 +102,7 @@ class AppDependencies {
       RepositoryProvider<NutritionDao>.value(value: nutritionDao),
       RepositoryProvider<RecoveryDao>.value(value: recoveryDao),
       RepositoryProvider<MediaDao>.value(value: mediaDao),
+      RepositoryProvider<MediaRepository>.value(value: mediaRepository),
       RepositoryProvider<BackupDao>.value(value: backupDao),
     ],
     child: child,

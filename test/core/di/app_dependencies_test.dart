@@ -11,6 +11,10 @@ import 'package:liftriq/features/backup/data/database/backup_dao.dart';
 import 'package:liftriq/features/cardio/data/database/cardio_dao.dart';
 import 'package:liftriq/features/exercise_library/data/database/exercise_library_dao.dart';
 import 'package:liftriq/features/media/data/database/media_dao.dart';
+import 'package:liftriq/features/media/domain/repositories/media_repository.dart';
+import 'package:liftriq/features/media/domain/entities/media_blob.dart'
+    as media_domain;
+import 'package:liftriq/features/media/domain/value_objects/media_integrity_status.dart';
 import 'package:liftriq/features/nutrition/data/database/nutrition_dao.dart';
 import 'package:liftriq/features/profile/data/database/profile_dao.dart';
 import 'package:liftriq/features/profile/domain/repositories/profile_repository.dart';
@@ -45,7 +49,26 @@ void main() {
       expect(dependencies.nutritionDao, same(database.nutritionDao));
       expect(dependencies.recoveryDao, same(database.recoveryDao));
       expect(dependencies.mediaDao, same(database.mediaDao));
+      expect(dependencies.mediaRepository, isA<MediaRepository>());
       expect(dependencies.backupDao, same(database.backupDao));
+
+      final blob = media_domain.MediaBlob(
+        id: '123e4567-e89b-42d3-a456-426614174100',
+        contentHash: 'di-media-dependency',
+        relativePath: 'media/di-media-dependency.jpg',
+        mimeType: 'image/jpeg',
+        codec: null,
+        width: null,
+        height: null,
+        durationMs: null,
+        fileSizeBytes: 10,
+        integrityStatus: MediaIntegrityStatus.verified,
+        createdAt: 1,
+        updatedAt: 1,
+        deletedAt: null,
+      );
+      await dependencies.mediaRepository.createBlob(blob);
+      expect(await dependencies.mediaDao.getBlob(blob.id), isNotNull);
     },
   );
 
@@ -120,6 +143,10 @@ void main() {
               expect(
                 RepositoryProvider.of<MediaDao>(context),
                 same(database.mediaDao),
+              );
+              expect(
+                RepositoryProvider.of<MediaRepository>(context),
+                same(dependencies.mediaRepository),
               );
               expect(
                 RepositoryProvider.of<BackupDao>(context),
